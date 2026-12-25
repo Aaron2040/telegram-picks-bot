@@ -1,0 +1,30 @@
+{
+  "SP1": {
+    "La Coruna": "RC Deportivo",
+    "Malaga": "Málaga CF",
+    "Santander": "R. Racing Club"
+  },
+  "D1": {
+    "Elversberg": "SV 07 Elversberg",
+    "Paderborn": "SC Paderborn 07",
+    "Schalke 04": "FC Schalke 04"
+  },
+  "F1": {
+    "Le Mans": "Le Mans FC",
+    "Troyes": "ESTAC Troyes"
+  },
+  "N1": {
+    "Cambuur": "SC Cambuur",
+    "Den Haag": "ADO Den Haag"
+  },
+  "P1": {
+    "Academico Viseu": "Académico",
+    "Maritimo": "Marítimo M."
+  },
+  "B1": {
+    "Beveren": "Waasland-Beveren"
+  },
+  "DNK": {
+    "Horsens": "AC Horsens"
+  }
+}

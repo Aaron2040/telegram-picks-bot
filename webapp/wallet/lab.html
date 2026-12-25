@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LuckyGuy · Simulador de mercados</title>
+<link rel="stylesheet" href="wallet.css"><script defer src="lab.js"></script>
+<style>
+main{width:min(100%,960px)}.columns{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+.wallet{padding:16px 20px}.wallet strong{font-size:24px}nav{margin:14px 0}
+.item{margin:0 0 14px}.item select{width:100%;margin:6px 0 12px}
+label{font-size:13px;color:var(--dim)}.item p{margin:7px 0}a{color:var(--mint)}
+#notice:not(:empty),#tip:not(:empty){padding:12px;background:#203d32;border-radius:12px;margin-top:10px}
+#notice{color:#ffe4a0}.line:last-child{border:0}button:disabled{opacity:.6;cursor:default}
+input{width:100%;accent-color:var(--mint)}output{float:right;color:white}
+summary{cursor:pointer;font-weight:600}footer{margin:8px}#price{font-size:22px}
+@media(max-width:740px){.columns{display:block}main{max-width:490px}}
+</style></head><body><main>
+<header><strong><span>✤</span> LuckyGuy</strong><label>DEMO
+<select id="uid" aria-label="Cuenta y país"><option value="pe">Aarón · Perú</option><option value="mx">Alex · México</option><option value="es">Mar · España</option></select></label></header>
+<div class="columns"><section>
+<div class="wallet row"><div>Saldo de prueba<br><strong id="balance">…</strong></div><div id="access"></div></div>
+<nav><button data-event="live">● En vivo</button><button data-event="pre">Prepartido</button></nav>
+<article class="item">
+<small id="match"></small><h2 id="teams"></h2>
+<p id="market"></p><div id="books"></div>
+<small id="stamp"></small><div id="tip"></div>
+<button id="buy" class="primary full" disabled>Consultar disponibilidad</button>
+<div role="status" id="notice"></div>
+</article>
+<details class="item"><summary>Movimientos del perfil</summary><div id="history"></div>
+<button id="reset" class="full">Reiniciar saldo y jugadas de esta demo</button></details>
+</section><aside>
+<section class="item">
+<h2>Simular el proveedor</h2>
+<p>El cambio afecta al partido seleccionado para todos los perfiles. Las casas y partidos son ficticios.</p>
+<label>Estado del mercado<select id="scenario">
+<option value="open">Oferta disponible</option><option value="changed">Cuota modificada</option>
+<option value="suspended">Mercado suspendido</option><option value="other">Solo otra línea o mercado</option>
+<option value="stale">Datos desactualizados</option><option value="missing">Sin cobertura</option>
+</select></label>
+<button id="refresh" class="full">Volver a consultar</button>
+</section>
+<section class="item"><h2>Coste mensual estimado</h2>
+<p>Consultas compartidas entre 1.000 usuarios. Ajusta la cobertura diaria para 30 días.</p>
+<div id="ranges"></div>
+<div class="line">Créditos de API <b id="units"></b></div>
+<div class="line">Plan de API <b id="plan"></b></div>
+<div class="line">Con servidor de US$12 <b class="ok" id="price"></b></div>
+<p>Consulta por liga cada 40 s en vivo y 60 s en previa. Las regiones son las del proveedor. No incluye consultas extra por evento.</p>
+<a href="https://the-odds-api.com/" target="_blank" rel="noopener">Tarifas de referencia ↗</a>
+</section></aside></div>
+<footer>Laboratorio local · Saldo separado de la <a href="./">cartera de prueba</a> · Sin pagos, apuestas ni conexiones a casas reales</footer>
+</main>
+<dialog id="sheet"><h2>Revisar jugada</h2><p id="summary"></p>
+<label>Simular un cambio antes de confirmar<select id="race"><option value="">Sin cambios</option><option value="suspended">Se suspende el mercado</option><option value="changed">Cambia la cuota</option></select></label>
+<button class="primary full" id="confirm">Confirmar · 5 créditos de prueba</button>
+<button class="full" id="cancel">Cancelar</button></dialog>
+</body></html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="es"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>LuckyGuy | Efecto de los xG y remates a puerta</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5fa;color:#152749;font:15px/1.5 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1020px;margin:auto;padding:24px 25px 60px}
+header,.head,.controls,.spread{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+header{padding:0 3px 18px}header b{font-size:21px;letter-spacing:-1px}
+small,p,header span,.help{color:#526582}small,header span,.help{font-size:13px}
+section{background:white;border:1px solid #d6e0ed;border-radius:20px;padding:26px;margin-bottom:16px}
+h1,h2,p{margin:0 0 12px}h1{font-size:clamp(25px,4vw,36px);letter-spacing:-.04em;line-height:1.12}h2{font-size:19px;letter-spacing:-.025em}
+.kicker{letter-spacing:.13em;text-transform:uppercase;color:#1655be;font-weight:700;font-size:11px;margin-bottom:10px}
+select{font:inherit;color:#172e54;border:1px solid #c3d3e7;border-radius:10px;background:white;padding:10px;max-width:100%}
+input{accent-color:#175bd1;width:17px;height:17px;vertical-align:middle}
+.controls{padding:15px 0;border-bottom:1px solid #dbe4f2}.controls select{flex:auto;min-width:0;font-weight:600}
+label{font-size:14px;cursor:pointer}
+#sample{padding:16px 0 10px}
+#ranking{display:grid;gap:14px}
+.bar{display:grid;grid-template-columns:180px 1fr 104px 86px;gap:12px;align-items:center}
+.track{height:14px;border-radius:4px;overflow:hidden;background:#f1f4f8}
+.fill{border-radius:4px;height:100%;background:var(--c)}
+.hit{font-size:20px;text-align:right;font-weight:700;line-height:1.3}
+.n{text-align:right;color:#445c7b;font-size:13px}
+.note{background:#edf4ff;color:#17396e;padding:14px 16px;border-radius:12px;margin:22px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.block{padding:18px;background:#f6f8fc;border-radius:12px}
+.block strong{display:block;font-size:24px;letter-spacing:-.04em;margin:8px 0}
+.block small{display:block}.ic{padding:3px 0 10px;color:#3a5271;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:9px 6px;text-align:right;border-bottom:1px solid #e4eaf4}
+th:first-child,td:first-child{text-align:left}th{font-size:12px;color:#455c7d}
+summary,a{cursor:pointer;color:#1456bb}summary{font-weight:600;margin:12px 0}
+details{padding:5px 0}details p{font-size:14px}
+#match{width:100%;margin:12px 0}.pill{background:#e2f5ec;color:#096146;font-weight:700}
+#detail td{text-align:center}#detail td:first-child{text-align:left}
+footer{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px}
+@media(max-width:620px){main{padding:12px 9px 38px}section{padding:17px 13px;border-radius:14px}header{gap:5px;padding:4px 5px 12px}header span{font-size:11px}
+.bar{grid-template-columns:1fr auto auto;gap:4px 9px}.hit{font-size:16px}.bar b{font-size:14px}.n{font-size:12px}.track{grid-row:2;grid-column:1/-1;height:9px}
+.grid{grid-template-columns:1fr;gap:8px}.block{padding:13px}.block strong{display:inline-block;margin:4px 10px 4px 0;font-size:21px}.ic{font-size:13px;display:inline-block}
+table{font-size:12px}td,th{padding:8px 3px}th{font-size:11px}#metrics td:first-child{max-width:88px}.controls{gap:11px}#match,select{font-size:13px}.head{gap:4px}
+#detail td:first-child{max-width:118px}p{font-size:14px}#league{width:100%}}
+</style>
+<main>
+<header><b>LuckyGuy</b><span>Estudio privado &nbsp; / &nbsp; Europa 2026/27</span></header>
+<section>
+<div class="kicker">V2 &nbsp; / &nbsp; Marcador exacto</div>
+<h1>¿Qué aporta cada estadística?</h1>
+<p>Se cuenta un acierto cuando el marcador final aparece entre las tres primeras opciones. Cada variante añade un único tipo de dato a la misma base.</p>
+<div class="controls">
+<select id="scope" aria-label="Partidos comparados"><option value="Híbrido reciente">Híbrido habitual · 92 partidos</option><option value="Diciembre">Diciembre reservado · 251 partidos</option><option value="Desde J2">Desde la jornada 2 · 1.320 partidos</option></select>
+<label><input type="checkbox" id="recent"> Solo con historial reciente de ambos equipos</label>
+</div>
+<div id="sample" class="help"></div><div id="ranking"></div>
+<div class="note" id="take" aria-live="polite"></div>
+</section>
+<section>
+<div class="head"><h2>Diferencia en el top 3</h2>
+<select id="ref" aria-label="Referencia de comparación"><option value="h">Frente al Híbrido</option><option value="v">Frente a la V2 base</option></select></div>
+<div id="changes" class="grid"></div>
+<p class="help">Las diferencias se expresan en puntos porcentuales. Si el intervalo de confianza del 95 % incluye cero, los datos son compatibles con un empate. Se remuestrearon 10.000 veces fechas completas, siempre en parejas.</p>
+<details><summary>Precisión y calidad de las probabilidades</summary>
+<table id="metrics"></table>
+<p class="help">Exacto mide solo la primera opción. 1X2 mide ganador o empate. Las pérdidas logarítmicas de marcador y 1X2 evalúan la probabilidad que recibió el resultado real. Cuanto menor es la pérdida, mejor.</p></details>
+</section>
+<section>
+<div class="head"><h2>Revisar los partidos</h2><select id="league" aria-label="Liga"></select></div>
+<select id="match" aria-label="Partido"></select>
+<div id="result"></div>
+<table id="detail"></table>
+</section>
+<section>
+<h2>Cómo interpretar la prueba</h2>
+<p>El Híbrido habitual tiene pronósticos completos para 92 partidos. Híbrido J2 es la reconstrucción por jornadas disponible en los 1.320. Diciembre se excluyó del ajuste. Las tres muestras se solapan.</p>
+<p>El filtro exige al menos cinco registros previos de cada estadística por equipo y uno de cada tipo en los últimos 45 días. Sirve para estudiar la cobertura. No interviene en el entrenamiento.</p>
+<details><summary>Entrenamiento, fuentes y límites</summary>
+<p>El Poisson regularizado usa localía, fuerza ofensiva, defensa rival y forma ofensiva y defensiva de los últimos diez partidos. Se evaluaron por separado los goles esperados (xG) y los remates a puerta a favor y en contra. Las dos variantes seleccionaron hasta 40 partidos anteriores, ponderados por antigüedad y ajustados por rival y localía.</p>
+<p>Se eligieron los parámetros por pérdida logarítmica de marcador antes de diciembre, sobre 4.297 partidos. El ajuste final usa 10.752 encuentros hasta el 30 de noviembre. La forma se actualiza con partidos previos, excluyendo la misma fecha y las jornadas posteriores o iguales. La evaluación completa desde la jornada 2 sigue cortes cronológicos y comparte datos de desarrollo.</p>
+<p>La temporada dispone de xG con revisión fechada para 1.047 de 1.410 encuentros. Se utilizaron tras la revisión de XG Mind o la entrega de 11footy. Los remates de Open Matchday cubren 1.410. Para los remates y los datos históricos sin fecha de publicación se supone disponibilidad a partir del día siguiente al partido. Puede haber correcciones posteriores. Es una reconstrucción retrospectiva.</p>
+<p>Los pronósticos del Híbrido se leen de la copia congelada. La pérdida del marcador se calcula reconstruyendo la distribución del simulador. Diciembre ya se había revisado en el paso anterior, por lo que conviene confirmar los hallazgos en nuevas jornadas.</p></details>
+</section>
+<footer><a href="por_partido.csv">Partidos en CSV</a><a href="por_liga.csv">Resultados por liga</a><a href="cobertura.csv">Cobertura</a><a href="comparacion.json">Métricas e intervalos</a><a href="pruebas.txt">Pruebas</a><a href="../../FUENTES_V2.md">Fuentes</a></footer>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const $=k=>document.getElementById(k),{scores,games}=JSON.parse($('data').textContent);
+const n=(v,d=2)=>v.toFixed(d).replace('.',','),pct=v=>n(v*100)+' %',pp=v=>(v>0?'+':'')+n(v*100);
+const fmt=s=>s.split('-').reverse().join('/'),names=['V2 + xG','V2 + remates a puerta','V2 base'];
+let S,group,part,labels;
+function update(){
+ S=scores[$('scope').value+($('recent').checked?' con historial reciente':'')];
+ labels=[S.referencia,...names];$('ref').options[0].textContent='Frente al '+S.referencia;
+ group=games.filter(g=>g.fecha>=S.inicio&&g.fecha<=S.fin&&g[S.referencia]&&(!$('recent').checked||g.historial_reciente=='1'));
+ if(group.length!==S.n)throw Error('La muestra no coincide');
+ $('sample').textContent=S.n+' partidos compartidos del '+fmt(S.inicio)+' al '+fmt(S.fin);
+ const colors=['#192e4f','#1964d5','#087f78','#899ab3'];
+ const order=labels.map((k,i)=>({k,i,v:S.modelos[k]})).sort((a,b)=>b.v.aciertos[1]-a.v.aciertos[1]);
+ $('ranking').innerHTML=order.map(({k,i,v})=>'<div class="bar"><b>'+k+'</b><div class="track"><div class="fill" style="--c:'+colors[i]+';width:'+v.metricas.top3*100+'%"></div></div><span class="hit">'+pct(v.metricas.top3)+'</span><span class="n">'+v.aciertos[1]+' de '+S.n+'</span></div>').join('');
+ const best=order.filter(o=>o.v.aciertos[1]===order[0].v.aciertos[1]).map(o=>o.k);
+ $('take').textContent=(best.length===1?best[0]+' encabeza la comparación. ':best.join(' y ')+' empatan en el primer puesto. ')+'Ninguna de las dos variantes muestra una ventaja concluyente sobre la V2 base en el top 3.';
+ $('metrics').innerHTML='<tr><th>Modelo</th><th>Exacto</th><th>1X2</th><th>Log<br>marcador</th><th>Log<br>1X2</th></tr>'+labels.map(k=>{const m=S.modelos[k].metricas;return '<tr><td>'+k+'</td><td>'+pct(m.top1)+'</td><td>'+pct(m.signo)+'</td><td>'+n(m.log_marcador,3)+'</td><td>'+n(m.log_1X2,3)+'</td></tr>'}).join('');
+ const prior=$('league').value;
+ $('league').replaceChildren(...[...new Set(group.map(g=>g.liga))].sort().map(k=>new Option(k,k)));
+ if(group.some(g=>g.liga===prior))$('league').value=prior;
+ changes();league()
+}
+function changes(){
+ const ref=$('ref').value==='v'?'V2 base':S.referencia;
+ $('changes').innerHTML=S.diferencias.filter(d=>d.contra===ref&&d.modelo!=='V2 base').map(d=>{
+ const [v,lo,hi]=d.cambio.top3;
+ return '<div class="block"><b>'+d.modelo+'</b><br><strong>'+pp(v)+' pp</strong><div class="ic">IC 95 % de '+pp(lo)+' a '+pp(hi)+' pp</div><small>'+d.ganados+' aciertos nuevos y '+d.perdidos+' perdidos</small></div>'}).join('')
+}
+function league(){
+ part=group.filter(g=>g.liga===$('league').value).reverse();
+ $('match').replaceChildren(...part.map((g,i)=>new Option(fmt(g.fecha).slice(0,5)+' · '+g.local+' — '+g.visita,i)));match()
+}
+function match(){
+ const g=part[Number($('match').value)];
+ $('result').textContent='Jornada '+g.jornada+' · '+g.local+'  '+g.final+'  '+g.visita;
+ $('detail').innerHTML='<tr><th>Modelo</th><th>Principal</th><th>Segundo</th><th>Tercero</th></tr>'+labels.map(k=>'<tr><td>'+k+'</td>'+g[k].split(' / ').map(s=>'<td class="'+(s===g.final?'pill':'')+'">'+s+'</td>').join('')+'</tr>').join('')
+}
+$('scope').onchange=$('recent').onchange=update;$('ref').onchange=changes;$('league').onchange=league;$('match').onchange=match;update();
+</script></html>

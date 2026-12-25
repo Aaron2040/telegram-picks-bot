@@ -1,0 +1,89 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LuckyGuy | Entrenamiento y control temporal</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#11233b;--muted:#556782;--blue:#2652be;--green:#05644c;--line:#dde5ee}
+body{font:15px/1.5 'Segoe UI',system-ui,sans-serif;background:#f4f7fb;color:var(--ink);margin:0;font-variant-numeric:tabular-nums}
+header{background:white;text-align:center;border-bottom:1px solid var(--line);padding:16px}
+.wordmark{display:inline-flex;align-items:center;gap:8px;letter-spacing:-1.1px;font-size:25px;font-weight:850;color:#111a2a}
+.brandClover{width:28px;height:35px}
+main{margin:auto;max-width:1020px;padding:30px 18px}
+h1,h2,p{margin:0 0 10px}h1{font-size:clamp(28px,4vw,38px);letter-spacing:-1.3px;line-height:1.18}h2{font-size:19px}
+p{max-width:92ch}
+small,.sub,footer{color:var(--muted);font-size:13px}
+.label{font-size:12px;letter-spacing:1.2px;color:var(--blue);font-weight:750;text-transform:uppercase;margin-bottom:7px}
+nav{margin:18px 0;display:flex;gap:7px;flex-wrap:wrap}
+button,select{padding:10px 14px;background:white;border:1px solid #cfd8e6;border-radius:10px;color:inherit;cursor:pointer;font:inherit;font-size:14px}
+button.on{color:white;background:var(--ink);border-color:var(--ink)}
+button:hover,select:hover{border-color:var(--blue)}
+select{margin-left:auto;max-width:100%}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+section,.card{padding:21px;background:white;border:1px solid var(--line);border-radius:16px;margin-bottom:16px}
+.card b{display:block;font-size:29px;letter-spacing:-.8px;margin:7px 0}
+.card:nth-child(2){background:#132a4a;color:#fff}.card:nth-child(2) small{color:#d7e6ff}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap;text-align:right}
+th,td{padding:10px 9px;border-bottom:1px solid var(--line)}
+tr:last-child td{border:0}
+th{font-size:12px;background:#f2f5fa;color:#3e5470}
+td:first-child,th:first-child{text-align:left;font-weight:600}
+tr:hover td{background:#f6f9fc}
+.good{color:var(--green);font-weight:700}.bad{color:#a33731}
+.gauge{display:grid;grid-template-columns:120px 1fr 58px;gap:12px;align-items:center;margin:12px 0}
+.gauge div{height:10px;border-radius:4px;background:#f0f4f8}
+.gauge i{display:block;background:#889bb7;border-radius:4px;height:10px}
+.gauge b{text-align:right}
+aside{padding:14px 16px;background:#e7f1ff;border-left:3px solid var(--blue);font-size:14px;border-radius:0 10px 10px 0;margin-top:16px}
+summary{font-weight:700;cursor:pointer}details p{margin-top:10px}
+@media(max-width:650px){main{padding:20px 11px}section{padding:14px}.grid{grid-template-columns:1fr;gap:8px;margin-bottom:15px}
+.card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px;margin:0;padding:11px 15px}.card small{grid-column:1/-1}.card b{font-size:23px;margin:0}
+nav{gap:6px}select{margin:0;width:100%}button{font-size:13px;padding:8px 11px}th,td{padding:8px}.gauge{grid-template-columns:102px 1fr 43px}}
+@media print{body{background:white}section{break-inside:avoid}nav{display:none}}
+</style>
+<header>__MARCA__</header><main><div class="label">Laboratorio de fútbol europeo / 2026-27</div>
+<h1>¿Se mantiene la mejora al avanzar la temporada?</h1>
+<p>Compara la referencia con dos formas de elegir los ajustes. La prueba progresiva toma las decisiones antes de cada bloque. El candidato usa la configuración elegida al revisar la muestra completa.</p>
+<nav id="bar"></nav><div id="body"></div>
+<section><details><summary>Cómo se entrenaron y evaluaron los modelos</summary>
+<p>El Híbrido J2 y la V2 comparten 1.320 partidos terminados de diez ligas, desde la jornada 2 hasta el 22 de diciembre de 2026. Los 120 partidos que figuraban como pendientes se archivaron aparte. El ensayo UEFA usa otros 270 partidos entre J2 y J6. Las 72 previsiones europeas pendientes quedan solo en el laboratorio.</p>
+<p>Sobre cada modelo previo se entrenaron 12 ajustes de la distribución completa de goles. Se compararon tres grupos de señales y cuatro niveles de regularización. El primero aprende de la frecuencia de los marcadores, el segundo añade forma y fuerza relativa y el tercero considera remates, córners, descanso y empates anteriores. Se pudieron sustituir todos los marcadores del top 3.</p>
+<p>Para 1X2 se entrenaron seis configuraciones de regresión logística en dos etapas. Se estima si habrá empate y después la ventaja local si el partido se decide. También se probó conservar la probabilidad de empate y recalibrar únicamente el reparto entre local y visitante. La señal X se activa por la razón entre su probabilidad y la de la victoria más probable. El cociente de decisión es distinto de la probabilidad anunciada.</p>
+<p>La selección de marcadores prioriza top 3 y después top 1, acotando el deterioro de la pérdida logarítmica. La elección del signo prioriza el número de aciertos, con un cuarto de punto adicional por cada empate acertado. Se admite como máximo un deterioro de 0,005 en pérdida logarítmica y del 0,3 % en aciertos del signo sobre la referencia.</p>
+<p>En la prueba progresiva se cambian los parámetros desde que existen 350 antecedentes nacionales o 95 internacionales de evaluación. Hasta entonces se usa la referencia. En torneos europeos se respeta también el inicio de la jornada más temprana del bloque. Los pesos originales de la temporada ya se habían evaluado en esta muestra. Las comparaciones son retrospectivas.</p>
+<p>Los intervalos del 95 % se obtienen con 5.000 remuestreos por fecha. Describen la variabilidad de la comparación y no corrigen el efecto de probar varias configuraciones. El error Brier del empate mide el error cuadrático de la probabilidad X. En las pérdidas, los valores menores indican mejor ajuste.</p>
+<p>Los conteos se entrenan por separado con una pérdida robusta y penalización hacia la estimación de partida. Goles y rojas conservan las cantidades de base. Las paradas se recalculan al ajustar los remates a puerta. La exactitud usa el entero más cercano y el error absoluto usa el valor decimal.</p>
+</details></section><footer>Fuentes locales del proyecto. Panel y fichero de entrenamiento de goles de la V2, partidos históricos normalizados, calendarios y tablas del ensayo UEFA anterior. Sin consultas en vivo ni cambios en Telegram.</footer></main>
+<script>
+const info=__DATA__,titles={H:'Híbrido J2',V2:'V2',EU:'UEFA'},names=['Base','Candidato','Progresiva']
+let tag='V2',part='Total'
+const n=(x,u=0)=>x.toLocaleString('es-PE',{minimumFractionDigits:u,maximumFractionDigits:u}).replaceAll(',','_').replace('.',',').replaceAll('_','.')
+const pct=(x,u=2)=>n(100*x,u)+' %', diff=x=>(x>0?'+':'')+n(x)
+const table=(h,rows)=>'<div class="scroll"><table><thead><tr>'+h.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+const card=(t,v,l)=>'<div class="card"><span>'+t+'</span><b>'+v+'</b><small>'+l+'</small></div>'
+const seg=s=>s==='Total'?'Todos los partidos':s==='Cierre'?(tag==='EU'?'Jornada 6':'Diciembre'):Number(s)?(tag==='EU'?'Jornada '+s:['Agosto','Septiembre','Octubre','Noviembre','Diciembre'][Number(s)-8]):({champions:'Champions League',europa:'Europa League',conference:'Conference League'}[s]||s)
+function show(k,blk='Total'){
+ tag=k;part=blk
+ const a=info.result[tag],r=names.map(m=>a.perfiles[m][part]),[b,c,g]=r
+ const slices=Object.keys(a.perfiles.Base).sort((x,y)=>['Total','Cierre'].includes(x)?-1:['Total','Cierre'].includes(y)?1:0).filter(s=>s!==(tag==='EU'?'6':'12'))
+ document.querySelector('#bar').innerHTML=Object.entries(titles).map(([s,v])=>'<button class="'+(s===tag?'on':'')+'" onclick="show(\''+s+'\')">'+v+'</button>').join('')+'<select aria-label="Periodo o competición" onchange="show(tag,this.value)">'+slices.map(t=>'<option value="'+t+'" '+(part===t?'selected':'')+'>'+seg(t)+'</option>').join('')+'</select>'
+ const s=a.incertidumbre.Progresiva
+ let output='<div class="grid">'+r.map((x,i)=>card(names[i]+' / Top 3',pct(x.top3/x.n),x.top3+' de '+n(x.n)+' marcadores')).join('')+'</div>'
+ output+='<section><h2>'+titles[tag]+' / '+seg(part)+'</h2>'+table(['Perfil','Top 1','Top 3','1X2','X elegidas','X acertadas','1-1 principal'],r.map((x,i)=>[names[i],x.primero,x.top3,x.signo+' / '+pct(x.signo/x.n),x.x_elegidas,x.x_aciertos+' de '+x.x_reales,x.uno_uno]))+
+ '<aside>Con la selección progresiva cambió el conjunto de tres marcadores en '+g.reemplazos+' de '+n(g.n)+' partidos. La diferencia frente a la base fue de '+diff(g.top3-b.top3)+' en top 3 y '+diff(g.signo-b.signo)+' en 1X2.</aside></section>'
+ output+='<section><h2>Frecuencia del 1-1 como primera opción</h2>'+[...r.map(x=>x.uno_uno),b.r11].map((v,i)=>'<div class="gauge"><span>'+(names[i]||'1-1 reales')+'</span><div><i style="width:'+100*v/b.n+'%;background:'+['#91a2bd','#3261c5','#122e53','#07825e'][i]+'"></i></div><b>'+v+'</b></div>').join('')+'<p class="sub">Un 1-1 puede ser el resultado individual más probable aunque la suma de todas las victorias locales sea superior.</p></section>'
+ output+='<section><h2>Calidad de las probabilidades</h2>'+table(['Perfil','Log loss marcador','Log loss 1X2','Brier X','RPS','Error en goles'],r.map((x,i)=>[names[i],...[x.log_goles,x.log_1x2,x.brier_x,x.rps,x.mae_goles].map(z=>n(z,5))]))+
+ '<p class="sub">El error de goles está medido por equipo. Los porcentajes y la decisión 1X2 se calculan por separado del orden del marcador exacto.</p></section>'
+
+ if(part==='Total'){
+  output+='<section><h2>Cambios en la prueba progresiva</h2>'+table(['Objetivo','Aciertos nuevos','Aciertos perdidos','Saldo','IC 95 % en puntos'],['Top 1','Top 3','1X2'].map((t,i)=>[t,s.ganados[i],s.perdidos[i],diff(s.ganados[i]-s.perdidos[i]),s.intervalos[i].map(z=>n(z*100,2)).join(' a ')]))+
+  '<p class="sub">Comparación por fecha contra la base. Un intervalo que contiene el cero indica que el cambio podría explicarse por variación de la muestra.</p></section>'
+ }
+ if(['Total','Cierre'].includes(part)){
+   const z=info.stats.filter(a=>a.modelo===tag&&a.corte===part),base=z.slice(0,10),updated=z.slice(10)
+   const sum=rows=>rows.reduce((v,r)=>v+Number(r.exactos),0)
+   output+='<section><h2>Prueba independiente de estadísticas</h2><p>El ajuste pasó de '+n(sum(base))+' a '+n(sum(updated))+' cantidades exactas en '+n(20*b.n)+' comparaciones. Cada categoría tiene '+n(2*b.n)+' observaciones por equipo-partido.</p>'+
+   table(['Categoría','Base','Ajustada','Diferencia','MAE base','MAE ajustado'],base.map((x,i)=>[x.categoria,x.exactos,updated[i].exactos,diff(updated[i].exactos-x.exactos),n(+x.mae,3),n(+updated[i].mae,3)]))+'<p class="sub">El MAE mide el error absoluto medio. El conteo de rojas suele ser cero y eleva el promedio de aciertos.</p></section>'
+ }
+ document.querySelector('#body').innerHTML=output
+}
+show('V2')
+</script></html>

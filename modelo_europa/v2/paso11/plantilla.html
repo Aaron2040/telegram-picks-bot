@@ -1,0 +1,184 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LuckyGuy | Ligas y torneos UEFA</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.45 "Segoe UI",system-ui,sans-serif;color:#101725;margin:0;background:#f6f8fc;--ink:#101725;--muted:#56647b;--line:#d9e1ec;--accent:#234ab0;--tint:#eef3ff;--green:#056a4c;font-variant-numeric:tabular-nums}
+body.europa{--accent:#ab4703;--tint:#fff3e9}body.conference{--accent:#006746;--tint:#e5f6ef}
+header{display:flex;flex-direction:column;align-items:center;background:white;border-bottom:1px solid var(--line);padding:21px 12px 0;gap:18px}
+.wordmark{display:inline-flex;align-items:center;font-family:"Segoe UI",sans-serif;font-weight:850;font-size:26px;letter-spacing:-1.2px;line-height:1.1;gap:8px;color:#080d18}.brandClover{width:29px;height:36px}
+nav,.switch{display:flex;gap:5px}button,select,input{font:inherit;cursor:pointer;color:inherit;min-height:42px;border-radius:10px;border:1px solid var(--line);background:white;padding:9px 14px;max-width:100%}
+button{font-weight:600}button:hover,select:hover{border-color:var(--accent);color:var(--accent);background:var(--tint)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #7299ff;outline-offset:2px}
+nav button{border:0;border-bottom:3px solid transparent;background:none;border-radius:0;padding:9px 18px 13px;color:var(--muted)}
+nav button.on{color:var(--accent);border-bottom-color:var(--accent)}
+main{max-width:1090px;margin:0 auto;padding:27px 22px 46px}
+section,.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin:17px 0;box-shadow:0 3px 6px #23354c04;min-width:0}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,4vw,36px);line-height:1.17;letter-spacing:-1.1px;margin-bottom:7px}
+h2{font-size:20px;letter-spacing:-.45px;margin-bottom:11px}h3{font-size:16px;margin:12px 0 5px}
+small,.sub{font-size:13px;color:var(--muted)}p{margin:6px 0 11px}
+.label{color:var(--accent);font-size:11px;font-weight:750;letter-spacing:1.3px;text-transform:uppercase;margin-bottom:8px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.switch{background:#e8edf5;padding:4px;border-radius:12px;max-width:100%;flex-wrap:wrap}
+.switch button{min-height:36px;padding:7px 13px;font-size:14px;border:0;background:none;color:#43536a}
+.switch button.on{background:white;color:var(--accent);box-shadow:0 2px 6px #10294d0e}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:20px 0}
+.card{border-radius:16px;background:white;border:1px solid var(--line);padding:18px;min-width:0}
+.card:first-child{background:#142643;color:white;border-color:#142643}.card:first-child .sub{color:#d5e1f8}
+.card strong{display:block;font-size:clamp(22px,4vw,31px);letter-spacing:-1px;line-height:1.26;margin:6px 0}.card b{font-size:14px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.cols section{margin:0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px;text-align:right}
+td,th{padding:11px 10px;border-bottom:1px solid #e6ecf4}th{background:#f4f7fb;color:#45546c;font-size:12px;font-weight:650}td:first-child,th:first-child{text-align:left}td:first-child{font-weight:600}
+tr:hover td{background:#f5f8fc}
+td.hot{color:var(--green);background:#e7f7ed;font-weight:700}.hint{background:var(--tint);color:var(--accent);border-radius:12px;padding:13px 17px;margin-top:18px;font-size:14px}
+.line{display:grid;grid-template-columns:86px 1fr 48px;align-items:center;gap:10px;margin:13px 0 1px;font-size:14px}
+.line i{display:block;background:#cad6e9;height:11px;border-radius:4px}
+.line div{background:#f3f6fb;border-radius:4px}
+.line b{text-align:right}.line.strong i{background:var(--accent)}
+summary{font-weight:700;cursor:pointer}details{margin-top:15px}details p{font-size:14px}
+.tableStand td:nth-child(2),.tableStand th:nth-child(2){text-align:left;font-weight:650}
+.tableStand td:last-child{font-weight:800;background:var(--tint);color:var(--accent)}
+.tableStand td:first-child{border-left:4px solid #bec9d8}
+.tableStand tr.direct td:first-child{border-color:#099467}
+.tableStand tr.playoff td:first-child{border-color:#d59427}
+.tableStand tr:nth-child(8) td,.tableStand tr:nth-child(24) td{border-bottom:2px solid #a9bbd0}
+.tableStand td:first-child,.tableStand th:first-child{text-align:center;width:45px}
+.pill{display:inline-block;background:var(--tint);color:var(--accent);padding:6px 11px;font-weight:700;font-size:13px;border-radius:8px}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 10px}.controls input{flex:1;min-width:140px;cursor:text}
+.fixtures{display:grid;grid-template-columns:minmax(260px,40%) 1fr;gap:15px;align-items:start}
+.results{display:flex;flex-direction:column;max-height:760px;overflow:auto;gap:8px;padding:4px;scrollbar-width:thin;min-width:0}
+.results button{min-height:auto;font-weight:550;flex:none;border-radius:13px;text-align:left;padding:11px 14px}
+.results button.on{background:var(--tint);border-color:var(--accent);color:var(--accent)}
+.results button small{display:block;margin-bottom:4px;font-weight:500;font-size:12px}
+.results span{display:flex;justify-content:space-between;gap:8px}
+.results button b{font-size:15px}.detail{padding:19px;margin:4px 0}
+.clubs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:12px;margin:15px 0;font-size:clamp(15px,2vw,19px);font-weight:750;letter-spacing:-.3px}
+.score{background:#101725;color:white;border-radius:10px;padding:8px 14px;white-space:nowrap}
+.odds{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;text-align:center;margin:9px 0}
+.odds div{background:#f4f6fb;padding:10px 3px;border-radius:10px;font-weight:700;font-size:17px}
+.odds small{display:block;font-weight:500}.odds .featured{background:#ffedbf;color:#694308}
+.odds .hot{background:#dff6e9;color:var(--green)}
+.up{color:var(--green)}.down{color:#bc2b36}
+.detail th,.detail td{padding:7px;font-size:13px}
+.detail th:nth-child(3),.detail td:nth-child(3){text-align:center}
+.detail td:first-child,.detail th:first-child{text-align:right}
+a{color:var(--accent)}footer{font-size:12px;color:var(--muted);margin:30px 0}footer a{margin-right:15px}
+@media(max-width:720px){
+header{padding:14px 4px 0;gap:11px}.wordmark{font-size:23px}nav button{padding:9px 10px;font-size:13px}main{padding:17px 12px}
+.cards{gap:6px;margin:14px 0}.card{padding:12px 8px}.card b{font-size:12px}.card .sub{font-size:11px}.card strong{font-size:20px}
+section,.panel{padding:15px;margin:12px 0}.cols,.fixtures{grid-template-columns:minmax(0,1fr);gap:10px}.results{max-height:236px}
+.switch button{font-size:12px;padding:6px 9px}.controls select,.controls input{padding:8px;font-size:14px}
+.scroll table{font-size:13px}td,th{padding:8px 6px}.tableStand td:nth-child(2){white-space:normal;min-width:100px}.tableStand td:last-child,.tableStand th:last-child{position:sticky;right:0;background:var(--tint)}
+.detail td,.detail th{padding:6px 3px;font-size:12px}.detail td:nth-child(3){white-space:normal}
+.clubs{gap:6px;font-size:15px}.score{padding:6px 8px}.top h2{margin:0}.odds div{font-size:15px}
+}
+</style></head>
+<body><header>__BRAND__<nav id="nav"></nav></header>
+<main><div id="body"></div>
+<footer>Laboratorio privado de LuckyGuy. Copia de las ligas al 22 de diciembre de 2026 y competiciones UEFA consultadas el 24 de diciembre de 2026 UTC. Las horas del calendario están en UTC. Esta vista funciona sin conexión.<p>
+<a href="https://www.uefa.com/uefachampionsleague/standings/">UEFA Champions League</a>
+<a href="https://www.uefa.com/uefaeuropaleague/standings/">UEFA Europa League</a>
+<a href="https://www.uefa.com/uefaconferenceleague/standings/">UEFA Conference League</a>
+<a href="https://www.espn.com/soccer/standings/_/league/uefa.champions">ESPN</a>
+</p></footer></main>
+<script>
+const data=__DATA__, $=s=>document.querySelector(s), body=$('#body'), names=['V2 base','Selectiva','Más empates'],tabs=['Comparación','Ligas','Torneos UEFA'], comps=['champions','europa','conference'],leagues=Object.keys(data.report).slice(3);
+let tab=0,comp='champions',league='Premier League',view=0,round='all',status='all',q='',profile=2,selected=0,cut='J2+';
+const esc=t=>String(t).replace(/[&<>"]/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[s])),pct=(n,k=1)=>n==null?'—':(n*100).toFixed(k).replace('.',',')+' %',nf=n=>new Intl.NumberFormat('es-ES').format(n);
+const wrap=(head,rows,c='')=>'<div class="scroll"><table class="'+c+'"><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';
+const tr=(arr,cl='')=>'<tr class="'+cl+'">'+arr.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+const btns=(labels,i,handler)=>labels.map((s,n)=>'<button class="'+(n===i?'on':'')+'" aria-pressed="'+(n===i)+'" onclick="'+handler+'('+n+')">'+s+'</button>').join('');
+const cards=rows=>'<div class="cards">'+rows.map(a=>'<div class="card"><b>'+a[0]+'</b><strong>'+a[1]+'</strong><div class="sub">'+a[2]+'</div></div>').join('')+'</div>';
+const options=(items,cur)=>items.map(v=>'<option '+(v===cur?'selected':'')+'>'+esc(v)+'</option>').join('');
+function reset(){selected=0;q='';round='all';status='all'}
+function go(i){tab=i;view=0;reset();render()}
+function leagueChange(k){league=k;reset();render()}
+function changeComp(i){comp=comps[i];view=0;reset();render()}
+function switchView(i){view=i;reset();render()}
+function switchProfile(i){profile=i;render()}
+function render(){
+document.body.className=tab===2?comp:'';
+$('#nav').innerHTML=btns(tabs,tab,'go')
+if(tab===0)return report()
+const c=data.cup[comp],a=data.euro[comp];
+if(tab===2){
+body.innerHTML='<div class="label">Temporada 2026/27</div><div class="top"><h1>'+data.titles[comp]+'</h1><div class="switch">'+btns(['Champions','Europa League','Conference'],comps.indexOf(comp),'changeComp')+'</div></div>'+
+cards([['Clasificación','36 clubes','Seis jornadas completas'],['Top 3',pct(a.top3/a.n),a.top3+' de 90 desde J2'],['Resultado 1X2',pct(a.signo.hits/a.n),a.signo.hits+' de 90 desde J2']])+
+'<div class="switch" style="width:fit-content">'+btns(['Clasificación','Partidos','Estadísticas'],view,'switchView')+'</div><div id="cupbody"></div>'
+if(view===0)$('#cupbody').innerHTML='<section><div class="top"><h2>Fase de liga</h2><span class="pill">'+(comp==='conference'?'Clasificación final':'Provisional tras J6')+'</span></div><p class="sub"><b style="color:#05714d">1 a 8 · Octavos</b> &nbsp; <b style="color:#985d02">9 a 24 · Play-off</b> &nbsp; 25 a 36 · Fuera de clasificación</p>'+
+wrap(['#','Equipo','PJ','G','E','P','GF','GC','DG','Pts'],c.tabla.map(t=>tr([t.pos,esc(t.equipo),t.pj,t.g,t.e,t.p,t.gf,t.gc,t.dg,t.pts],t.pos<=8?'direct':t.pos<=24?'playoff':'')),'tableStand')+'<p class="sub">Orden de ESPN. Puntos y estadísticas recalculados con los 108 resultados del torneo. <a href="'+c.oficial+'">Consultar UEFA</a></p></section>'
+if(view===2)$('#cupbody').innerHTML='<section><h2>Precisión por equipo desde la jornada 2</h2>'+wrap(['Estadística','Aciertos','Exactitud','Error medio'],data.fields.map((m,i)=>tr([m,a.exactos[i]+' / 180',pct(a.exactos[i]/180),a.mae[i].toFixed(2).replace('.',',')+(i===10?' pp':'')])))+
+'<p class="sub">Se redondea al entero más próximo. La posesión se mide en puntos porcentuales. Datos de 90 encuentros y 180 actuaciones de equipo.</p></section>'
+if(view===1)fixtures()
+}else{
+body.innerHTML='<div class="label">Diez ligas europeas</div><div class="top"><h1>Partidos de liga</h1><select aria-label="Liga" onchange="leagueChange(this.value)">'+options(leagues,league)+'</select></div><p class="sub">Los perfiles experimentales cambian el orden del top 3 y la decisión 1X2. Las cantidades por equipo se conservan.</p><div class="switch" style="width:fit-content">'+btns(names,profile,'switchProfile')+'</div>';fixtures()
+}}
+
+function report(){
+ const z=data.report[cut],n=z[0].n;
+ function bars(k){return z.map((r,i)=>'<div class="line '+(i===2?'strong':'')+'"><span>'+names[i]+'</span><div><i style="width:'+100*r[k]/Math.max(1,...z.map(u=>u[k]))+'%"></i></div><b>'+r[k]+'</b></div>').join('')}
+ body.innerHTML='<div class="label">Prueba retrospectiva / 2026-27</div><div class="top"><h1>Empates y marcadores</h1><select aria-label="Muestra" id="sample" onchange="cut=this.value;report()">'+options(Object.keys(data.report),cut)+'</select></div>'+
+ '<p class="sub">'+n+' partidos de liga desde la jornada 2. Los torneos UEFA se evalúan por separado.</p>'+
+ cards([['Top 3 conservado',pct(z[2].top3/n,2),z[2].top3+' aciertos entre '+n],['Empates detectados',z[2].x_hit+' de '+z[2].x_true,'En '+z[2].x_pick+' selecciones de X'],['Menos 1-1',z[0].unos-z[2].unos,'De '+z[0].unos+' a '+z[2].unos+' como primera opción']])+
+ '<section><h2>Resultados por perfil</h2>'+wrap(['Perfil','Top 1','Top 3','1X2','X elegida','X correcta','Precisión X'],z.map((r,i)=>tr([names[i],r.top1,r.top3,r.hits+' / '+pct(r.hits/r.n,2),r.x_pick,r.x_hit,r.x_pick?pct(r.x_hit/r.x_pick):'—'])))+
+ '<div class="hint">Los dos ensayos reordenan los mismos tres marcadores. La cobertura se conserva por diseño. Al permitir cambiar los tres libremente, el ensayo obtuvo 367 aciertos de 1.320 frente a los 370 iniciales.</div></section>'+
+ '<div class="cols"><section><h2>1-1 en primer lugar</h2>'+bars("unos")+'</section><section><h2>Empates acertados</h2>'+bars("x_hit")+'</section></div>'+
+ '<section><h2>Cómo interpretar la prueba</h2><p><b>Selectiva.</b> Ajusta la probabilidad de empate con una regresión logística regularizada. Elige X cuando alcanza al menos el 80 % de la probabilidad de la victoria más probable. El porcentaje mostrado conserva su valor calibrado.</p>'+
+ '<p><b>Más empates.</b> Conserva las probabilidades de la V2 original y elige X si su probabilidad alcanza el 70 % de la mayor entre las dos victorias. El umbral es una regla de decisión. No significa que haya un 70 % de probabilidad de empate.</p>'+
+ '<details><summary>Entrenamiento y control de fechas</summary><p>Cada mes se ajustan los coeficientes con partidos anteriores. Se probaron señales de forma, remates, equilibrio de fuerzas y actividad europea. La opción selectiva usa ocho variables de las previsiones de goles y signo, con penalización 240. La corrección del orden compara la frecuencia observada de nueve familias de marcadores con la frecuencia prevista y suaviza los ajustes con una referencia de 3.000 partidos. Cambia el primer marcador solo cuando era 1-1.</p>'+
+ '<p>Agosto conserva las probabilidades de partida. La elección selectiva y el orden se fijaron con 1.069 partidos anteriores a diciembre. Este bloque final ya se había examinado en pruebas del proyecto. El perfil Más empates se eligió después de comparar la temporada completa. La comparación es exploratoria.</p>'+
+ '<p>En el total, la selectiva sumó dos aciertos 1X2. El intervalo del 95 % de la diferencia va de -0,13 a +0,46 puntos porcentuales, con 5.000 remuestreos de días. Su pérdida logarítmica subió de 0,97387 a 0,97470. Sin evidencia suficiente para sustituir la V2.</p></details></section>'+
+ '<section><div class="top"><h2>Torneos europeos</h2><button onclick="go(2)">Ver clasificaciones</button></div>'+
+ wrap(['Fase de liga','J2 a J6','Top 1','Top 3','Aciertos 1X2'],[...comps,'conjunto'].map(k=>{let r=data.euro[k];return tr([data.titles[k]||'Total UEFA',r.n,r.top1,r.top3+' / '+pct(r.top3/r.n),r.signo.hits+' / '+pct(r.signo.hits/r.n)])}))+
+ '<p class="sub">El modelo europeo sigue sin elegir X como favorito. Hubo 52 empates de 270 en J2 a J6. Las dos reglas nacionales quedan fuera de esta evaluación.</p>'+
+ '<details><summary>Datos de las competiciones UEFA</summary><p>El modelo europeo adapta el núcleo Poisson de la V2. Entrenó con 396 partidos de la fase de liga anterior, historial nacional disponible y solo los partidos europeos terminados antes del inicio de cada jornada. Estima ataque, defensa, localía y torneo. Cuando hay datos de remates suaviza los goles con la conversión de tiros y tiros a puerta.</p>'+
+ '<p>Se cruzaron 61 clubes con las diez ligas actuales. Los demás dependen más de su historial europeo. Se comprobaron los 324 resultados con ESPN y la copia local. Se descartaron 18 duplicados y se completaron 18 fichas. Las tablas se usan para consulta, nunca para anticipar resultados.</p>'+
+ '<p>Las cantidades por club combinan promedios del torneo con producción y concesión de ambos equipos. Hay 36 partidos próximos en cada una de Champions y Europa League. J7 y J8 se estiman con el mismo corte. Conference terminó su fase de liga y queda pendiente el sorteo.</p></details></section>'
+}
+let all=[],shown=[];
+function fixtures(){
+ all=tab===1?data.games.filter(g=>g.liga===league):data.cup[comp].partidos.map(g=>({local:g.equipos[0],visita:g.equipos[1],fecha:g.fecha,hora:g.utc.slice(11,16),jornada:g.jornada,final:g.goles,p:g.previa.probabilidad,previsto:g.previa.estimacion,real:g.goles?g.stats.map((s,i)=>[g.goles[i],...s]):null,top3:g.previa.marcadores.slice(0,3).map(t=>[t.local,t.visita]),hasta:g.previa.hasta}))
+ all.sort((a,b)=>Number(!!a.final)-Number(!!b.final)||(a.final?b.fecha.localeCompare(a.fecha):a.fecha.localeCompare(b.fecha)))
+ const rounds=[...new Set(all.map(r=>r.jornada))].sort((a,b)=>a-b)
+ body.insertAdjacentHTML('beforeend',(tab===2&&comp==='conference'?'<p class="hint">Fase de liga finalizada. El <a href="https://www.uefa.com/uefaconferenceleague/news/02ac-22545d067aa6-10216de993f0-1000--uefa-conference-league-knockout-phase-play-off-draw-when-is-/">sorteo de los cruces</a> está previsto para el 15 de enero de 2027.</p>':'')+
+ '<div class="controls"><select aria-label="Estado" id="status" onchange="status=this.value;refresh()"><option value="all">Todos los partidos</option><option value="done">Finalizados</option><option value="next">Programados</option></select>'+
+ '<select id="round" aria-label="Jornada" onchange="round=this.value;refresh()"><option value="all">Todas las jornadas</option>'+rounds.map(x=>'<option value="'+x+'">Jornada '+x+'</option>').join('')+'</select><input id="find" type="search" aria-label="Buscar equipo" placeholder="Buscar equipo" oninput="q=this.value;refresh()"></div>'+
+ '<div class="sub" id="summary"></div><div class="fixtures"><div class="results" id="list"></div><section class="detail" id="detail"></section></div>')
+ $('#round').value=round;$('#status').value=status;$('#find').value=q;refresh(selected)
+}
+const norm=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+function refresh(i=0){
+ shown=all.filter(g=>(round==='all'||g.jornada==round)&&(status==='all'||(status==='done')===!!g.final)&&norm(g.local+' '+g.visita).includes(norm(q)))
+ $('#summary').textContent=shown.length+' encuentros'
+ $('#list').innerHTML=shown.map((g,j)=>'<button onclick="pick('+j+')"><small>J'+g.jornada+' / '+g.fecha+(g.hora?' / '+g.hora+' UTC':'')+'</small>'+[g.local,g.visita].map((s,k)=>'<span>'+esc(s)+'<b>'+(g.final?g.final[k]:'')+'</b></span>').join('')+'</button>').join('')
+ pick(i<shown.length?i:0)
+}
+function pick(i){
+ selected=i
+ const g=shown[i],doc=$('#detail')
+ document.querySelectorAll('#list button').forEach((b,k)=>b.classList.toggle('on',k===i))
+ if(!g){doc.innerHTML='<p>No hay encuentros para esos filtros.</p>';return}
+ const pr=tab===1&&profile===1?g.calibrada:g.p
+ const best=pr.indexOf(Math.max(...pr)),choice=tab===1?g.pick[profile]:best
+ const actual=g.final?Math.sign(g.final[1]-g.final[0])+1:null
+ let scores=g.top3.slice()
+ if(tab===1&&profile===0)scores=g.original
+ const cell=(j,k,est)=>{
+ let y=g.real?.[j][k],z=g.previsto?.[j][k]
+ if(est)return '<td>'+(z==null?'—':Math.round(z))+'</td>'
+ if(y==null)return '<td>—</td>'
+ let a=z==null?null:Math.round(z),v=Math.round(y)
+ return '<td class="'+(v===a?'hot':'')+'">'+(a==null||a===v?'':v>a?'<span class="up">↑ </span>':'<span class="down">↓ </span>')+v+'</td>'
+ }
+ doc.innerHTML='<div class="top"><span class="pill">'+(g.final?'Finalizado':'Programado')+'</span><small>J'+g.jornada+' / '+g.fecha+'</small></div>'+
+ '<div class="clubs"><span>'+esc(g.local)+'</span><span class="score">'+(g.final?g.final.join(' - '):'VS')+'</span><span>'+esc(g.visita)+'</span></div>'+
+ '<h3>Pronóstico 1X2</h3><div class="odds">'+['1 / Local','X / Empate','2 / Visita'].map((s,k)=>'<div class="'+(k===choice?(choice===actual?'hot':'featured'):'')+'"><small>'+s+'</small>'+pct(pr[k])+'</div>').join('')+'</div>'+
+ '<div class="sub">Elección <b>'+['1','X','2'][choice]+'</b>'+(choice!==best?' por regla de empate. La probabilidad más alta es '+['1','X','2'][best]+'.':'')+'</div>'+
+ '<h3>Tres marcadores principales</h3><div class="odds">'+[1,0,2].map(k=>'<div class="'+(g.final&&g.final.join()==scores[k].join()?'hot':k===0?'featured':'')+'">'+scores[k].join(' - ')+'</div>').join('')+'</div>'+
+ '<p class="sub">Principal en el centro. El verde identifica aciertos con resultado disponible.</p>'+
+ '<h3>Estadísticas por equipo</h3><div class="scroll"><table><thead><tr><th>Prev.</th><th>Local</th><th>Estadística</th><th>Visita</th><th>Prev.</th></tr></thead><tbody>'+
+ data.fields.slice(0,tab===1?10:11).map((name,k)=>'<tr>'+cell(0,k,true)+cell(0,k,false)+'<td>'+esc(name)+'</td>'+cell(1,k,false)+cell(1,k,true)+'</tr>').join('')+
+ '</tbody></table></div><p class="sub">Antecedentes hasta '+esc(g.hasta)+'. '+(!g.previsto?'La primera jornada europea carece de antecedentes de conteos de esta fase. ':'')+'Una raya indica un dato pendiente o no disponible.</p>'
+}
+render()
+</script></body></html>

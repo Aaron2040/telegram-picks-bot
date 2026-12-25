@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Análisis de LuckyGuy</title>
+<link rel="stylesheet" href="/modelo/app.css">
+<script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+<script src="/modelo/clubes.js" defer></script>
+<script src="/modelo/torneos.js" defer></script>
+<script src="/modelo/globe.js" defer></script>
+<script src="/modelo/app.js" defer></script>
+</head>
+<body>
+<main>
+<header><strong class="wordmark" dir="ltr"><svg class="brandClover" viewBox="870 384 246 302" aria-hidden="true" focusable="false" fill="none" stroke="#000" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M993 491
+    C1001 445 1003 391 1041 391 C1061 391 1069 406 1073 422
+    Q1074 428 1081 429 C1097 432 1109 443 1109 460
+    C1109 494 1073 495 1008 505
+    C1073 515 1109 516 1109 550 C1109 567 1097 578 1081 581
+    Q1074 582 1073 589 C1069 605 1061 619 1041 619
+    C1003 619 1001 565 993 520
+    C985 565 983 619 945 619 C925 619 917 605 913 589
+    Q912 582 905 581 C889 578 877 567 877 550
+    C877 516 913 515 978 505
+    C913 495 877 494 877 460 C877 443 889 432 905 429
+    Q912 428 913 422 C917 406 925 391 945 391
+    C983 391 985 445 993 491 Z"/>
+  <path d="M993 520 C990 583 991 637 1025 679"/>
+</svg> LuckyGuy</strong>
+<button class="windowToggle" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span></span></button>
+</header>
+<div id="message" role="status"><i class="spin"></i> Comprobando acceso…</div>
+<div id="content" hidden>
+<div class="matchPane">
+<div class="controls">
+<label><span id="season">Temporada</span><select id="source"><option value="1">Programados</option><option value="0">Finalizados</option></select></label>
+<select hidden id="league" aria-label="Liga"></select>
+<button id="leagueButton" type="button" aria-haspopup="dialog" aria-controls="leagueDialog"></button>
+<button type="button" id="standingsBtn" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V10h5v10m0 0V4h8v16m0 0v-7h5v7M2 20h20"/></svg>Clasificación<span>Actual y pronóstico</span></button>
+<dialog id="leagueDialog" aria-labelledby="leagueTitle">
+<div class="explorer">
+ <div class="row mapHeader">
+  <h2 id="leagueTitle">Explorar ligas</h2>
+  <button class="windowToggle" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span></span></button>
+  <button id="leagueDismiss" type="button" aria-label="Cerrar" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+ </div>
+ <div class="mapTabs" id="mapTabs" hidden>
+  <div class="tSwitch"><button type="button" id="domesticMode" aria-pressed="true">Ligas</button><button type="button" id="worldMode" aria-pressed="false">Internacionales</button></div>
+ </div>
+ <div class="mapSearch">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/></svg>
+  <input id="countrySearch" aria-label="Buscar país o liga" placeholder="Buscar país o liga" type="text" enterkeyhint="search" autocomplete="off" spellcheck="false" aria-controls="leagueList">
+  <button type="button" id="countryClear" aria-label="Ver todos los países" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+ </div>
+ <div id="mapStage" hidden>
+  <canvas id="worldMap" aria-hidden="true"></canvas>
+  <span id="placeLabel" aria-hidden="true" hidden></span>
+  <div class="mapTools">
+   <button id="zoomIn" type="button" title="Acercar" aria-label="Acercar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+   <button id="zoomOut" type="button" title="Alejar" aria-label="Alejar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+   <button id="mapHome" type="button" title="Centrar en Europa" aria-label="Centrar en Europa"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/><circle cx="12" cy="12" r="1.75"/></svg></button>
+  </div>
+  <div id="continentLabels" role="group" aria-label="Continentes" hidden></div>
+  <div class="mapHint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20m-5-5 5 5-5 5M7 7l-5 5 5 5"/></svg><span class="touchHint">Gira el globo o toca una bandera</span><span class="mouseHint">Arrastra para girar y usa la rueda para ampliar</span></div>
+ </div>
+ <div class="row mapResults" role="status" aria-atomic="true"><b id="countrySummary"></b><span id="countryCount"></span></div>
+ <div id="leagueList" aria-label="Ligas disponibles"></div>
+</div></dialog>
+</div>
+<div id="modelPair" hidden role="group" aria-label="Seleccionar pronóstico">
+<button type="button" id="useHybrid" aria-pressed="true"><strong>Híbrido</strong><small>Modelo principal</small></button>
+<button type="button" id="useV2" aria-pressed="false"><strong>V2 combinada</strong><small>1X2 con UEFA</small></button>
+</div>
+<label id="variantBox" hidden>Modelo<select id="variant" aria-label="Comparar modelos">
+<option value="v2">V2 combinada</option>
+<option value="rolling">Híbrido J2 (500.000 simulaciones)</option>
+<option value="hybrid">Híbrido (500.000 simulaciones)</option>
+<option value="cups">Ajustado + copas (100.000 simulaciones)</option>
+<option value="duel">Duelo (100.000 simulaciones)</option>
+<option value="new">Ajustado (100.000 simulaciones)</option>
+<option value="style" hidden>Estilo y once (100.000 simulaciones)</option>
+<option value="base">Original (10.000 simulaciones)</option>
+</select></label>
+<article id="board">
+<div class="picker">
+<button aria-label="Partido anterior" id="prevMatch" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+<select id="match" hidden aria-label="Partido seleccionado"></select>
+<button id="matchTrigger" type="button" aria-haspopup="dialog" aria-controls="matchDialog" aria-expanded="false">
+ <span id="roundTag"></span><span id="date"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+<button aria-label="Partido siguiente" id="nextMatch" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+</div>
+<div id="gameLoading" role="status" hidden><i class="spin"></i> Cargando partido…</div>
+<div class="duel">
+<div class="versus">
+<div class="club" id="homeTeam"><div class="crest"></div></div>
+<div class="club" id="awayTeam"><div class="crest"></div></div>
+<div class="middle">
+<svg id="versusMark" viewBox="0 0 96 116" role="img" aria-label="Contra">
+ <path d="M2 14H21L27 49L46 14H64L8 116L17 84L10 94L16 76Z"/>
+ <path d="M83 0L69 36Q83 33 94 41L87 56Q73 48 67 53Q62 58 75 62Q98 70 86 88Q72 108 40 92L48 77Q65 86 70 80Q74 76 61 72Q42 66 51 49L72 12L68 26Z"/>
+</svg>
+<b id="score"></b>
+</div>
+</div>
+</div>
+<div class="teamLine">
+ <strong id="homeName"></strong>
+ <b id="finalScore" hidden></b>
+ <strong id="awayName"></strong>
+</div>
+</article>
+<p id="cutoff"></p>
+<nav aria-label="Sección de análisis"><button data-tab="forecast" aria-pressed="true">Pronóstico</button><button data-tab="simulation" aria-pressed="false">Simulación</button><button data-tab="results" aria-pressed="false">Resultado</button></nav>
+<section id="forecast">
+<h2>Pronóstico 1X2</h2>
+<p id="subtitle"></p>
+<div id="odds" role="list" aria-label="Probabilidades del pronóstico 1X2"></div>
+</section>
+<section id="simulation" hidden>
+<div class="row"><h2>Escenario <span id="run"></span></h2><button class="line" id="next">Otro escenario ↻</button></div>
+<div class="field">
+<svg viewBox="0 0 360 198" role="img" aria-label="Campo ilustrativo. El local ataca a la derecha.">
+<defs><pattern id="stripes" width="44" height="198" patternUnits="userSpaceOnUse"><rect width="22" height="198" fill="#fff" opacity=".04"/></pattern></defs>
+<rect width="360" height="198" fill="url(#stripes)"/>
+<g fill="none" stroke="#d9f6d9" stroke-width="1.3" opacity=".7">
+<path d="M10 9H350V189H10ZM180 9V189M10 43H62V155H10M350 43H298V155H350M10 72H28V126H10M350 72H332V126H350M10 88H4V110H10M350 88H356V110H350M62 80Q77 99 62 118M298 80Q283 99 298 118"/>
+<circle cx="180" cy="99" r="29"/><circle cx="180" cy="99" r="2"/><circle cx="45" cy="99" r="1.5"/><circle cx="315" cy="99" r="1.5"/></g>
+<g id="mark" transform="translate(180 99)"><circle r="14" id="pulse" fill="#e4c376" opacity=".5"/><circle r="6" fill="white" stroke="#092c21" stroke-width="2"/><circle r="2.4" fill="#092c21"/></g></svg>
+<div id="action"></div></div>
+<div class="row replay"><button id="play">Reproducir</button><input type="range" id="time" min="0" max="90" value="0" aria-label="Minuto simulado"><b id="clock">0′</b></div>
+<p id="simnote"></p>
+</section>
+<section id="results" hidden><h2>Comparación con el partido real</h2><p id="verdict"></p><p id="prior" hidden></p></section>
+<section id="exact" hidden>
+<div class="row"><h2>Marcadores exactos</h2><span>Local – Visitante</span></div>
+<div id="exactList"></div>
+
+<p id="exactNote"></p>
+<div id="confidenceBox" hidden>
+ <div><b id="confidenceName"></b><span id="confidenceRate"></span></div>
+ <small id="confidenceBase"></small>
+ <small>Acertar más no implica ganar si la cuota es baja.</small>
+</div>
+</section>
+<details id="quotesBox" hidden>
+ <summary>Cuotas 1X2 <small id="quotesTitle"></small></summary>
+ <p id="quotesInfo" role="status"></p>
+ <form id="quotesForm" hidden>
+  <div class="priceGrid"><label>1 Local<input name="home" aria-label="Cuota local" type="number" inputmode="decimal" step="any" min="1.000001" max="100000" required></label>
+  <label>X Empate<input name="draw" aria-label="Cuota empate" type="number" inputmode="decimal" step="any" min="1.000001" max="100000" required></label>
+  <label>2 Visita<input name="away" aria-label="Cuota visita" type="number" inputmode="decimal" step="any" min="1.000001" max="100000" required></label></div>
+  <label>Casa de apuestas<input name="book" type="text" maxlength="72" required></label>
+  <label>Fecha y hora local de la captura<input name="at" type="datetime-local" required></label>
+  <button type="submit">Guardar captura</button>
+ </form>
+ <div id="quotesAudit"></div>
+ <div id="quotesList"></div>
+</details>
+<button id="luckOpen" type="button" aria-controls="luckDialog" aria-haspopup="dialog"><b>Factor suerte</b><span>Simulación en papel ›</span></button>
+<dialog id="luckDialog" aria-labelledby="luckHead">
+<div class="luckHead"><h2 id="luckHead">Factor suerte</h2><button id="luckClose" type="button" aria-label="Cerrar">×</button></div>
+<p id="luckIntro" role="status"></p><div id="luckTotals"></div><div id="luckRows"></div>
+<p>Las cuotas altas implican poca probabilidad de acierto. La comparación usa solo entradas liquidadas.</p>
+</dialog>
+<details id="hybridInfo" hidden>
+<summary><span id="xiSummary"></span><small id="xiStatus"></small></summary>
+<p id="xiModel"></p>
+<label class="xiToggle"><input type="checkbox" id="testXI">Probar el ajuste por once y rivales</label>
+<div id="xiCompare"></div>
+<p id="xiEffects"></p>
+<p id="xiNote"></p>
+<div id="xiTeams"></div>
+<div id="xiHistory"></div>
+</details>
+<section id="likely" hidden aria-labelledby="likelyTitle">
+<div class="quantityHead"><h2 id="likelyTitle">Predicciones principales</h2>
+<select id="quantityView" aria-label="Ver predicciones por mercado">
+<option value="best">Destacadas</option><option value="all">Por mercado</option><option value="1x2">1X2</option><option value="doble">1X / 2X</option><option value="0">Goles</option><option value="3">Córners</option><option value="4">Faltas</option><option value="1">Remates</option><option value="2">Al arco</option><option value="5">Amarillas</option><option value="7">Fueras de juego</option><option value="8">Bloqueados</option><option value="9">Paradas</option><option value="10">Saques de banda</option>
+</select></div>
+<p id="likelyNote"></p>
+<ol id="likelyRows"></ol>
+</section>
+<details id="bookDirectory" hidden>
+<summary>Casas por región <span id="bookLocation"></span></summary>
+<div class="directoryFields">
+<select id="bookCountry" aria-label="País del catálogo"></select>
+<select id="bookArea" aria-label="Región del catálogo" hidden></select></div>
+<p id="bookStatus" role="status"></p>
+<button id="bookRetry" type="button" hidden>Reintentar</button>
+<div id="bookLinks" hidden></div>
+<div id="bookGrid"></div>
+</details>
+</div>
+<div class="detailsPane">
+<section id="stats"><div class="row"><h2 id="statsTitle">Estadísticas</h2><select id="side" aria-label="Desglose de estadísticas"></select></div>
+<select id="countMode" hidden aria-label="Estimación de estadísticas">
+<option value="mean">Media redondeada</option>
+<option value="mode">Conteo por frecuencia</option>
+<option value="learned" id="learnedCounts">Ajuste experimental por jornada</option>
+</select>
+
+<table><thead id="cols"></thead><tbody id="numbers"></tbody></table>
+<p id="help"></p><p id="throwNote" hidden></p><div id="reviewSource" hidden></div></section>
+<details id="formBox" hidden><summary>Rachas y estilos</summary>
+<table><thead id="streakHead"></thead><tbody id="streakRows"></tbody></table>
+<p id="formSample"></p>
+<h3>Comparación experimental</h3>
+<table><thead><tr><th>Perfil</th><th>Alternativa</th><th>Principal</th><th>Alternativa</th></tr></thead><tbody id="conditionalScores"></tbody></table>
+<p>El centro muestra el marcador más probable de cada perfil. Las probabilidades ajustan los pesos de las simulaciones según los errores previos. Una racha puede continuar.</p>
+</details>
+<details id="matchContext" hidden><summary>Claves previas al partido</summary>
+<table><thead><tr><th>Indicador</th><th>Local</th><th>Visitante</th></tr></thead><tbody id="contextRows"></tbody></table>
+<div id="contextTeams"></div><p id="contextNote"></p></details>
+<details id="accuracy" hidden>
+<summary>Precisión del modelo</summary>
+<div id="v2Results" hidden>
+<h3>Híbrido y V2 combinada en los mismos partidos</h3>
+<select id="v2Scope" aria-label="Muestra para comparar los dos modelos"></select>
+<table><thead><tr><th>Modelo</th><th>Exacto</th><th>Top 3</th><th>1X2</th></tr></thead><tbody id="v2Rows"></tbody></table>
+<p id="v2Foot"></p>
+<div id="v2Detail" hidden>
+<label for="v2Unit">Aciertos en estadísticas</label>
+<select id="v2Unit"><option value="team">Por equipo</option><option value="total">Total del partido</option></select>
+<table><thead><tr><th>Estadística</th><th id="v2Base">Híbrido</th><th>V2</th></tr></thead><tbody id="v2Stats"></tbody></table>
+<p id="v2Hint"></p><p id="pairedExtra" hidden></p></div></div>
+<div id="seasonReport" hidden>
+<h3>Híbrido desde la jornada 2</h3>
+<select id="reportSlice" aria-label="Filtrar evaluación por liga o jornada"></select>
+<p id="reportTitle"></p>
+<div id="featuredScore" hidden></div>
+<details id="featuredBreakdown" hidden>
+<summary>Aciertos por mercado</summary>
+<table><thead><tr><th>Selección</th><th>Aciertos</th><th>Pendientes</th></tr></thead><tbody id="featuredRows"></tbody></table>
+<p>Híbrido J2 desde la jornada 2. Cada selección destacada se evalúa por separado. Los datos pendientes quedan fuera del porcentaje.</p>
+</details>
+<h3>Marcadores y 1X2</h3>
+<table><thead><tr><th>Top 1</th><th>Top 3</th><th>Top 5</th><th>1X2</th></tr></thead><tbody id="seasonScores"></tbody></table>
+<h3>Estadísticas y líneas</h3>
+<table><thead><tr><th>Estadística</th><th>Exacta</th><th>Más o menos</th></tr></thead><tbody id="seasonRates"></tbody></table>
+<p>Cada dato cuenta por separado para el local, el visitante y el total. Se excluyen las cifras en revisión. Las líneas son referencias fijas de análisis.</p>
+</div>
+<div id="styleCheck" hidden>
+<h3>Comparación de marcadores</h3><p id="styleSample"></p>
+<table><thead><tr><th>Modelo</th><th>Top 1</th><th>Top 3</th><th>Top 5</th><th>1X2</th></tr></thead><tbody id="styleRows"></tbody></table>
+<p>Top 5 cuenta cada partido una sola vez si el marcador real coincide con una de las cinco opciones.</p>
+<div id="countAccuracy" hidden>
+<h3>Comparación histórica de cantidades exactas</h3>
+<p>Para comparar con versiones anteriores se mantienen tres cantidades exactas por partido. La selección de la sección principal se evalúa por separado.</p>
+<table><thead><tr><th>Modelo</th><th>Primera opción</th><th>Las tres</th></tr></thead><tbody id="countRows"></tbody></table>
+<p id="xiTrialScore" hidden></p><p id="coverageNote"></p></div>
+<h3>Historial del original y del ajustado</h3>
+</div>
+<label><select id="period" aria-label="Muestra de evaluación">
+<option value="fijos">Comparación original (89 partidos)</option>
+<option value="ultimos">Último partido de cada club</option>
+<option value="periodo">Todos desde el 5 de diciembre</option>
+<option value="live">Pronósticos guardados antes del partido</option>
+</select></label>
+<p id="sample"></p>
+<table><thead><tr><th>Modelo</th><th>Top 1</th><th>Top 3</th><th>1X2</th></tr></thead><tbody id="success"></tbody></table>
+<p id="outcome"></p>
+<p>Top 1 y top 3 miden el marcador exacto. 1X2 mide quién gana o si empatan. El original usa 10.000 simulaciones y el ajustado, 100.000.</p>
+<div id="errors">
+<h3>Error medio por indicador</h3>
+<select id="errorsMode" aria-label="Indicadores"><option value="total">Partido completo</option><option value="players">Por jugador</option></select>
+<table><thead><tr><th>Indicador</th><th>Antes</th><th>Ahora</th><th>Exacto</th></tr></thead><tbody id="predictionErrors"></tbody></table>
+<p id="errorHint"></p><p>Menor error absoluto medio es mejor. «Exacto» exige acertar el conteo al redondear. En acciones poco frecuentes, acertar muchos ceros puede elevar el porcentaje.</p>
+</div>
+<h3>Cobertura del entrenamiento</h3>
+<table><thead><tr><th>Liga</th><th>Finales</th><th>xG</th><th>XI</th><th>Bajas</th></tr></thead><tbody id="coverageRows"></tbody></table>
+<p>XI y bajas cuentan partidos con datos de ambos clubes. Las alineaciones históricas se usan después del partido. Las bajas requieren partes anteriores de hasta diez días. Algunos xG se publican con retraso.</p>
+</details>
+</div>
+<section id="individual"><div class="row"><h2>Jugadores</h2><select id="metric" aria-label="Acción del jugador"></select></div>
+<p id="playerNote"></p><div id="plist"></div></section>
+<footer><span id="update"></span><br>Investigación privada con datos de <a href="https://github.com/oladeeayo/open-matchday" target="_blank" rel="noopener noreferrer">Open Matchday</a>, <a href="https://github.com/fm-devlab/11footy-dataset" target="_blank" rel="noopener noreferrer">11footy</a> (CC BY-NC 4.0, xG agregados y sistemas), <a href="https://github.com/oladeeayo/pl-catalogue" target="_blank" rel="noopener noreferrer">PL Catalogue</a>, <a href="https://github.com/ddzyx/xgmind-football-xg-dataset" target="_blank" rel="noopener noreferrer">XG Mind</a> (CC BY 4.0, medias por club), <a href="https://github.com/TopMarx/eredivisie" target="_blank" rel="noopener noreferrer">TopMarx NL</a> y <a href="https://github.com/TopMarx/ligaportugal" target="_blank" rel="noopener noreferrer">PT</a>, Bundesliga.com, Cadena SER, PlayerManager, Partes de clubes y prensa, ESPN, Superliga.dk, Ligue1.com, <a href="https://www.sportsdatavault.com/en/data/" target="_blank" rel="noopener noreferrer">Sports Data Vault</a> (saques de banda y contraste parcial), <a href="https://www.skysports.com/football/bayer-leverkusen-vs-eintracht-frankfurt/stats/8547867293027822232" target="_blank" rel="noopener noreferrer">Sky Sports</a> y <a href="https://www.eurosport.de/fussball/bundesliga/2026-2027/sv-elversberg-hamburger-sv_mtc21893531/live-stats.shtml" target="_blank" rel="noopener noreferrer">Eurosport</a> (córners).<br>Uso no comercial</footer>
+</div>
+</main>
+<dialog id="playerDialog" aria-labelledby="playerName">
+ <div class="playerSheet">
+  <button type="button" id="closePlayer" aria-label="Cerrar ficha">×</button>
+  <div id="playerBadge"></div><h2 id="playerName"></h2><div id="playerClub"></div><small id="playerIdentity"></small>
+  <table><thead id="playerHead"></thead><tbody id="playerMetrics"></tbody></table>
+  <p id="playerFoot"></p>
+ </div>
+</dialog>
+<dialog id="matchDialog" aria-labelledby="matchesTitle">
+ <div class="fixturesShell">
+  <div class="fixtureTop">
+   <div class="fixtureLogo"><img alt="" id="miniLeague"></div>
+   <div class="fixtureHeading"><b id="matchesTitle"></b><small id="matchSeason"></small></div>
+   <button id="closeMatches" type="button" aria-label="Cerrar partidos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+  </div>
+  <div class="roundNav">
+   <button id="prevRound" type="button" aria-label="Jornada anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+   <select id="roundSelect" aria-label="Seleccionar jornada" autofocus></select>
+   <button id="nextRound" type="button" aria-label="Jornada siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+  <label class="teamFilter">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="m16 16 5 5"/></svg>
+   <input id="clubQuery" type="search" placeholder="Buscar equipo en todas las jornadas" aria-label="Buscar equipo en todas las jornadas" autocomplete="off" spellcheck="false">
+  </label>
+  <div class="fixtureMeta" aria-live="polite"><span id="fixtureCaption"></span><span id="fixtureCount"></span></div>
+  <div id="roundList" aria-label="Encuentros de la jornada"></div>
+ </div>
+</dialog>
+<dialog id="tournamentDialog" aria-labelledby="competitionName">
+ <div class="tShell">
+  <div class="tHead"><button id="competitionBack" type="button" aria-label="Explorar competiciones">‹</button><div><small id="competitionKicker"></small><h2 id="competitionName"></h2></div><button id="competitionClose" type="button" aria-label="Cerrar">×</button></div>
+  <div class="tSwitch" id="competitionViews" role="group" aria-label="Vista de competición"></div>
+  <div id="competitionBody"></div>
+ </div>
+</dialog>
+</body></html>

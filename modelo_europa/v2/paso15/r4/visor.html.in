@@ -1,0 +1,170 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LuckyGuy | R4 minuto a minuto</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f6;color:#162f3a;font:15px/1.5 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1160px;margin:auto;padding:26px 24px 50px}
+header,.box,article{background:white;border-radius:20px;padding:22px;border:1px solid #dce3e7}header{background:#0e3040;color:#fff;position:relative;padding:26px;border:0}
+header p{color:#d1e1e9;max-width:720px;margin:0}small,.sub{color:#526b76;font-size:13px}small{font-weight:600}header small{color:#a9dfcf;letter-spacing:1.3px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,4vw,39px);letter-spacing:-1px;margin:7px 0}h2{font-size:21px;letter-spacing:-.5px}h3{font-size:16px}
+.stats,.pair,nav,.row,.opts{display:flex;align-items:center;gap:12px}.stats,.pair{align-items:stretch;margin:16px 0}.stats{display:grid;grid-template-columns:repeat(4,1fr)}
+.stats article{padding:14px 18px}.stats b{display:block;font-size:23px;margin:4px 0}.stats article:last-child{background:#e3f6ec;border-color:#b7e0ce}
+nav{align-items:end;margin-bottom:14px;flex-wrap:wrap}label{display:block;font-size:13px;font-weight:600;flex:1;min-width:0}select,input,button{font:inherit;padding:9px 10px;border-radius:10px;border:1px solid #c2cfd5;background:white;color:#153442;max-width:100%;cursor:pointer}button{font-weight:600;font-size:13px}button:hover{background:#e5eff0}
+select,input{display:block;margin-top:4px;width:100%;font-weight:400;font-size:14px;min-height:42px}input{cursor:text}#game{font-size:15px;font-weight:600}
+.row{justify-content:space-between;flex-wrap:wrap}.opts{gap:5px}.opts button{font-size:12px;padding:7px 10px}.opts button[aria-pressed=true]{color:white;background:#154659;border-color:#154659}
+.pair>article{min-width:0;flex:1}.pair article:first-child{flex:1.15}
+table{width:100%;text-align:right;border-collapse:collapse;margin:12px 0}td,th{padding:7px 5px;border-bottom:1px solid #e7ecef;font-size:14px}th{font-weight:500;color:#526b76;font-size:12px}td:first-child,th:first-child{text-align:left}
+#matches{font-weight:600;font-size:13px;color:#37625e}#selected{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:20px;flex-wrap:wrap}
+#score{font-size:20px;padding:7px 14px;border-radius:12px;background:#112f3d;color:#fff}
+.note{padding:10px 14px;background:#edf4f6;border-radius:9px;font-size:13px;margin-top:12px}.caution{background:#fff3d8;color:#654308}
+#sample{display:grid;grid-template-columns:repeat(8,1fr);text-align:center;margin:12px 0;gap:8px}#sample b{padding:8px;background:#edf4f6;border-radius:8px}
+a{color:#155e6f}footer{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;font-size:13px}.gold{color:#945b00;font-weight:700}
+@media(max-width:830px){main{padding:16px}.stats{grid-template-columns:1fr 1fr}.pair{flex-direction:column}nav{display:grid;grid-template-columns:1fr 1fr}nav label:first-child{grid-column:1/-1}#sample{grid-template-columns:repeat(4,1fr)}.stats b{font-size:19px}}
+@media(max-width:500px){main{padding:10px}header,.box,article{padding:14px;border-radius:15px}header p{font-size:14px}.stats,.pair{gap:8px;margin:10px 0}.stats article{padding:10px}.stats b{font-size:17px;white-space:nowrap}small,.sub,.stats small{font-size:12px}td,th{font-size:12px;padding:7px 2px}.opts button{padding:6px}h2{font-size:18px}#selected{gap:6px}#score{font-size:16px}#matches{font-size:12px}#game{font-size:14px}}
+
+.stats article:last-child{background:#fff3dc;border-color:#ece1c4}
+.field{background:#0e3941;color:white;border-radius:13px;padding:16px 10px;margin:14px 0;overflow:hidden}
+#clock{text-align:center;display:block;font-size:14px;color:#a8eed3;letter-spacing:1px}
+.teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;text-align:center;gap:10px;margin-top:8px}
+.teams span{font-size:16px;font-weight:600;overflow-wrap:anywhere}
+.teams strong{font-size:30px;line-height:1.3;white-space:nowrap}.teams small{color:#bde3de;font-size:12px}
+#time{padding:0;accent-color:#027964;cursor:pointer;width:100%;margin:10px 0 2px}
+#log{padding:0;margin:12px 0 0;list-style:none}#log li{display:flex;gap:9px;font-size:14px;padding:8px 0;border-bottom:1px solid #edf0f4;align-items:center}
+#log strong{min-width:42px}#log b:last-child{margin-left:auto;white-space:nowrap}
+.goal,.red{display:inline-block;width:10px;height:10px;background:#098263;border-radius:50%;flex-shrink:0}.red{border-radius:2px;height:14px;background:#b62a39}
+#mode{width:auto;max-width:100%;margin:0;font-size:13px}
+#play{background:#14586c;color:#fff}#play:hover{background:#0c3c49}
+#controls{justify-content:center;gap:6px;margin-top:6px}#controls button{padding:7px 12px}
+#label{display:block;margin-top:12px;font-size:12px;color:#814800}
+.ok{background:#ddf5e8;color:#156243;border-radius:5px;font-weight:700}
+.pick{display:inline-block;white-space:nowrap;padding:2px 4px}#comparison td{white-space:nowrap}
+#comparison tr:last-child td{white-space:normal}
+#timeline .sub{margin:10px 0}#real{font-size:15px;color:#0e5744}
+#body[hidden],#selected[hidden]{display:none!important}
+@media(max-width:500px){.teams span{font-size:13px}.teams strong{font-size:24px}#controls button{padding:6px 8px;font-size:12px}
+#comparison td,#comparison th{font-size:12px}#comparison td:first-child{white-space:normal}#log li{font-size:13px}#mode{width:100%}.stats b{font-size:16px}}
+</style></head><body><main>
+<header><small>LUCKYGUY &nbsp; / &nbsp; ESTUDIO R4.1</small><h1>El partido minuto a minuto</h1>
+<p>Diez ligas europeas, temporada 2026/27. Explora cinco simulaciones por encuentro y compáralas con la cronología real. La V2 continúa activa.</p></header>
+<div class="stats">
+<article><small>1X2 / V2 → R4</small><b>727 → 728</b><span class="sub">Un acierto más</span></article>
+<article><small>Top 1 / V2 → R4</small><b>125 → 128</b><span class="sub">Tres aciertos más</span></article>
+<article><small>Top 3 / V2 → R4</small><b>370 → 363</b><span class="sub">Siete aciertos menos</span></article>
+<article><small>Decisión</small><b>Descartado</b><span class="sub">Prueba histórica</span></article></div>
+<section class="box">
+<nav><label>Buscar equipo<input autocomplete="off" id="club" type="search" placeholder="Chelsea, Roma, Celta…"></label>
+<label>Liga<select id="league"><option value="">Todas las ligas</option></select></label>
+<label>Filtro de resultados<select id="scope"><option value="all">Todos los partidos</option><option value="red">Hubo expulsión en campo</option><option value="clean">Sin expulsión en campo</option><option value="gain">Top 3 solo en R4</option><option value="lost">Top 3 solo en V2</option><option value="top">Cambió el top 3</option><option value="fav">Cambió el favorito</option><option value="nov">Desde noviembre</option></select></label></nav>
+<div class="row"><span id="matches" aria-live="polite"></span><button id="clear">Restablecer</button></div>
+<select id="game" aria-label="Partido"></select>
+<div class="row" id="selected"><span id="title"></span><b id="real"></b></div>
+</section>
+<div id="body">
+<div class="pair">
+<article id="timeline"><div class="row"><h2>Reproducción</h2><select id="mode" aria-label="Cronología">
+<option value="0">Simulación 1</option><option value="1">Simulación 2</option><option value="2">Simulación 3</option><option value="3">Simulación 4</option><option value="4">Simulación 5</option><option value="5">Partido real</option></select></div>
+<small id="label"></small>
+<div class="field"><b id="clock">Inicio</b>
+<div class="teams"><span id="home"></span><strong id="score"></strong><span id="away"></span>
+<small id="lh"></small><small>en campo</small><small id="la"></small></div></div>
+<input id="time" aria-label="Minuto del partido" type="range" min="0" max="92" value="0" step="1">
+<div class="row sub"><span>Inicio</span><span>Descanso</span><span>Final</span></div>
+<div id="controls" class="row"><button id="start">Inicio</button><button id="play">Reproducir</button><button id="next">Siguiente evento</button><button id="end">Final</button></div>
+<ul id="log"></ul>
+</article>
+<article><h2>Pronóstico previo</h2>
+<table id="comparison"><thead><tr><th>Indicador</th><th>V2</th><th>R4</th></tr></thead><tbody id="compare"></tbody></table>
+<p class="sub">El verde indica un acierto. El 1X2 se calcula con la rama UEFA. Los marcadores y las trayectorias se obtienen de la rama de goles.</p>
+<div id="note" class="note"></div>
+</article></div>
+<article><h2>Cómo interpretar el reloj</h2>
+<p class="sub">El motor actualiza las tasas de gol después de cada acción. Los tramos de descuento se muestran como 45+ y 90+ en las simulaciones. La cronología real conserva el minuto añadido cuando el acta lo indica. Se excluyeron sanciones al banquillo. Las cinco simulaciones son las primeras de 100.000 por partido, sin elegirlas por su parecido con el resultado.</p></article>
+</div>
+<footer><a href="INFORME.md">Informe completo</a><a href="partidos.csv">Partidos en CSV</a><a href="liga.csv">Por liga</a><a href="../cobertura/partidos.csv">Actas y fuentes</a></footer>
+</main><script>
+const data=__JUEGOS__;
+const $=id=>document.getElementById(id), set=(id,s)=>$(id).textContent=s;
+const fmt=(x,k=2)=>(+x).toFixed(k).replace('.',','),pct=x=>fmt(100*x,1)+' %';
+const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const date=d=>d.split('-').reverse().join('/');
+const teams=x=>x.local+' – '+x.visita, list=s=>s.split(' / ').sort().join('|');
+const scopes={all:x=>true,red:x=>+x.rojas_campo>0,clean:x=>+x.rojas_campo===0,
+ gain:x=>+x.r_top3>+x.v_top3,lost:x=>+x.v_top3>+x.r_top3,top:x=>list(x.v_marcadores)!==list(x.r_marcadores),
+ fav:x=>x.v_favorito!==x.r_favorito,nov:x=>x.fecha>='2026-11-01'};
+for(const name of [...new Set(data.map(x=>x.liga))].sort())$('league').add(new Option(name,name));
+const slot=m=>m.includes('+')?(m.startsWith('45')?46:92):+m+(+m>45?1:0);
+let timer=null,trace=[];
+function pause(){clearInterval(timer);timer=null;set('play','Reproducir')}
+function tick(t){
+ $('time').value=t;
+ set('clock',t===0?'Inicio':t===46?'45+  /  Descanso':t===92?'90+  /  Final':(t-(t>46?1:0))+'′');
+ const visible=trace.filter(e=>slot(e[0])<=t);
+ const [,,h=0,a=0,r=0,b=0]=visible.at(-1)||[];
+ set('score',h+' - '+a);set('lh',11-r);set('la',11-b);
+ const log=$('log');log.replaceChildren();
+ if(!visible.length){
+   const el=document.createElement('li');el.textContent=t?'Sin goles ni expulsiones hasta ahora.':'Pulsa Reproducir o mueve el reloj.';log.append(el);
+ }
+ for(const [m,k,h,a] of visible.reverse()){
+   const row=document.createElement('li');
+   for(const [type,s,cls] of [['span','',k<2?'goal':'red'],['strong',m+'′'],['span',(k<2?'Gol de ':'Expulsión de ')+$(k%2?'away':'home').textContent],['b',h+' - '+a]]){
+     const e=document.createElement(type);e.textContent=s;if(cls)e.className=cls;row.append(e);
+   }
+   log.append(row);
+ }
+ if(t>=92)pause()
+}
+function loadTrace(){
+ pause();
+ const i=+$('mode').value;
+ trace=data[+$('game').value].traces[i];
+ set('label',i===5?'CRONOLOGÍA REAL DEL PARTIDO':'ESCENARIO SIMULADO '+(i+1)+' DE 5');
+ tick(0)
+}
+function choose(){
+ pause();
+ if(!$('game').value)return;
+ const x=data[+$('game').value];
+ set('title',x.liga+' / Jornada '+x.jornada+' / '+date(x.fecha));
+ set('real','Resultado real  '+x.real);
+ set('home',x.local);set('away',x.visita);
+ const table=$('compare');table.replaceChildren();
+ for(const [key,label,convert] of [['p1','Victoria local',pct],['px','Empate',pct],['p2','Victoria visitante',pct],
+ ['favorito','Favorito',s=>s],['goles_local','Goles previstos local',fmt],['goles_visita','Goles previstos visita',fmt],
+ ['mas25','Más de 2,5 goles',pct],['ambos','Ambos marcan',pct],['marcadores','Top 3']]){
+   const row=table.insertRow();row.insertCell().textContent=label;
+   for(const p of ['v_','r_']){
+     const cell=row.insertCell(),v=x[p+key];
+     if(key==='marcadores'){
+       for(const s of v.split(' / ')){const tag=document.createElement('span');tag.className=s===x.real?'pick ok':'pick';tag.textContent=s;cell.append(tag)}
+     }else{
+       cell.textContent=convert(v);
+       if(key==='favorito'&&+x[p+'signo'])cell.className='ok'
+     }
+   }
+ }
+ set('note',+x.anteriores?'Para ajustar las tasas de R4 se usaron '+x.anteriores+' partidos previos, hasta el '+date(x.hasta)+'.':'Sin partidos previos para ajustar las tasas, R4 reproduce la V2.');
+ loadTrace()
+}
+function filter(){
+ pause();
+ const prev=$('game').value,query=fold($('club').value),league=$('league').value;
+ const subset=data.filter(x=>(!league||league===x.liga)&&scopes[$('scope').value](x)&&fold(teams(x)).includes(query));
+ $('game').replaceChildren(...subset.map(x=>new Option(date(x.fecha)+'  /  J'+x.jornada+'  /  '+teams(x),String(x.i))));
+ if(subset.some(x=>String(x.i)===prev))$('game').value=prev;
+ set('matches',subset.length?subset.length+(subset.length===1?' encuentro':' encuentros'):'Sin coincidencias');
+ $('game').disabled=$('body').hidden=$('selected').hidden=!subset.length;
+ choose()
+}
+$('game').onchange=choose;$('mode').onchange=loadTrace;
+$('league').onchange=$('scope').onchange=$('club').oninput=filter;
+$('clear').onclick=()=>{$('game').value=$('club').value=$('league').value='';$('scope').value='all';$('mode').value='0';filter()};
+$('time').oninput=()=>{pause();tick(+$('time').value)};
+$('start').onclick=()=>{pause();tick(0)};$('end').onclick=()=>tick(92);
+$('next').onclick=()=>{pause();tick(trace.map(e=>slot(e[0])).find(t=>t>+$('time').value)??92)};
+$('play').onclick=()=>{
+ if(timer)return pause();
+ if(+$('time').value===92)tick(0);
+ set('play','Pausar');timer=setInterval(()=>tick(+$('time').value+1),125)
+};
+filter();
+</script></body></html>

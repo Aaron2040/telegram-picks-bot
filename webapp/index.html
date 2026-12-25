@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="LuckyGuy — Configura tu región para recibir picks y casas de apuestas personalizadas" />
+  <title>LuckyGuy — Configurar Región</title>
+
+  <!-- Telegram WebApp SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Fondo animado ── -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- ── App Shell ── -->
+  <div class="app" id="app">
+
+    <!-- STEP 1: Detectando ubicación -->
+    <section class="screen" id="screen-loading" aria-live="polite">
+      <div class="logo-wrap">
+        <div class="logo">🍀</div>
+        <h1 class="brand">LuckyGuy</h1>
+        <p class="brand-sub">Sports Picks Premium</p>
+      </div>
+      <div class="loader-wrap">
+        <div class="spinner"></div>
+        <p class="loader-text" id="loader-text">Detectando tu ubicación…</p>
+      </div>
+    </section>
+
+    <!-- STEP 2: Confirmar / cambiar país -->
+    <section class="screen hidden" id="screen-confirm">
+      <header class="screen-header">
+        <div class="logo-sm">🍀 <span>LuckyGuy</span></div>
+        <p class="step-label">Paso 1 de 2 — Tu Región</p>
+      </header>
+
+      <div class="card detect-card" id="detect-card">
+        <div class="detect-badge">
+          <span class="detect-icon" id="detect-flag">🌍</span>
+          <div class="detect-info">
+            <p class="detect-title">Detectamos que estás en</p>
+            <p class="detect-country" id="detect-country-name">—</p>
+          </div>
+        </div>
+        <div class="chip chip-green" id="detect-chip">✓ Detectado por IP</div>
+      </div>
+
+      <!-- Selector de país -->
+      <div class="field-group">
+        <label class="field-label" for="select-country">🌍 País</label>
+        <div class="select-wrap">
+          <select id="select-country" class="select-input" aria-label="Selecciona tu país"></select>
+          <span class="select-arrow">▾</span>
+        </div>
+      </div>
+
+      <!-- Selector de idioma -->
+      <div class="field-group">
+        <label class="field-label" for="select-language">🗣️ Idioma</label>
+        <div class="select-wrap">
+          <select id="select-language" class="select-input" aria-label="Selecciona tu idioma">
+            <option value="es">🇪🇸 Español</option>
+            <option value="en">🇬🇧 English</option>
+            <option value="pt">🇧🇷 Português</option>
+            <option value="fr">🇫🇷 Français</option>
+            <option value="de">🇩🇪 Deutsch</option>
+          </select>
+          <span class="select-arrow">▾</span>
+        </div>
+      </div>
+
+      <!-- Vista previa moneda -->
+      <div class="preview-row">
+        <div class="preview-chip" id="preview-currency">
+          <span class="preview-icon">💰</span>
+          <span id="preview-currency-text">—</span>
+        </div>
+        <div class="preview-chip" id="preview-lang-chip">
+          <span class="preview-icon">🌐</span>
+          <span id="preview-lang-text">—</span>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="btn-next" type="button">
+        Ver Casas de Apuestas →
+      </button>
+    </section>
+
+    <!-- STEP 3: Casas de apuestas + confirmar -->
+    <section class="screen hidden" id="screen-sportsbooks">
+      <header class="screen-header">
+        <button class="btn-back" id="btn-back" type="button" aria-label="Volver">←</button>
+        <div class="logo-sm">🍀 <span>LuckyGuy</span></div>
+        <p class="step-label">Paso 2 de 2 — Casas recomendadas</p>
+      </header>
+
+      <p class="section-title" id="sb-title">🏦 Casas disponibles en <strong id="sb-country-name">—</strong> <span id="sb-flag"></span></p>
+
+      <div class="sportsbooks-list" id="sportsbooks-list">
+        <!-- Skeleton loader -->
+        <div class="sb-skeleton"></div>
+        <div class="sb-skeleton"></div>
+        <div class="sb-skeleton"></div>
+      </div>
+
+      <!-- CTA principal -->
+      <button class="btn-primary btn-confirm" id="btn-confirm" type="button">
+        <span id="btn-confirm-text">✅ Confirmar y Continuar</span>
+        <div class="btn-spinner hidden" id="btn-spinner"></div>
+      </button>
+
+      <p class="footnote">Puedes cambiar tu región en cualquier momento desde ⚙️ Ajustes</p>
+    </section>
+
+    <!-- STEP 4: Éxito -->
+    <section class="screen hidden" id="screen-success">
+      <div class="success-wrap">
+        <div class="success-icon">🎉</div>
+        <h2 class="success-title">¡Todo listo!</h2>
+        <p class="success-sub">Tu perfil está configurado.<br/>Ya puedes recibir picks personalizados.</p>
+        <div class="success-chips">
+          <div class="chip chip-gold" id="success-country-chip">🌍 —</div>
+          <div class="chip chip-gold" id="success-currency-chip">💰 —</div>
+          <div class="chip chip-gold" id="success-lang-chip">🗣️ —</div>
+        </div>
+        <button class="btn-primary btn-close" id="btn-close" type="button">Cerrar</button>
+      </div>
+    </section>
+
+  </div><!-- /#app -->
+
+  <script src="app.js"></script>
+</body>
+</html>

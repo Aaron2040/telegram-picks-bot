@@ -1,0 +1,31 @@
+# Procedencia y disponibilidad para la fase 1
+
+El inventario separa las bases públicas consultadas el 23 de diciembre de 2026 de la copia de la temporada con corte al día 22. Los CSV de cobertura no importan registros al modelo. En la columna de partidos se cuentan encuentros con un marcador final observado. Los calendarios pendientes quedan fuera. No se certifica que los archivos de un mismo torneo traten del mismo modo las eliminatorias.
+
+## Fuentes por campo
+
+| Origen | Uso en el inventario | Licencia o restricción y disponibilidad |
+|---|---|---|
+| [OpenFootball JSON](https://github.com/openfootball/football.json) y [Europe](https://github.com/openfootball/europe) | Encuentros y goles 2023/24 a 2025/26 | CC0. Fecha deportiva conocida, primera publicación de cada resultado ND. Los archivos se guardaron por temporada. Para Dinamarca 2025/26 no se obtuvo el archivo de Europe. Hay datos separados de ESPN y XG Mind. |
+| [XG Mind](https://github.com/ddzyx/xgmind-football-xg-dataset) | Partidos, goles, xG y tiros por país y competición. Recuentos de la versión CSV pública y revisión de los cruces ya realizados en 2026/27 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Se filtraron temporadas y se calcularon agregados. La versión pública lleva retraso. En el panel, la primera versión observada de xG se identifica por el día de revisión del archivo. El resto de la descarga histórica no acredita esa fecha. |
+| [Open Matchday](https://github.com/oladeeayo/open-matchday) | Base 2026/27 de marcadores, tiros totales y jugadores. Proveedores declarados por fila, entre ellos FixtureDL, ESPN, OpenLigaDB y Soccerway | Investigación y uso no comercial con atribución. Fecha de publicación por dato ND. Las fichas pueden tener correcciones posteriores. |
+| [ESPN](https://www.espn.com/soccer/) | Archivos de calendario ya guardados de 2025/26 y 2026/27. Complemento de partidos y fichas de 2026/27 | No consta una licencia abierta de reutilización. La fecha UTC del encuentro no acredita la publicación de las estadísticas o del once. Se cuentan partidos finalizados del archivo. La cobertura de diciembre de 2026 del calendario auxiliar es parcial. |
+| [11footy](https://github.com/fm-devlab/11footy-dataset) | xG agregado de remates | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). El proyecto documenta la entrega del 10 de noviembre de 2026. Esa fecha es la de la versión, no la primera publicación de cada evento. |
+| [PL Catalogue](https://github.com/oladeeayo/pl-catalogue) | xG y bajas de Inglaterra | Uso no comercial con atribución. Los partes tienen día de revisión. La fecha exacta por valor de xG no consta en la caché compilada. |
+| [TopMarx Eredivisie](https://github.com/TopMarx/eredivisie) y [TopMarx Portugal](https://github.com/TopMarx/ligaportugal) | Partes de disponibilidad por club | Código MIT. Los proveedores conservan derechos sobre los datos. Los partes llevan fecha de revisión. El permiso de explotación de los datos está sin verificar. |
+| [Partes del proyecto](../partes_2627.json), [Bundesliga y otras revisiones](../fuentes_recientes.py) | Recuentos de bajas por club y día. Incluyen Cadena SER, PlayerManager, PSG, Anderlecht Online, Anadolu y Tipsbladet | Licencia de reutilización ND. Cada parte tiene fecha y fuente. Puede incluir dudas o sanciones según proveedor. Se excluye el propio día del partido. |
+
+Las condiciones consultadas se aplican a sus respectivos archivos. El inventario no concede derechos comerciales sobre la mezcla. Para hacer trazable el origen, las descargas públicas de v2 incluyen un archivo .info con dirección, momento UTC de recuperación, fecha comunicada por el servidor si existe y SHA-256. El archivo de disponibilidad identifica proveedor base, fecha de cada parte y revisiones fechadas de xG por encuentro de 2026/27. Las fuentes de tiros y goles proceden de resultados ya finalizados.
+
+## Unidad, controles y faltantes
+
+- Un partido por competición, fecha y pareja ordenada de clubes en la base del panel. En ESPN se utiliza el identificador de evento. En archivos históricos se cuenta por fuente, sin añadir unas fuentes a otras. La fila de referencia de cada temporada anterior maximiza marcadores observados y en empate prefiere la que tiene xG. Conviene verificar eliminatorias y nombres de clubes antes de entrenar.
+- Se conservan goles y tiros enteros no negativos, xG numérico no negativo y pares completos. No se imputan valores. ND denota que falta el dato, que el archivo no permite verificar el campo o que no hay medición admisible. Goles y tiros se cuentan en unidades por equipo. El xG es la suma esperada de goles por equipo. Las cuotas serían decimales 1X2 con casa, mercado y hora anterior al inicio.
+- Para 2026/27 se usan 1.410 encuentros tras normalizar alias y deduplicar 30 filas de Dinamarca. Las revisiones de XG Mind del panel requieren marcador coincidente y fecha de entrega posterior al encuentro. Los partes son una aproximación a las bajas, sin información médica individual. No se recuperaron horas exactas de anuncio del once para los partidos del panel. No usar las actas como anticipos del propio partido.
+- Una descarga retrospectiva no prueba qué se sabía a una hora anterior. Para validar temporalmente cada variable habría que confirmar su disponibilidad por versión. No se ha dividido una muestra para ajustar modelos ni seleccionado variables. Se detiene el trabajo antes del paso 2.
+
+## Reproducción
+
+Desde modelo_europa/v2, usar el Python del proyecto con NumPy. Ejecutar `python fuentes_publicas.py` solo si se necesitan las copias públicas y `python inventario.py` para regenerar el informe. No se requieren claves. Las fuentes de temporada se leen de la caché abierta del proyecto. Un cambio en la caché o una revisión del proveedor puede alterar el inventario.
+
+Se usó como apoyo metodológico la guía de análisis exploratorio de [Kassis, Agarwal, He, Patel y Brueckner (2026), Scientific Agent Skills](https://doi.org/10.48550/arXiv.2609.00065).

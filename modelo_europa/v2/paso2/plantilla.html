@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LuckyGuy | Evaluación de la V2</title>
+<style>
+:root{color-scheme:light dark;--ink:light-dark(#142134,#e6effc);--sub:light-dark(#506079,#afc3db);--paper:light-dark(#fff,#172334);--page:light-dark(#f0f4f8,#0c1522);--edge:light-dark(#dbe4ed,#334761);--key:light-dark(#1357bc,#9cc7ff);--alt:light-dark(#eaf2fe,#193967);--ok:light-dark(#006444,#75dfb7);--tint:light-dark(#e0f7ef,#123f37)}
+*{box-sizing:border-box}body{margin:0 auto;max-width:990px;background:var(--page);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif;padding:30px 20px 55px;font-variant-numeric:tabular-nums}
+header,section,footer{margin:0 auto 18px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header b{font-size:21px;letter-spacing:-.75px}header span{font-size:13px;color:var(--sub)}
+section{background:var(--paper);padding:25px;border:1px solid var(--edge);border-radius:22px}p,h1,h2,h3{margin:0}h1{font-size:clamp(24px,4vw,33px);letter-spacing:-1px;line-height:1.18}h2{font-size:22px;letter-spacing:-.5px}h3{font-size:16px}p,small,footer{color:var(--sub)}small,footer{font-size:13px}.tag{font-size:11px;text-transform:uppercase;font-weight:740;letter-spacing:1.6px;color:var(--key);margin-bottom:7px}
+.flex{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:9px;margin:19px 0}.stat{padding:15px 17px;border-radius:14px;background:var(--page)}.stat:first-child{background:var(--alt)}.stat:first-child b{color:var(--key)}.stat b{display:block;font-size:30px;letter-spacing:-1px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:14px 0 10px}td,th{border-bottom:1px solid var(--edge);padding:9px 8px;text-align:right}th{color:var(--sub);font-size:13px}td:first-child,th:first-child{text-align:left;padding-left:0}td:last-child,th:last-child{padding-right:0}td em{color:var(--key);font-style:normal;font-weight:700}details{margin-top:16px;padding-top:14px;border-top:1px solid var(--edge)}summary{font-size:14px;color:var(--key);cursor:pointer;font-weight:600}details p{margin-top:10px}
+select{border:1px solid var(--edge);border-radius:10px;background:var(--paper);color:var(--ink);max-width:100%;font:inherit;padding:10px;min-width:0;width:100%;min-height:44px}
+label{font-size:13px;color:var(--sub);display:block;min-width:0}label select{margin-top:4px;font-size:15px}a{color:var(--key);text-underline-offset:3px}.controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px;margin:16px 0}.strong{color:var(--ok);font-weight:650}.pick{display:grid;grid-template-columns:1fr auto;column-gap:9px;align-items:center;border-radius:12px;padding:11px 14px;background:var(--page);margin:7px 0}.pick.feature{background:var(--tint);color:var(--ok)}.pick small{display:block;font-size:12px}.pick b{font-size:16px}.pick div{overflow-wrap:anywhere}
+#game h3{margin:19px 0 9px}.muted{font-size:13px}#reading{color:var(--ink);margin-top:12px}#scopeNote{margin-top:10px}#counts{font-weight:600;color:var(--key)}.head{align-items:flex-start}.notice{margin-top:13px;font-size:13px}footer{padding:0 8px}
+@media(max-width:590px){body{padding:16px 8px}section{padding:16px 12px;border-radius:16px}.grid{grid-template-columns:1fr 1fr;margin:12px 0}.stat{padding:9px}.stat b{font-size:22px}.stat small{font-size:12px}.stat:last-child{grid-column:1/-1}.controls{grid-template-columns:1fr;gap:8px}header{padding:0 6px}.head label{width:100%}td,th{padding:8px 3px;font-size:12px}table{table-layout:fixed}td:first-child,th:first-child{width:33%}#ci td:first-child,#ci th:first-child{width:29%}#ci td:last-child,#ci th:last-child{width:46%}td,th{overflow-wrap:anywhere}.pick{padding:9px 10px}label select{font-size:16px}h2{font-size:19px}}</style></head>
+<body>
+<header><b>LuckyGuy</b><span>Investigación privada &nbsp; / &nbsp; Temporada 2026/27</span></header>
+<section><div class="flex head"><div><div class="tag">Pronóstico previo al partido</div><h1>V2 frente al híbrido</h1></div>
+<label>Partidos comparados<select id="scope"><option value="Diciembre">Diciembre reservado</option><option value="Desde J2">Temporada desde J2</option><option value="Híbrido reciente">Híbrido reciente</option></select></label></div>
+<div aria-live="polite" id="summary"></div>
+<details><summary>Incertidumbre y calibración</summary><div id="ci"></div></details>
+<details><summary>Cómo se hizo la comparación</summary>
+<p>El Poisson regularizado estima goles locales y visitantes con fuerza de ataque, defensa rival, localía y forma de los últimos diez partidos ajustada por rival. Para cada mes se seleccionaron los parámetros con las pérdidas del marcador de periodos anteriores. En diciembre se congelaron el ajuste y la selección al 30 de noviembre. La forma de cada club puede incorporar encuentros ya finalizados durante diciembre.</p>
+<p>Las frecuencias de liga usan resultados anteriores con una distribución inicial regularizada. El híbrido J2 se reconstruyó desde la segunda jornada. El otro híbrido dispone de 92 pronósticos completos. Las tres muestras se solapan y no se deben sumar. La base contiene revisiones históricas que impiden certificar el instante de publicación original de todos los datos.</p>
+</details></section>
+<section><div class="tag">Mercados de referencia</div><h2>Próximos encuentros</h2>
+<p id="counts"></p>
+<p class="notice">Datos deportivos hasta el 22 de diciembre. Referencias de Betfair España consultadas el 23 de diciembre de 2026. La disponibilidad puede cambiar según la hora y el país.</p>
+<div class="controls"><label>Competición<select id="league"></select></label><label>Partido<select id="match"></select></label></div>
+<div id="game" aria-live="polite"></div>
+<details><summary>Criterio de selección</summary><p>Se muestra una dirección por mercado publicado para la misma liga, fecha y pareja de equipos. Si hay varias líneas de goles o córners, se elige la más equilibrada entre las que ofrecen ambas direcciones. Solo se destacan estimaciones desde el 70 %. Una probabilidad alta no garantiza un acierto ni mide el rendimiento económico.</p>
+<p>Los totales corresponden a los 90 minutos y el descuento. +2,5 goles exige tres o más goles y −2,5 admite hasta dos. El 1X incluye victoria local y empate. El 2X incluye victoria visitante y empate. Las opciones pueden estar correlacionadas. Los córners se muestran solo cuando coincide exactamente la línea ya calculada por Híbrido J2.</p></details>
+</section>
+<footer>Estudio sin conexión a Telegram. <a href="por_partido.csv">Partidos evaluados</a> &nbsp; <a href="por_liga.csv">Métricas por liga</a> &nbsp; <a href="lineas.csv">Mercados</a> &nbsp; <a href="../../FUENTES_V2.md">Fuentes y licencias</a></footer>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const $=id=>document.getElementById(id),db=JSON.parse($('data').textContent);
+const num=(x,n=1)=>x.toLocaleString('es-ES',{minimumFractionDigits:n,maximumFractionDigits:n});
+const pct=x=>num(100*x,2)+' %',f=d=>d.split('-').reverse().join('/'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const titles=['Log marcador','Log 1X2','RPS','Exacto','Top 3','Signo 1X2','Brier','Error calibración'];
+const notes={'Diciembre':'Prueba reservada. Las diferencias con Híbrido J2 en marcador y signo admiten empate estadístico. La referencia de frecuencias acertó dos marcadores más en el top 3 que la V2.', 'Desde J2':'Evaluación cronológica completa. Incluye los meses utilizados para escoger configuraciones posteriores y los encuentros de diciembre.', 'Híbrido reciente':'Solo partidos con la otra versión del híbrido completa. Aquí el híbrido reciente supera a la V2 en aciertos de marcador y de signo.'};
+function refresh(){
+ const k=$('scope').value,d=db.scores[k],ref=k==='Híbrido reciente'?'Híbrido':'Híbrido J2',names=['V2',ref,'Frecuencias'],v=d.modelos.V2,h=d.modelos[ref];
+ const cards=names.map(t=>'<div class="stat"><small>'+t+' en el top 3</small><b>'+pct(d.modelos[t].metricas.top3)+'</b><small>'+d.modelos[t].aciertos[1]+' de '+d.n+' marcadores</small></div>').join('');
+ const keys=Object.keys(v.metricas);
+ const cells=keys.map((key,i)=>'<tr><td>'+titles[i]+'</td>'+names.map(t=>'<td>'+([3,4,5,7].includes(i)?pct(d.modelos[t].metricas[key]):num(d.modelos[t].metricas[key],4))+'</td>').join('')+'</tr>').join('');
+ $('summary').innerHTML='<p id="scopeNote">'+f(d.desde)+' al '+f(d.hasta)+' en '+d.fechas+' fechas de juego.</p><div class="grid">'+cards+'</div><p id="reading">'+notes[k]+'</p><table><thead><tr><th>Métrica</th>'+names.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+cells+'</tbody></table><p class="muted">Exacto mide el primer marcador y Top 3 cualquiera de los tres primeros. El signo distingue local, empate y visitante. Para las pérdidas, RPS, Brier y el error de calibración, menos es mejor.</p>';
+ const delta=d.diferencias[ref];
+ $('ci').innerHTML='<p>V2 menos '+ref+'. Intervalos del 95 % con 10.000 remuestreos pareados de fechas completas. Los aciertos y el error de calibración se expresan en puntos porcentuales.</p><table><thead><tr><th>Métrica</th><th>Diferencia</th><th>Intervalo</th></tr></thead><tbody>'+keys.map((key,i)=>{
+ const [point,min,max]=delta[key],fmt=n=>[3,4,5,7].includes(i)?num(n*100,2):num(n,4);
+ return '<tr><td>'+titles[i]+'</td><td>'+fmt(point)+'</td><td>'+fmt(min)+' a '+fmt(max)+'</td></tr>';
+ }).join('')+'</tbody></table><p>El error de calibración compara la confianza en el signo más probable con su frecuencia de acierto en diez intervalos. El Brier suma los tres errores cuadráticos de probabilidad y RPS considera el orden local, empate y visitante.</p>';
+}
+function fill(){
+ const opts=db.games.map((g,i)=>[g,i]).filter(([g])=>g.liga===$('league').value).map(([g,i])=>new Option(f(g.fecha).slice(0,5)+'  '+g.local+' — '+g.visita,i));
+ $('match').replaceChildren(...opts);draw();
+}
+function draw(){
+ const g=db.games[+$('match').value],p=g.pred;
+ const card=r=>'<div class="pick '+(r.destacada?'feature':'')+'"><div><small>'+esc(r.modelo)+' / '+esc(r.mercado)+'</small><strong>'+esc(r.seleccion)+'</strong></div><b>'+pct(r.probabilidad)+'</b></div>';
+ const ok=g.mercados.filter(r=>r.destacada),other=g.mercados.filter(r=>!r.destacada);
+ $('game').innerHTML='<h3>'+esc(g.local)+' — '+esc(g.visita)+'</h3><p>Goles estimados por la V2 &nbsp; '+p.estimacion.map(x=>num(x[0],2)).join(' / ')+'</p><h3>Predicciones principales</h3>'+(ok.map(card).join('')||'<p>'+(g.mercados.length?'Ninguna opción verificada alcanza el 70 %.':'Sin línea verificada para este encuentro.')+'</p>')+
+ (other.length?'<h3>Otras opciones con referencia</h3>'+other.map(card).join(''):'')+
+ (g.enlace?'<p class="notice"><a target="_blank" rel="noopener noreferrer" href="'+esc(g.enlace)+'">Ficha consultada en Betfair España</a></p>':'')+
+ '<details><summary>Cinco marcadores más probables según la V2</summary><table><tbody>'+p.marcadores.map(s=>'<tr><td>'+s.local+' – '+s.visita+'</td><td>'+pct(s.probabilidad)+'</td></tr>').join('')+'</tbody></table><p>Estimaciones del modelo sin cotejo con un mercado de marcador exacto.</p></details>';
+}
+$('scope').onchange=refresh;$('league').onchange=fill;$('match').onchange=draw;
+const leagues=[...new Set(db.games.map(g=>g.liga))].sort();
+$('league').replaceChildren(...leagues.map(l=>new Option(l,l)));$('league').value='Premier League';
+$('counts').textContent=db.games.filter(g=>g.mercados.length).length+' de '+db.games.length+' partidos con mercados identificados';
+refresh();fill();
+</script></body></html>

@@ -1,0 +1,9 @@
+{
+  "registro": true,
+  "cuotas": true,
+  "calibrar": true,
+  "confianza": true,
+  "goles": false,
+  "simulacion": true,
+  "top3": false
+}

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>LuckyGuy | FC.2 frente a V2</title>
+<style>
+:root{--ink:#12253c;--line:#dbe3ea;--dim:#546578;--accent:#006b56;--bg:#f5f7fa}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif}main{margin:auto;max-width:1140px;padding:24px 20px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header b{font-size:21px;letter-spacing:-.7px}small,p{color:var(--dim)}small{display:block;font-size:13px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3.4vw,41px);line-height:1.13;letter-spacing:-1px;margin-bottom:12px}h2{font-size:21px;letter-spacing:-.6px;line-height:1.25}
+.hero{padding:30px 0 10px}.hero p{max-width:82ch}.tag{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;color:var(--accent);margin-bottom:10px}
+section{margin:18px 0;background:white;border-radius:18px;border:1px solid var(--line);padding:20px;box-shadow:0 3px 8px #15284904}
+.flex{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px}button,select{cursor:pointer;font:inherit;color:inherit}
+.switch{background:#edf1f5;padding:4px;border-radius:11px;display:flex;gap:4px}
+.switch button{font-size:13px;border:none;background:none;border-radius:8px;padding:7px 12px;font-weight:600}
+.switch button[aria-pressed=true]{background:var(--ink);color:white}select{border:1px solid #bdc8d5;background:white;font-weight:600;padding:8px 10px;max-width:100%;border-radius:9px}
+.scroll{overflow:auto;margin:14px 0}table{border-collapse:separate;border-spacing:0;text-align:right;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}
+td,th{padding:10px 11px;border-bottom:1px solid #e7ebef}th{background:#f1f5f8;color:var(--dim);font-size:12px;font-weight:600}
+tr td:first-child,tr th:first-child{text-align:left;position:sticky;left:0;background:white;font-weight:600}tr th:first-child{background:#f1f5f8}
+tr.active td{background:#fff6de}tr.ref td{background:#e7eef9;font-weight:700}
+td button{background:none;border:0;border-bottom:1px dashed #8e9eac;padding:0}
+.up{color:#00694c}.down{color:#9c392c}.neutral{color:#65778b}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.metric{background:#f4f7fa;border-radius:12px;padding:13px}
+.metric strong{font-size:clamp(17px,2.6vw,25px);display:block;letter-spacing:-.45px;margin:6px 0;font-variant-numeric:tabular-nums}
+.note{background:#eff8f5;border-left:4px solid #269376;padding:12px 16px;border-radius:0 8px 8px 0;margin:12px 0 20px}
+details{padding:10px 0}summary{font-weight:600;cursor:pointer}li{margin:.6em 0}a{color:var(--accent)}footer{font-size:13px;color:var(--dim);padding-top:10px}
+@media(max-width:700px){main{padding:14px 10px}section{padding:14px 12px}.grid{grid-template-columns:1fr}.metric{padding:10px 12px}.metric strong{font-size:20px}td,th{padding:9px 7px}body{font-size:14px}td:first-child,th:first-child{white-space:normal;min-width:110px}header small{text-align:right}.switch button{padding:7px 8px}}
+.small-title{font-size:13px;font-weight:600;margin-top:16px}#filter{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#fixture{flex:auto}td:first-child,th:first-child{z-index:1}.gain{background:#ebf8f1;color:#086344}.flag{padding:8px 12px;background:#fff4d8;border-radius:9px;margin-bottom:10px}.score{letter-spacing:.25px}.metric strong{font-size:clamp(19px,2.1vw,24px)} #matchStats td:first-child{min-width:100px} button:focus-visible,select:focus-visible{outline:2px solid #0867bf} .switch{flex-wrap:wrap} .switch button{flex:1 1 auto} #which{max-width:100%}</style></head>
+<body><main>
+<header><b>LuckyGuy</b><small>FC.2 &nbsp; / &nbsp; Investigación privada</small></header>
+<div class="hero"><div class="tag">1.320 partidos &nbsp; / &nbsp; 10 ligas &nbsp; / &nbsp; Hasta el 22 de diciembre de 2026</div>
+<h1>¿Conviene combinar los especialistas?</h1>
+<p>La V2 conserva la ventaja en 1X2 y en marcadores. El combinado suma 21 aciertos en 23.760 estimaciones por equipo. La diferencia es demasiado pequeña para concluir que vaya a repetirse.</p></div>
+<section>
+<div class="flex"><h2>V2 activa y FC.2</h2><div class="switch" id="which"><button id="c" aria-pressed="true">Por jornada</button><button id="d" aria-pressed="false">Selección posterior</button></div></div>
+<p id="method"></p>
+<div class="grid" id="summary"></div>
+<div class="scroll"><table id="perf"></table></div><small>El cambio corresponde a FC.2 menos V2. En aciertos se expresa en puntos porcentuales. Un log loss o RPS más bajo indica mejor desempeño. Los intervalos del 95 % se obtienen remuestreando fechas.</small>
+<div class="note" id="why"></div>
+<details><summary>Qué especialista aportó cada predicción</summary><div class="scroll"><table id="used"></table></div></details>
+</section>
+<section><h2>Estadísticas por equipo</h2><p id="team"></p>
+<div class="scroll"><table id="stats"></table></div><small>Se compara el valor redondeado al entero. El error absoluto medio (MAE) usa la estimación completa. La posesión se mide en puntos porcentuales. Amarillas, expulsiones y saques de banda se conservan y quedan fuera de la suma principal.</small></section>
+<section><h2>Comparación por liga</h2><p>Los recuentos aparecen en el orden V2 → FC.2.</p><div class="scroll"><table id="leagues"></table></div></section>
+<section><h2>Inspeccionar un partido</h2><div id="filter"><select id="lg" aria-label="Liga"></select><select id="kind" aria-label="Resultado en el top 3"><option value="all">Todos los partidos</option><option value="win">FC.2 gana un top 3</option><option value="lose">FC.2 pierde un top 3</option><option value="other">Cambia el signo 1X2</option></select><select id="fixture" aria-label="Partido"></select></div>
+<div id="detail"><div class="small-title" id="names"></div>
+<div class="scroll"><table id="tips"></table></div><small id="route"></small>
+<div class="scroll"><table id="matchStats"></table></div><small>El fondo verde indica qué predicciones acertaron. El primer marcador de la lista es el principal. Las tres opciones se ordenan sin inventar probabilidades individuales.</small></div></section>
+<section><h2>Reglas y límites</h2><ol>
+<li>El modelo reutiliza 6.711 pronósticos experimentales de FC.1, sin reentrenar los nueve factores ni alterar V2. Los expertos se eligen por su ganancia neta de aciertos exactos en partidos emparejados, con un mínimo de 100 partidos con ajuste válido para cada objetivo. En empate se prioriza cobertura y después código. Sin ventaja o sin señal se conserva V2.</li>
+<li>En la evaluación por jornada se aplican 496 cortes de entrenamiento sobre 87 fechas. Solo se admiten resultados de días anteriores y de jornadas inferiores dentro de la liga del partido. La selección posterior utiliza el historial completo y solo sirve para describir la combinación solicitada.</li>
+<li>El especialista en marcador exacto fija la primera plaza. Se añaden las dos primeras opciones distintas de la lista del especialista de top 3. Las probabilidades del 1X2 proceden de su propio especialista.</li>
+<li>Se realizaron 10.000 remuestreos pareados por fecha. Esta temporada ya se utilizó en investigaciones anteriores. Se necesitan al menos 300 partidos nuevos y aprobación expresa para adoptar un cambio que supere el protocolo. FC.2 queda fuera de producción.</li></ol>
+<small>Fuentes locales del proyecto. V2 combinada y FC.1, basadas en Open Matchday, XG Mind, 11footy y Football-Data. La información de plantillas se estima con actuaciones pasadas. La señal de mercado usa diferencias históricas, sin cuotas del encuentro evaluado.</small></section></main>
+<script>
+const {data,games}=__COLECCION__;
+const $=k=>document.getElementById(k);
+const fmt=(v,d=2)=>v.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=v=>fmt(100*v)+' %';
+const ci=(v,f=1,d=5)=>'['+fmt(f*v[0],d)+' a '+fmt(f*v[1],d)+']';
+function delta(n,precision=0,good=1){const c=n*good>0?'up':n*good<0?'down':'neutral';return '<span class="'+c+'">'+(n>0?'+':'')+fmt(n,precision)+'</span>'}
+function render(el,headers,body){$(el).innerHTML='<thead><tr>'+headers.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+body.map(([type,...row])=>'<tr class="'+type+'">'+row.map(a=>'<td>'+a+'</td>').join('')+'</tr>').join('')+'</tbody>'}
+
+let mode='cronologico';
+const score=t=>t.join('–'),winner=q=>q.indexOf(Math.max(...q)),actual=g=>[g.real[0][0],g.real[1][0]],has=(g,o)=>o.marcadores.some(t=>score(t)===score(actual(g))),sign=g=>Math.sign(actual(g)[1]-actual(g)[0])+1;
+const names=data.objetivos.slice(3),tags=data.nombres;
+function rowPair(a,b){return a+' → '+b}
+function renderAll(){
+ const x=data[mode],m=x.metricas,chrono=mode==='cronologico';
+ $('c').setAttribute('aria-pressed',chrono);$('d').setAttribute('aria-pressed',!chrono);
+ $('method').className=chrono?'':'flag';
+ $('method').textContent=chrono?'Antes de cada jornada se elige el especialista con más aciertos adicionales hasta ese momento. Es la comparación que determina la decisión.':'Selección con los resultados ya conocidos. Las cifras describen lo que ocurre al reunir a los ganadores de FC.1 sobre esa misma muestra. No estiman la precisión futura.';
+ $('summary').innerHTML=['1X2','top1','top3'].map((k,i)=>{const j=m[k];return '<div class="metric"><small>'+['1X2','Marcador principal','Top 3'][i]+'</small><strong>'+rowPair(pct(j.v2),pct(j.fc))+'</strong><small>'+rowPair(j.antes,j.despues)+' aciertos ('+delta(j.despues-j.antes)+')</small></div>'}).join('');
+ render('perf',['Métrica','V2','FC.2','Cambio','IC 95 %'],Object.entries(m).map(([k,v],i)=>['',['1X2','Marcador principal','Top 3','Log loss 1X2','RPS'][i],i<3?pct(v.v2):fmt(v.v2,6),i<3?pct(v.fc):fmt(v.fc,6),delta(v.delta*(i<3?100:1),i<3?2:6,i<3?1:-1),ci(v.ic95,i<3?100:1,i<3?2:6)]));
+ $('why').textContent='En '+x.alguno+' partidos se usó un especialista al menos una vez. El favorito 1X2 cambió en '+x.cambian_1X2+' y el conjunto de tres marcadores cambió en '+x.cambia_lista+'. Se ganaron '+m.top3.ganados+' aciertos top 3 y se perdieron '+m.top3.perdidos+'. '+(chrono?'En cuatro casos el primer marcador desplazó una opción del top 3. Ganó un acierto y perdió otro.':'El log loss del 1X2 empeoró incluso en esta reconstrucción.');
+ render('used',['Objetivo','Fuentes y partidos'],Object.entries(x.uso).map(([n,s])=>['',n,Object.entries(s).sort((a,b)=>b[1]-a[1]).map(([k,c])=>tags[k]+' ('+c+')').join('<br>')]));
+ const ag=x.conjunto;
+ $('team').textContent='En las nueve estadísticas comparables se pasó de '+fmt(ag.v2,0)+' a '+fmt(ag.fc,0)+' aciertos sobre 23.760 estimaciones. La diferencia fue de '+fmt(ag.delta*100,3)+' puntos porcentuales, con intervalo al 95 % de '+ci(ag.ic95,100,3)+'.';
+ render('stats',['Estadística','Observaciones','V2','FC.2','Diferencia','MAE V2','MAE FC.2'],Object.entries(x.estadisticas).map(([n,v])=>['',n,v.pares*2,v.aciertos_v2,v.aciertos_fc,delta(v.aciertos_fc-v.aciertos_v2),fmt(v.mae_v2,4),fmt(v.mae_fc,4)]));
+ render('leagues',['Liga','Partidos','1X2','Principal','Top 3','Estadísticas','Log loss'],Object.entries(x.ligas).map(([n,v])=>['',n,v.n,...v.v2.map((t,i)=>rowPair(t,v.fc[i])),v.estadisticas.join(' → '),v.logloss.map(y=>fmt(y,4)).join(' → ')]));
+ filterGames()
+}
+function filterGames(){
+ const ix=$('fixture').value,lg=$('lg').value,kind=$('kind').value;const f=$('fixture');
+ f.replaceChildren();
+ games.forEach((g,i)=>{
+ if(lg&&g.liga!==lg)return;
+ const a=g.v2,b=g[mode];if(kind==='win'&&(has(g,a)||!has(g,b)))return;if(kind==='lose'&&(!has(g,a)||has(g,b)))return;
+ if(kind==='other'&&winner(a.probabilidad)===winner(b.probabilidad))return;
+ f.add(new Option('J'+g.jornada+'  '+g.clubs.join(' – '),i))});
+ f.disabled=!f.length;if(!f.length)f.add(new Option('Sin partidos para este filtro',''));
+ if([...f.options].some(o=>o.value===ix))f.value=ix;
+ showGame()
+}
+function correct(txt,ok){return ok?'<span class="gain">'+txt+'</span>':txt}
+function showGame(){
+ const g=games[$('fixture').value];$('detail').hidden=!g;if(!g)return;
+ const a=g.v2,b=g[mode];
+ $('names').textContent=g.fecha+'  /  '+g.liga+'  /  '+g.clubs[0]+'  '+score(actual(g))+'  '+g.clubs[1];
+ render('tips',['Modelo','1','X','2','Top 3'],[a,b].map((p,j)=>['',j?'FC.2':'V2',...p.probabilidad.map((v,i)=>winner(p.probabilidad)===i?correct('<b>'+pct(v)+'</b>',i===sign(g)):pct(v)),p.marcadores.map(t=>correct(score(t),score(t)===score(actual(g)))).join(' &nbsp; ')]));
+ $('route').textContent=['1X2','Principal','Top 3'].map((t,i)=>t+' con '+tags[b.fuentes[i]]).join('  /  ');
+ const nm=v=>v==null?'—':Math.round(v);
+ render('matchStats',['Acción','V2 local','FC.2 local','Real','V2 visita','FC.2 visita','Real','Fuente de FC.2'],names.map((t,i)=>['',t,...[0,1].flatMap(k=>{let v=nm(g.real[k][i]);return [...[a,b].map(p=>{let x=nm(p.estimacion[k][i]);return correct(x,x===v&&v!=='—')}),'<b>'+v+'</b>']}),tags[b.fuentes[i+3]]]))
+}
+$('lg').add(new Option('Todas las ligas',''));Object.keys(data.cronologico.ligas).forEach(s=>$('lg').add(new Option(s,s)));
+$('c').onclick=()=>{mode='cronologico';renderAll()};$('d').onclick=()=>{mode='descriptivo';renderAll()};
+$('lg').onchange=$('kind').onchange=filterGames;$('fixture').onchange=showGame;renderAll();
+</script></body></html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>LuckyGuy | Nueve factores frente a V2</title>
+<style>
+:root{--ink:#12253c;--line:#dbe3ea;--dim:#546578;--accent:#006b56;--bg:#f5f7fa}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif}main{margin:auto;max-width:1140px;padding:24px 20px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header b{font-size:21px;letter-spacing:-.7px}small,p{color:var(--dim)}small{display:block;font-size:13px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3.4vw,41px);line-height:1.13;letter-spacing:-1px;margin-bottom:12px}h2{font-size:21px;letter-spacing:-.6px;line-height:1.25}
+.hero{padding:30px 0 10px}.hero p{max-width:82ch}.tag{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;color:var(--accent);margin-bottom:10px}
+section{margin:18px 0;background:white;border-radius:18px;border:1px solid var(--line);padding:20px;box-shadow:0 3px 8px #15284904}
+.flex{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px}button,select{cursor:pointer;font:inherit;color:inherit}
+.switch{background:#edf1f5;padding:4px;border-radius:11px;display:flex;gap:4px}
+.switch button{font-size:13px;border:none;background:none;border-radius:8px;padding:7px 12px;font-weight:600}
+.switch button[aria-pressed=true]{background:var(--ink);color:white}select{border:1px solid #bdc8d5;background:white;font-weight:600;padding:8px 10px;max-width:100%;border-radius:9px}
+.scroll{overflow:auto;margin:14px 0}table{border-collapse:separate;border-spacing:0;text-align:right;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}
+td,th{padding:10px 11px;border-bottom:1px solid #e7ebef}th{background:#f1f5f8;color:var(--dim);font-size:12px;font-weight:600}
+tr td:first-child,tr th:first-child{text-align:left;position:sticky;left:0;background:white;font-weight:600}tr th:first-child{background:#f1f5f8}
+tr.active td{background:#fff6de}tr.ref td{background:#e7eef9;font-weight:700}
+td button{background:none;border:0;border-bottom:1px dashed #8e9eac;padding:0}
+.up{color:#00694c}.down{color:#9c392c}.neutral{color:#65778b}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.metric{background:#f4f7fa;border-radius:12px;padding:13px}
+.metric strong{font-size:clamp(17px,2.6vw,25px);display:block;letter-spacing:-.45px;margin:6px 0;font-variant-numeric:tabular-nums}
+.note{background:#eff8f5;border-left:4px solid #269376;padding:12px 16px;border-radius:0 8px 8px 0;margin:12px 0 20px}
+details{padding:10px 0}summary{font-weight:600;cursor:pointer}li{margin:.6em 0}a{color:var(--accent)}footer{font-size:13px;color:var(--dim);padding-top:10px}
+@media(max-width:700px){main{padding:14px 10px}section{padding:14px 12px}.grid{grid-template-columns:1fr}.metric{padding:10px 12px}.metric strong{font-size:20px}td,th{padding:9px 7px}body{font-size:14px}td:first-child,th:first-child{white-space:normal;min-width:110px}header small{text-align:right}.switch button{padding:7px 8px}}
+</style></head>
+<body><main>
+<header><b>LuckyGuy</b><small>Investigación privada &nbsp; / &nbsp; Temporada 2026/27</small></header>
+<div class="hero"><div class="tag">10 ligas europeas &nbsp; / &nbsp; Jornada 2 en adelante &nbsp; / &nbsp; 22 dic 2026</div>
+<h1>¿Qué añade cada factor a la V2?</h1>
+<p>Ninguna de las nueve señales mejora a la vez el 1X2 y los tres marcadores principales. La diferencia histórica con el mercado gana un top 3 y pierde cuatro signos. El rendimiento estimado del portero gana un signo y pierde un top 3. La V2 sigue activa.</p></div>
+<section><div class="flex"><h2>Comparación de los nueve ensayos</h2><div class="switch"><button id="total" aria-pressed="true">1.320 partidos</button><button id="paired" aria-pressed="false">Solo evaluables</button></div></div>
+<p id="guide"></p><div class="scroll"><table id="ranking"></table></div>
+<small>Selecciona un factor para ver sus métricas. En aciertos, más es mejor. En log loss, RPS y error absoluto medio, menos es mejor. Las diferencias se calculan respecto a V2.</small></section>
+<section><div class="flex"><h2 id="title">Factor</h2><select id="factor" aria-label="Factor de entrenamiento"></select></div>
+<p id="desc"></p><div class="grid" id="cards"></div>
+<div id="decision" class="note"></div>
+<small id="coverage"></small>
+<div class="scroll"><table id="main"></table></div>
+<small>Los intervalos del 95 % corresponden al cambio del ensayo frente a V2. Los aciertos están en puntos porcentuales. La muestra se remuestrea por fechas completas.</small>
+<details><summary>Comparación por liga en los partidos evaluables</summary><div class="scroll"><table id="leagues"></table></div></details>
+</section>
+<section><h2>Estadísticas por equipo</h2><p>Cada partido aporta dos observaciones. Los aciertos corresponden al entero mostrado. El error absoluto medio se calcula sobre las previsiones sin redondear y se expresa en unidades de cada estadística.</p>
+<div class="scroll"><table id="stats"></table></div>
+<small>«Con ajuste» cuenta los partidos que admitieron el cálculo para esa estadística. El resto conserva V2. Las tarjetas se mantienen fijas. La posesión se mide en puntos porcentuales. En saques de banda hay pocos partidos con ajuste, por lo que sus diferencias no son concluyentes.</small></section>
+<section><h2>Cómo se entrenó</h2><ol>
+<li>Se reprodujo la V2 sobre 1.320 partidos finalizados desde la segunda jornada. Se preservaron la rama UEFA, la calibración y la matriz de marcadores de referencia.</li>
+<li>Se añadió una sola señal por ensayo. Por cada fecha y liga se estimó un coeficiente por salida con las medias de V2 como base, regresión Poisson y penalización 12. La posesión usa una corrección lineal complementaria. La distribución de goles corregida ajusta el 1X2 calibrado conservando la relación original entre sus dos ramas.</li>
+<li>Se exigieron 100 ejemplos válidos previos para ajustar, excluyendo la fecha de corte y jornadas iguales o posteriores en esa liga. Las alineaciones son estimaciones históricas. Las actas pueden incorporar revisiones posteriores. Los datos de xG solo entran a partir de la fecha de entrega documentada.</li>
+<li>Se guardaron 6.711 predicciones de nueve ensayos en 2.457 cortes de entrenamiento. Se calcularon 10.000 remuestreos por fecha y un control simultáneo de 18 contrastes en 1X2 y top 3. Los intervalos individuales de estadísticas son exploratorios y no corrigen comparaciones múltiples.</li>
+<li>La muestra ya se había estudiado. El primer filtro exige menor log loss 1X2 y mantener el top 3. Para plantear la adopción se necesitan 300 partidos nuevos emparejados, el intervalo del 95 % de la diferencia de log loss bajo cero, mantener el top 3 y aprobación expresa.</li></ol>
+<small>Fuentes locales de investigación. V2 combinada, Open Matchday, XG Mind, 11footy y Football-Data. Los partidos con cuotas solo usan las diferencias de partidos anteriores. No se conoce el minuto de captura individual de los archivos históricos de cuotas.</small></section>
+<footer>FC.1 &nbsp; / &nbsp; Evaluación histórica privada. Los ensayos están separados de la aplicación y del registro oficial.</footer>
+</main>
+<script>
+const data=__JSON__,labels=__LABELS__,explanations=__DESCS__;
+const $=k=>document.getElementById(k);
+const fmt=(v,d=2)=>v.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=v=>fmt(100*v)+' %';
+const ci=(v,f=1,d=5)=>'['+fmt(f*v[0],d)+' a '+fmt(f*v[1],d)+']';
+function delta(n,precision=0,good=1){const c=n*good>0?'up':n*good<0?'down':'neutral';return '<span class="'+c+'">'+(n>0?'+':'')+fmt(n,precision)+'</span>'}
+function render(el,headers,body){$(el).innerHTML='<thead><tr>'+headers.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+body.map(([type,...row])=>'<tr class="'+type+'">'+row.map(a=>'<td>'+a+'</td>').join('')+'</tr>').join('')+'</tbody>'}
+let key='M',all=true;
+function draw(){
+ $('total').setAttribute('aria-pressed',all);$('paired').setAttribute('aria-pressed',!all);
+ $('guide').textContent=all?'Se conserva V2 en cada partido donde falta información. La columna de cobertura indica cuántos encuentros admitieron el ensayo.':'Cada fila muestra los aciertos de V2 y del ensayo en los mismos partidos evaluables. Las muestras difieren entre factores.';
+ const field=all?'temporada':'pares';
+ const trials=data.estudios,selected=trials[key],m=selected[field];
+ const row=[];
+ if(all)row.push(['ref','V2 activa','1.320','727','125','370',fmt(data.referencia[3],6),fmt(data.referencia[4],6)]);
+ for(const [id,title] of Object.entries(labels)){
+   const e=trials[id],stats=e[field];
+   const hit=v=>all?v.despues+' ('+delta(v.despues-v.antes)+')':v.antes+' → '+v.despues;
+   const loss=v=>all?fmt(v.fc,6):fmt(v.v2,5)+' → '+fmt(v.fc,5);
+   row.push([id===key?'active':'','<button data-factor="'+id+'">'+title+'</button>',e.n,hit(stats['1X2']),hit(stats.top1),hit(stats.top3),loss(stats.logloss),loss(stats.rps)]);
+ }
+ render('ranking',['Factor','Cobertura','1X2','Top 1','Top 3','Log loss 1X2','RPS'],row);
+ $('title').textContent=labels[key];$('factor').value=key;$('desc').textContent=explanations[key];
+ $('coverage').textContent=selected.disponibles+' partidos con el dato inicial, '+selected.n+' evaluables en '+selected.fechas+' fechas, del '+selected.desde+' al '+selected.hasta+'. Se estimaron '+selected.cortes+' ajustes cronológicos.';
+ $('cards').innerHTML=['1X2','top1','top3'].map((k,i)=>{const x=m[k];return '<div class="metric"><small>'+['1X2','Marcador principal','Top 3'][i]+'</small><strong>'+pct(x.v2)+' → '+pct(x.fc)+'</strong><small>'+x.gana+' aciertos ganados y '+x.pierde+' perdidos</small></div>'}).join('');
+ $('decision').textContent=selected.filtro?'Supera el filtro retrospectivo por log loss y top 3. El acierto en 1X2 baja. Falta evidencia en partidos nuevos.':'Descartado en el filtro histórico. Se mantiene la V2.';
+ render('main',['Métrica','V2','Ensayo','Cambio','IC 95 %'],data.orden.map((k,i)=>{const x=m[k],a=i<3;return ['', ['1X2','Top 1','Top 3','Log loss 1X2','RPS','Log loss de marcador'][i],a?pct(x.v2):fmt(x.v2,6),a?pct(x.fc):fmt(x.fc,6),delta(x.delta*(a?100:1),a?2:6,a?1:-1),ci(x.ic95,a?100:1,a?2:6)]}));
+ render('leagues',['Liga','Partidos','1X2','Top 1','Top 3','Log loss 1X2'],Object.entries(selected.ligas).map(([k,v])=>['',k,v.n,...[0,1,2,3].map(i=>[v.v2[i],v.ensayo[i]].map(i<3?pct:x=>fmt(x,4)).join(' → '))]));
+ render('stats',['Estadística','Partidos','Con ajuste','Aciertos V2','Ensayo','Cambio','MAE V2','Ensayo','IC 95 % de Δ MAE'],Object.entries(selected[all?'serie':'estadisticas']).map(([k,v])=>['',k,v.pares,v.con_ajuste,v.aciertos_v2,v.aciertos_fc,delta(v.aciertos_fc-v.aciertos_v2),fmt(v.mae_v2,4),fmt(v.mae_fc,4),ci(v.ic95,1,4)]));
+}
+for (const [id,title] of Object.entries(labels))$('factor').add(new Option(title,id));
+$('factor').onchange=e=>{key=e.target.value;draw()};
+$('ranking').onclick=e=>{if(e.target.dataset.factor){key=e.target.dataset.factor;draw();$('title').scrollIntoView({block:'start'})}};
+$('total').onclick=()=>{all=true;draw()};$('paired').onclick=()=>{all=false;draw()};draw();
+</script></body></html>

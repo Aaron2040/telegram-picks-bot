@@ -1,0 +1,4 @@
+datos/
+salida/
+*.zip
+__pycache__/

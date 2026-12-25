@@ -1,0 +1,130 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LuckyGuy | V2 y los cuatro retadores</title>
+<style>
+*{box-sizing:border-box}body{background:#f2f5f6;color:#142c3c;font:15px/1.55 "Segoe UI",system-ui,sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main{max-width:1160px;margin:auto;padding:26px 24px 50px}
+header,.panel,.facts div{border-radius:18px;background:white;border:1px solid #dce5e6;padding:22px;margin-bottom:14px}header{background:#102d3d;color:#fff;border:0;padding:28px}
+h1,h2,h3,p{margin:0}header p{max-width:780px;color:#d6e9ed}h1{font-size:clamp(26px,4vw,40px);letter-spacing:-1.4px;line-height:1.15;margin:14px 0}
+.brief{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.kicker{letter-spacing:1.5px;color:#9ce1c8;font-size:12px;font-weight:700}header small{color:#fff1bc}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.facts div{padding:16px 20px}
+.facts b{display:block;font-size:26px;font-weight:700;color:#154d54}.facts div:first-child{background:#e5f5ec;border-color:#bddfcd}
+h2{font-size:21px;letter-spacing:-.45px;margin-bottom:4px}h3{font-size:16px;margin-top:12px}small,.sub,.facts span{color:#49616e;font-size:13px}
+.filters{display:flex;align-items:end;gap:12px;margin-bottom:14px;flex-wrap:wrap}.filters label{flex:1;font-size:13px;font-weight:600;min-width:140px}
+select,button,input{display:block;font:inherit;cursor:pointer;width:100%;border:1px solid #b8cbd3;border-radius:10px;background:#fff;color:#173948;padding:9px 10px;min-height:42px}
+select,input{margin-top:4px;font-size:14px;font-weight:400}button{font-size:13px;font-weight:600;width:auto;padding:9px 15px}button:hover{background:#e4edf3}
+#total{color:#006754;font-weight:600}table{border-collapse:collapse;text-align:right;width:100%;font-size:14px}th,td{padding:9px 11px;white-space:nowrap;border-bottom:1px solid #e6edef}th{font-size:12px;color:#485e6b;font-weight:600}td:first-child,th:first-child{text-align:left}td:first-child{font-weight:600}tr:last-child td{border-bottom:0}
+tbody tr:first-child{background:#ecf7f1}tbody tr:hover{background:#e4edf3}
+.scroll{overflow:auto;max-width:100%;margin:8px 0 12px}
+th:first-child,td:first-child{position:sticky;left:0;background:white}tbody tr:first-child td:first-child{background:#ecf7f1}
+.duo{display:grid;grid-template-columns:1.1fr 1fr;align-items:start;gap:14px}.duo>div{min-width:0}
+.note{background:#f2f6fa;border-radius:12px;padding:12px 16px;margin-top:12px;font-size:14px}.gold{background:#fff4da;color:#643a00}
+.hit{color:#09543b;background:#d4f3df;font-weight:600}.tip{border-radius:6px;padding:2px 6px;display:inline-block}
+.charts{display:grid;gap:10px;margin:14px 0}.bar{display:grid;grid-template-columns:4em 1fr 6em;gap:10px;align-items:center;font-size:13px}
+.bar b{text-align:right}.track{background:#edf1f3;border-radius:4px;width:100%;height:12px;overflow:hidden}.ink{height:100%;background:#41649e;border-radius:4px}.bar:first-child .ink{background:#087665}
+a{color:#075a69;text-decoration-thickness:1px;text-underline-offset:3px}footer{display:flex;flex-wrap:wrap;gap:12px 20px;font-size:13px}
+details{padding:12px 0;border-top:1px solid #e3eaec}summary{cursor:pointer;font-weight:600}details p{font-size:14px;margin:8px 0}.short{margin:10px 0}#game{margin:9px 0}#real{font-weight:600}#search{cursor:text}
+@media(max-width:860px){.duo{grid-template-columns:1fr}.facts div{padding:13px}.facts b{font-size:20px}main{padding:14px}.panel{padding:15px}}
+@media(max-width:600px){.facts{grid-template-columns:1fr;gap:7px;margin-bottom:10px}.facts div{margin:0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px}.facts b{font-size:18px;white-space:nowrap}.facts span{max-width:65%;text-align:right;font-size:12px}main{padding:9px}.panel,header{border-radius:14px;padding:14px;margin-bottom:10px}h2{font-size:19px}th,td{padding:8px;font-size:12px}.filters{gap:7px}.filters label{min-width:46%}.filters button{padding:6px 9px}body{font-size:14px}}
+@media print{main{padding:0}.panel,header{break-inside:avoid}.scroll{overflow:visible}.filters,#encuentros,footer{display:none}td,th{font-size:11px;padding:6px}body,header,header p,header small,.kicker{background:white;color:black}}
+</style></head><body><main>
+<header><div class="brief"><span class="kicker">LUCKYGUY &nbsp; / &nbsp; LABORATORIO DE PRONÓSTICOS</span><small>2026/27 &nbsp; | &nbsp; 1 ago – 22 dic 2026</small></div>
+<h1>V2 frente a los cuatro retadores</h1>
+<p>Los 1.320 partidos de diez ligas desde la jornada 2. V2 sigue activa. R1 conserva los tres marcadores y continúa en paralelo. R2, R3 y R4 perdieron aciertos de top 3.</p></header>
+<div class="facts"><div><b>370 de 1.320</b><span>Mejor top 3 histórico, V2 y R1</span></div>
+<div><b>0 de 307</b><span>Empates con X favorita en el 1X2 de cualquiera de los cinco</span></div>
+<div><b>0 de 300</b><span>Pares nuevos evaluables de R1, con 120 registrados</span></div></div>
+<section class="panel">
+<div class="filters"><label>Liga<select id="league"><option value="">Todas las ligas</option></select></label>
+<label>Periodo<select id="date"><option value="">Desde la jornada 2</option><option value="2026-11-01">Desde noviembre</option></select></label>
+<label>Confianza original<select id="conf"><option value="">Todos los niveles</option><option>Alta</option><option>Media</option><option>Baja</option></select></label>
+<button id="reset">Restablecer</button></div>
+<div class="brief"><h2>Aciertos y calidad de las probabilidades</h2><span id="total" aria-live="polite"></span></div>
+<p class="sub">Los filtros se aplican a las tablas, el gráfico y la lista de partidos. El resumen superior y las conclusiones son globales.</p>
+<div id="mainTable" class="scroll"></div>
+<p class="sub">Para las dos pérdidas logarítmicas y el RPS es preferible un valor menor. El 1X2 evalúa la primera opción entre victoria local, empate y victoria visitante.</p>
+<div class="duo"><div><h3>Aciertos de top 3</h3><div id="bars" class="charts"></div><small>Escala de 0 a 100 %. Cada barra usa los mismos partidos.</small></div>
+<div><h3>Qué cambió frente a V2</h3><div id="delta" class="scroll"></div><small>La diferencia neta cuenta nuevos aciertos menos aciertos perdidos.</small></div></div>
+</section>
+<section class="panel"><div class="brief"><h2>El empate en el 1X2 y el marcador</h2><strong id="draws"></strong></div>
+<div id="drawTable" class="scroll"></div><p class="sub">El Brier de X mide el error cuadrático de la probabilidad de empate. Cuanto menor, mejor. La columna de empates exactos cuenta los marcadores acertados en el top 3 entre los partidos que acabaron en empate.</p>
+<div class="duo"><div><h3>Cómo reparte V2 sus tres opciones</h3><div class="scroll" id="exact"></div></div>
+<div><h3>Empates esperados según V2</h3><div id="signal" class="note"></div><p class="sub short">El paso de la rama UEFA al 1X2 aplica temperatura 0,8. Cambia la probabilidad de X y conserva el orden de los tres signos.</p></div></div></section>
+<section class="panel" id="encuentros"><div class="brief"><h2>Partido a partido</h2><span id="real"></span></div>
+<div class="filters"><label>Equipo<input id="search" type="search" placeholder="Busca un club"></label>
+<label>Resultado observado<select id="result"><option value="">Todos</option><option value="X">Empates</option><option>0-0</option><option>1-1</option><option>2-2</option><option value="dif">Cambió un acierto de top 3</option></select></label></div>
+<span class="sub" id="found"></span>
+<select id="game" aria-label="Encuentro"></select>
+<div id="each" class="scroll"></div><p class="sub" id="rank"></p></section>
+<section class="panel"><h2>Qué conviene probar después</h2><p class="short">En 81 de los 92 empates 2-2, V2 colocó ese marcador entre los puestos 6 y 10. De los 192 empates cuyo marcador quedó fuera del top 3, 160 terminaron 0-0 o 2-2.</p>
+__TIPS__
+<div class="note gold">Los 1.320 encuentros sirven para descartar cambios. Cada propuesta se evalúa por separado y necesita 300 partidos nuevos o más, un intervalo del 95 % favorable en una de las pérdidas, conservar la otra y mantener el top 3. Se requiere autorización antes de cambiar V2.</div>
+</section>
+<footer><a href="INFORME.md">Informe y metodología</a><a href="partidos.csv">6.600 predicciones en CSV</a><a href="grupos.csv">Resumen por grupos</a><a href="../r1/resultado/comparador.html">R1</a><a href="../r2/resultado/comparador.html">R2</a><a href="../r3/resultado/comparador.html">R3</a><a href="../r4/resultado/comparador.html">R4</a></footer>
+</main><script>
+const data=__JUEGOS__;
+const M=['V2','R1','R2','R3','R4'],labels=['V2 activa','R1 / Matriz','R2 / Once','R3 / Dixon-Coles','R4 / Minuto'];
+const $=k=>document.getElementById(k),set=(k,v)=>$(k).textContent=v,fmt=(v,k=2)=>v.toFixed(k).replace('.',','),rate=(s,n)=>n?s+' ('+fmt(100*s/n)+' %)':'—',pct=v=>fmt(100*v,1)+' %';
+const clean=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const draw=x=>x.real.split('-')[0]===x.real.split('-')[1],sum=(a,f)=>a.reduce((n,x)=>n+Number(f(x)),0),names=x=>x.local+' – '+x.visita;
+let group=[],games=[];
+function table(id,cols,rows){
+ const tab=document.createElement('table');
+ const header=tab.createTHead().insertRow(),body=tab.createTBody();
+ for(const title of cols){const th=document.createElement('th');th.textContent=title;header.append(th)}
+ for(const row of rows){
+  const r=body.insertRow();
+  for(const value of row){
+    const c=r.insertCell();
+    if(Array.isArray(value)){const tip=document.createElement('span');tip.textContent=value[0];tip.className='tip'+(value[1]?' hit':'');c.append(tip)}
+    else c.textContent=value
+  }
+ }
+ $(id).replaceChildren(tab)
+}
+function render(){
+ group=data.filter(x=>(!$('league').value||$('league').value===x.liga)&&(!$('conf').value||x.confianza===$('conf').value)&&x.fecha>=$('date').value);
+ const n=group.length,dx=group.filter(draw),d=dx.length,all=[],dif=[],xs=[];
+ set('total',n+' partidos');set('draws',rate(d,n)+' empates');$('bars').replaceChildren();
+ for(const [i,k] of M.entries()){
+   const total=key=>sum(group,x=>x[k][key]),avg=key=>n?fmt(total(key)/n,5):'—';
+   const t=total('top3'),gain=sum(group,x=>x[k].top3>x.V2.top3),lost=sum(group,x=>x[k].top3<x.V2.top3);
+   all.push([labels[i],rate(total('signo'),n),rate(total('top1'),n),rate(t,n),avg('loss1x2'),avg('lossMarcador'),avg('rps')]);
+   if(i)dif.push([k,gain,lost,(gain>lost?'+':'')+(gain-lost)]);
+   xs.push([k,fmt(total('px'),1),sum(group,x=>x[k].favorito==='X'),avg('brierX'),sum(group,x=>x[k].marcadores[0]==='1-1'),rate(sum(dx,x=>x[k].top3),d)]);
+   let row=document.createElement('div');row.className='bar';
+   row.innerHTML='<strong>'+k+'</strong><div class="track"><div class="ink" style="width:'+(n?100*t/n:0)+'%"></div></div><b>'+(n?fmt(100*t/n)+' %':'—')+'</b>';$('bars').append(row)
+ }
+ table('mainTable',['Modelo','1X2','Top 1','Top 3','Log loss 1X2','Log loss marcador','RPS'],all);
+ table('delta',['Retador','Ganó','Perdió','Diferencia'],dif);
+ table('drawTable',['Modelo','X esperadas','X favorita','Brier de X','1-1 principal','Empates exactos en top 3'],xs);
+ const exact=['0-0','1-1','2-2','3-3 o más'].map((s,i)=>{
+    const ok=v=>i===3?+v.split('-')[0]>=3&&v.split('-')[0]===v.split('-')[1]:v===s;
+    return [s,sum(dx,x=>ok(x.real)),sum(group,x=>x.V2.marcadores.some(ok)),sum(dx,x=>ok(x.real)&&x.V2.top3)]
+ });
+ table('exact',['Marcador','Reales','En top 3','Aciertos'],exact);
+ set('signal','La matriz de marcadores suma '+fmt(sum(group,x=>x.V2.diagonal),1)+' empates esperados. La rama UEFA parte de '+fmt(sum(group,x=>x.uefa_px),1)+' y publica '+fmt(sum(group,x=>x.V2.px),1)+' tras la calibración. Se observaron '+d+' empates.');
+ pick();
+}
+function pick(){
+ const q=clean($('search').value),v=$('result').value;
+ games=group.filter(x=>clean(names(x)).includes(q)&&(!v||(v==='X'?draw(x):v==='dif'?M.some(k=>x[k].top3!==x.V2.top3):x.real===v))).reverse();
+ const el=$('game');
+ el.replaceChildren(...games.map((x,i)=>new Option(x.fecha.split('-').reverse().join('/')+' / J'+x.jornada+' / '+names(x),String(i))));
+ el.disabled=!games.length;set('found',games.length+' coincidencias');one()
+}
+function one(){
+ const x=games[$('game').selectedIndex];
+ if(!x){set('real','');set('each','');set('rank','');return}
+ set('real',x.liga+' / Final '+x.real);
+ table('each',['Modelo','Local','Empate','Visita','Favorito','Primero','Segundo','Tercero'],M.map(k=>{
+   const m=x[k];return [k,pct(m.p1),pct(m.px),pct(m.p2),[m.favorito,m.signo],...m.marcadores.map(v=>[v,x.real===v])]
+ }));
+ set('rank','El marcador real ocupó el puesto '+x.posicion_real+' en V2. El verde identifica los aciertos del signo o del marcador.')
+}
+for(const l of [...new Set(data.map(x=>x.liga))].sort())$('league').add(new Option(l,l));
+$('conf').onchange=$('league').onchange=$('date').onchange=render;
+$('search').oninput=$('result').onchange=pick;$('game').onchange=one;
+$('reset').onclick=()=>{for(const el of ['conf','league','date','search','result'])$(el).value='';render()};
+render()
+</script></body></html>

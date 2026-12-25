@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LuckyGuy · Jugadas y cartera</title>
+<link rel="preload" as="image" href="lucky-ball.jpg" fetchpriority="high">
+<script>
+// This fallback must work even if a deferred application script never loads.
+const walletBoot={
+  wait(){
+    clearTimeout(this.timer);
+    this.timer=setTimeout(()=>this.fail(),12000);
+  },
+  finish(){
+    clearTimeout(this.timer);
+    document.querySelector(".loadingBall").hidden=false;
+    document.getElementById("sessionFailure").hidden=true;
+  },
+  fail(message,label){
+    clearTimeout(this.timer);
+    const status=document.getElementById("sessionStatus");
+    if(!status||status.hidden)return;
+    const spanish=navigator.language.startsWith("es");
+    status.querySelector(".loadingBall").hidden=true;
+    const failure=document.getElementById("sessionFailure");
+    failure.querySelector("p").textContent=message||(spanish?"No se pudo cargar LuckyGuy.":"LuckyGuy could not load.");
+    const retry=failure.querySelector("button");
+    retry.textContent=label||(spanish?"Reintentar":"Retry");
+    retry.onclick=()=>location.reload();
+    failure.hidden=false;
+  }
+};
+if(location.protocol==="https:"){
+  walletBoot.wait();
+  const sdk=document.createElement("script");
+  sdk.src="https://telegram.org/js/telegram-web-app.js?65";
+  sdk.onload=()=>window.dispatchEvent(new Event("telegram-ready"));
+  document.head.append(sdk);
+}
+</script>
+<link rel="stylesheet" href="wallet.css">
+<link rel="stylesheet" href="flags.css">
+<script defer src="directory.js"></script>
+<script defer src="language.js"></script>
+<script defer src="welcome.js"></script>
+<script defer src="wallet.js"></script>
+</head><body>
+<div id="sessionStatus" role="status">
+  <div class="loadingBall" role="progressbar" aria-label="LuckyGuy">
+    <svg viewBox="181 66 286 338" width="124" height="147" aria-hidden="true" focusable="false">
+      <defs>
+        <clipPath id="mascotOutline">
+          <path d="M192 242 Q183 232 190 219 Q196 212 231 208 L235 202
+            C206 196 198 175 205 163 Q213 145 245 159 L264 104
+            C278 60 363 66 411 99 Q436 114 434 143 L431 179
+            C476 196 464 236 436 240
+            C468 347 364 429 274 387 Q210 354 207 283
+            Q193 271 192 242Z"/>
+        </clipPath>
+      </defs>
+      <image href="lucky-ball.jpg" width="640" height="640" clip-path="url(#mascotOutline)"/>
+    </svg>
+  </div>
+  <div id="sessionFailure" hidden><p></p><button type="button" class="full primary"></button></div>
+</div>
+<section id="welcomeScreen" role="main" aria-labelledby="welcomeTitle" hidden>
+  <h1 id="welcomeTitle"></h1>
+  <div id="onboard"></div>
+</section>
+<main hidden>
+<header><strong class="wordmark" dir="ltr"><svg class="brandClover" viewBox="870 384 246 302" aria-hidden="true" focusable="false" fill="none" stroke="#000" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M993 491
+    C1001 445 1003 391 1041 391 C1061 391 1069 406 1073 422
+    Q1074 428 1081 429 C1097 432 1109 443 1109 460
+    C1109 494 1073 495 1008 505
+    C1073 515 1109 516 1109 550 C1109 567 1097 578 1081 581
+    Q1074 582 1073 589 C1069 605 1061 619 1041 619
+    C1003 619 1001 565 993 520
+    C985 565 983 619 945 619 C925 619 917 605 913 589
+    Q912 582 905 581 C889 578 877 567 877 550
+    C877 516 913 515 978 505
+    C913 495 877 494 877 460 C877 443 889 432 905 429
+    Q912 428 913 422 C917 406 925 391 945 391
+    C983 391 985 445 993 491 Z"/>
+  <path d="M993 520 C990 583 991 637 1025 679"/>
+</svg> LuckyGuy</strong><div class="account">
+<select id="profile" aria-label="Perfil de demostración"><option value="pe">Aarón · PE</option><option value="mx">Alex · MX</option><option value="es">Mar · ES</option></select>
+<select id="accountLanguage" hidden></select>
+<div id="countryControl" hidden></div>
+</div></header>
+<section class="wallet">
+<svg viewBox="0 0 180 160" aria-hidden="true">
+<defs>
+<linearGradient id="leaf" x2="1" y2="1"><stop stop-color="#67ec91"/><stop offset=".48" stop-color="#11b968"/><stop offset="1" stop-color="#006b3d"/></linearGradient>
+<path id="petal" d="M0 0 Q-56 -40 -30 -61 Q-15 -72 0 -55 Q18 -73 32 -58 Q50 -36 0 0"/>
+</defs>
+<g class="creditClover">
+<g transform="translate(96 78) rotate(18)" fill="url(#leaf)">
+<path d="M0 0Q0 45 34 76" fill="none" stroke="#00683d" stroke-width="8"/>
+<use href="#petal"/><use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(270)"/>
+</g>
+</g>
+<path class="creditGlints" fill="#fff9e9" d="M23 13l3 11 10 3-10 3-3 11-3-11-10-3 10-3zm130 85 4 14 14 4-14 4-4 14-4-14-14-4 14-4z"/>
+</svg>
+<span data-label="balance">Saldo disponible</span>
+<h1><span id="balance">0</span> <span data-label="credits">créditos</span></h1>
+<div id="access"></div>
+</section>
+<nav aria-label="Cartera"><button data-tab="picks" data-label="picks">Jugadas</button><button data-tab="shop" data-label="shop">Tienda</button><button data-tab="history" data-label="history">Historial</button></nav>
+<section id="view"></section>
+<footer><span data-label="sim">Simulación sin cargos reales</span>
+<div id="ipCredit" hidden>IP · <a href="https://db-ip.com/" target="_blank" rel="noopener noreferrer">DB-IP</a></div></footer>
+</main>
+<dialog id="sheet" aria-labelledby="title"></dialog>
+<dialog id="picker" aria-label="País"></dialog>
+</body></html>
