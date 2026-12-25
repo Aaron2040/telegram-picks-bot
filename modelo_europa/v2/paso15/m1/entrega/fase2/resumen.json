@@ -1,0 +1,117 @@
+{
+  "corte": "2026-12-25T18:04:42.558631Z",
+  "version": "M1-OM-2.0",
+  "rho": -0.07,
+  "fuentes": {
+    "2026-12-25T180032-cc83e637244348fc80bbf5cfae1aa5fe": {
+      "sha256": {
+        "odds_fixtures_2627.csv": "00269aa3a98e7d693963444b3ebc57e747adade474ba5c33ab3830bb8a4a6d32",
+        "odds_markets_2627.csv": "508cda088ebb93784b6e1e07696eaf2a5a245f1f6712617ec0bcdad6560100f4"
+      },
+      "fuente": "Open Matchday",
+      "captura": "2026-12-25T18:00:32.006376+00:00",
+      "revision": "3a0f7d10f4464de0567b3166422b6f1cef472228",
+      "publicado": "2026-12-24T14:30:06Z"
+    }
+  },
+  "esperando_v2": 0,
+  "cobertura": {
+    "Premier League": {
+      "v2": 21,
+      "con_m1": 20,
+      "desfasada": 20,
+      "sin_m1": 1
+    },
+    "LaLiga": {
+      "v2": 11,
+      "sin_m1": 11
+    },
+    "Serie A": {
+      "v2": 20,
+      "sin_m1": 20
+    },
+    "Bundesliga": {
+      "v2": 18,
+      "sin_m1": 18
+    },
+    "Ligue 1": {
+      "v2": 9,
+      "sin_m1": 9
+    },
+    "Eredivisie": {
+      "v2": 9,
+      "sin_m1": 9
+    },
+    "Primeira Liga": {
+      "v2": 8,
+      "sin_m1": 8
+    },
+    "Bélgica": {
+      "v2": 9,
+      "sin_m1": 9
+    },
+    "Süper Lig": {
+      "v2": 9,
+      "sin_m1": 9
+    },
+    "Superliga": {
+      "v2": 6,
+      "sin_m1": 6
+    }
+  },
+  "comparaciones": {
+    "Open Matchday": {
+      "principal": {
+        "n": 0,
+        "M1": null,
+        "V2": null,
+        "ic95": null,
+        "estado": "pendiente",
+        "fechas": 0,
+        "delta_top3": 0,
+        "delta_logloss": null
+      },
+      "desfasada": {
+        "n": 0,
+        "M1": null,
+        "V2": null,
+        "ic95": null,
+        "estado": "descriptivo"
+      },
+      "cercana": {
+        "n": 0,
+        "M1": null,
+        "V2": null,
+        "ic95": null,
+        "estado": "descriptivo"
+      }
+    },
+    "Football-Data": {
+      "principal": {
+        "n": 0,
+        "M1": null,
+        "V2": null,
+        "ic95": null,
+        "estado": "pendiente",
+        "fechas": 0,
+        "delta_top3": 0,
+        "delta_logloss": null
+      },
+      "desfasada": {
+        "n": 0,
+        "M1": null,
+        "V2": null,
+        "ic95": null,
+        "estado": "descriptivo"
+      },
+      "cercana": {
+        "n": 0,
+        "M1": null,
+        "V2": null,
+        "ic95": null,
+        "estado": "descriptivo"
+      }
+    }
+  },
+  "sha256_partidos": "42f195b3a19e2faa3fca6ce685471c1158dd494a048be732cbf109d4c264e712"
+}

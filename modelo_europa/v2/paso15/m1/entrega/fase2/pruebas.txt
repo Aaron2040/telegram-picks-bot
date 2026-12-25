@@ -1,0 +1,19 @@
+test_sin_datos_brutos_y_desfase_real (test_fase2.Entrega.test_sin_datos_brutos_y_desfase_real) ... ok
+test_falta_mercado_o_segunda_casa (test_fase2.Mercados.test_falta_mercado_o_segunda_casa) ... ok
+test_fd_ignora_cierres_y_agregados (test_fase2.Mercados.test_fd_ignora_cierres_y_agregados) ... ok
+test_fd_manual_solo_cruce_exacto (test_fase2.Mercados.test_fd_manual_solo_cruce_exacto) ... ok
+test_indices_no_inventan_marcador (test_fase2.Mercados.test_indices_no_inventan_marcador) ... ok
+test_mediana_tras_quitar_margen (test_fase2.Mercados.test_mediana_tras_quitar_margen) ... ok
+test_no_contar_dos_veces_o_usar_apertura (test_fase2.Mercados.test_no_contar_dos_veces_o_usar_apertura) ... ok
+test_hasta_el_instantaneo_de_v2 (test_fase2.Ventanas.test_hasta_el_instantaneo_de_v2) ... ok
+test_inicio_aplazamiento_y_conflicto (test_fase2.Ventanas.test_inicio_aplazamiento_y_conflicto) ... ok
+test_limite_retadores (test_fase2.Ventanas.test_limite_retadores) ... ok
+test_pareja_con_resultado (test_fase2.Ventanas.test_pareja_con_resultado) ... ok
+test_primera_previa_y_ultima_cercana (test_fase2.Ventanas.test_primera_previa_y_ultima_cercana) ... ok
+test_publicacion_atomica (test_fase2.Ventanas.test_publicacion_atomica) ... ok
+test_separacion_de_decisiones (test_fase2.Ventanas.test_separacion_de_decisiones) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.192s
+
+OK
