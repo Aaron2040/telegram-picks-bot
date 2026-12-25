@@ -1,0 +1,578 @@
+{
+  "fase": 0,
+  "estado": "preparado_sin_evaluacion",
+  "columnas": [
+    "AvgH",
+    "AvgD",
+    "AvgA",
+    "Avg>2.5",
+    "Avg<2.5"
+  ],
+  "historico": {
+    "filas": 9632,
+    "con_1x2": 9055,
+    "con_ou": 9055,
+    "ambas": 9055,
+    "sin_ambas": 577,
+    "aptos": 9007,
+    "excluidos": 625,
+    "motivos": {
+      "conflicto_marcador": 2,
+      "faltan_ambos": 577,
+      "sin_cruce": 46
+    }
+  },
+  "temporadas": {
+    "2023/24": {
+      "total": {
+        "filas": 3249,
+        "con_1x2": 3056,
+        "con_ou": 3056,
+        "ambas": 3056,
+        "sin_ambas": 193,
+        "aptos": 3053,
+        "excluidos": 196,
+        "motivos": {
+          "faltan_ambos": 193,
+          "sin_cruce": 3
+        }
+      },
+      "ligas": {
+        "Premier League": {
+          "filas": 380,
+          "con_1x2": 380,
+          "con_ou": 380,
+          "ambas": 380,
+          "sin_ambas": 0,
+          "aptos": 380,
+          "excluidos": 0,
+          "motivos": {}
+        },
+        "LaLiga": {
+          "filas": 380,
+          "con_1x2": 380,
+          "con_ou": 380,
+          "ambas": 380,
+          "sin_ambas": 0,
+          "aptos": 380,
+          "excluidos": 0,
+          "motivos": {}
+        },
+        "Serie A": {
+          "filas": 380,
+          "con_1x2": 380,
+          "con_ou": 380,
+          "ambas": 380,
+          "sin_ambas": 0,
+          "aptos": 380,
+          "excluidos": 0,
+          "motivos": {}
+        },
+        "Bundesliga": {
+          "filas": 306,
+          "con_1x2": 306,
+          "con_ou": 306,
+          "ambas": 306,
+          "sin_ambas": 0,
+          "aptos": 306,
+          "excluidos": 0,
+          "motivos": {}
+        },
+        "Ligue 1": {
+          "filas": 306,
+          "con_1x2": 306,
+          "con_ou": 306,
+          "ambas": 306,
+          "sin_ambas": 0,
+          "aptos": 306,
+          "excluidos": 0,
+          "motivos": {}
+        },
+        "Eredivisie": {
+          "filas": 306,
+          "con_1x2": 306,
+          "con_ou": 306,
+          "ambas": 306,
+          "sin_ambas": 0,
+          "aptos": 306,
+          "excluidos": 0,
+          "motivos": {}
+        },
+        "Primeira Liga": {
+          "filas": 306,
+          "con_1x2": 306,
+          "con_ou": 306,
+          "ambas": 306,
+          "sin_ambas": 0,
+          "aptos": 306,
+          "excluidos": 0,
+          "motivos": {}
+        },
+        "Bélgica": {
+          "filas": 312,
+          "con_1x2": 312,
+          "con_ou": 312,
+          "ambas": 312,
+          "sin_ambas": 0,
+          "aptos": 309,
+          "excluidos": 3,
+          "motivos": {
+            "sin_cruce": 3
+          }
+        },
+        "Süper Lig": {
+          "filas": 380,
+          "con_1x2": 380,
+          "con_ou": 380,
+          "ambas": 380,
+          "sin_ambas": 0,
+          "aptos": 380,
+          "excluidos": 0,
+          "motivos": {}
+        },
+        "Superliga": {
+          "filas": 193,
+          "con_1x2": 0,
+          "con_ou": 0,
+          "ambas": 0,
+          "sin_ambas": 193,
+          "aptos": 0,
+          "excluidos": 193,
+          "motivos": {
+            "faltan_ambos": 193
+          }
+        }
+      }
+    },
+    "2024/25": {
+      "total": {
+        "filas": 3210,
+        "con_1x2": 3018,
+        "con_ou": 3018,
+        "ambas": 3018,
+        "sin_ambas": 192,
+        "aptos": 3011,
+        "excluidos": 199,
+        "motivos": {
+          "conflicto_marcador": 2,
+          "faltan_ambos": 192,
+          "sin_cruce": 5
+        }
+      },
+      "ligas": {
+        "Premier League": {
+          "filas": 380,
+          "con_1x2": 380,
+          "con_ou": 380,
+          "ambas": 380,
+          "sin_ambas": 0,
+          "aptos": 380,
+          "excluidos": 0,
+          "motivos": {}
+        },
+        "LaLiga": {
+          "filas": 380,
+          "con_1x2": 380,
+          "con_ou": 380,
+          "ambas": 380,
+          "sin_ambas": 0,
+          "aptos": 380,
+          "excluidos": 0,
+          "motivos": {}
+        },
+        "Serie A": {
+          "filas": 380,
+          "con_1x2": 380,
+          "con_ou": 380,
+          "ambas": 380,
+          "sin_ambas": 0,
+          "aptos": 379,
+          "excluidos": 1,
+          "motivos": {
+            "sin_cruce": 1
+          }
+        },
+        "Bundesliga": {
+          "filas": 306,
+          "con_1x2": 306,
+          "con_ou": 306,
+          "ambas": 306,
+          "sin_ambas": 0,
+          "aptos": 305,
+          "excluidos": 1,
+          "motivos": {
+            "conflicto_marcador": 1
+          }
+        },
+        "Ligue 1": {
+          "filas": 306,
+          "con_1x2": 306,
+          "con_ou": 306,
+          "ambas": 306,
+          "sin_ambas": 0,
+          "aptos": 306,
+          "excluidos": 0,
+          "motivos": {}
+        },
+        "Eredivisie": {
+          "filas": 306,
+          "con_1x2": 306,
+          "con_ou": 306,
+          "ambas": 306,
+          "sin_ambas": 0,
+          "aptos": 306,
+          "excluidos": 0,
+          "motivos": {}
+        },
+        "Primeira Liga": {
+          "filas": 306,
+          "con_1x2": 306,
+          "con_ou": 306,
+          "ambas": 306,
+          "sin_ambas": 0,
+          "aptos": 306,
+          "excluidos": 0,
+          "motivos": {}
+        },
+        "Bélgica": {
+          "filas": 312,
+          "con_1x2": 312,
+          "con_ou": 312,
+          "ambas": 312,
+          "sin_ambas": 0,
+          "aptos": 311,
+          "excluidos": 1,
+          "motivos": {
+            "conflicto_marcador": 1
+          }
+        },
+        "Süper Lig": {
+          "filas": 342,
+          "con_1x2": 342,
+          "con_ou": 342,
+          "ambas": 342,
+          "sin_ambas": 0,
+          "aptos": 338,
+          "excluidos": 4,
+          "motivos": {
+            "sin_cruce": 4
+          }
+        },
+        "Superliga": {
+          "filas": 192,
+          "con_1x2": 0,
+          "con_ou": 0,
+          "ambas": 0,
+          "sin_ambas": 192,
+          "aptos": 0,
+          "excluidos": 192,
+          "motivos": {
+            "faltan_ambos": 192
+          }
+        }
+      }
+    },
+    "2025/26": {
+      "total": {
+        "filas": 3173,
+        "con_1x2": 2981,
+        "con_ou": 2981,
+        "ambas": 2981,
+        "sin_ambas": 192,
+        "aptos": 2943,
+        "excluidos": 230,
+        "motivos": {
+          "faltan_ambos": 192,
+          "sin_cruce": 38
+        }
+      },
+      "ligas": {
+        "Premier League": {
+          "filas": 380,
+          "con_1x2": 380,
+          "con_ou": 380,
+          "ambas": 380,
+          "sin_ambas": 0,
+          "aptos": 379,
+          "excluidos": 1,
+          "motivos": {
+            "sin_cruce": 1
+          }
+        },
+        "LaLiga": {
+          "filas": 380,
+          "con_1x2": 380,
+          "con_ou": 380,
+          "ambas": 380,
+          "sin_ambas": 0,
+          "aptos": 379,
+          "excluidos": 1,
+          "motivos": {
+            "sin_cruce": 1
+          }
+        },
+        "Serie A": {
+          "filas": 380,
+          "con_1x2": 380,
+          "con_ou": 380,
+          "ambas": 380,
+          "sin_ambas": 0,
+          "aptos": 380,
+          "excluidos": 0,
+          "motivos": {}
+        },
+        "Bundesliga": {
+          "filas": 306,
+          "con_1x2": 306,
+          "con_ou": 306,
+          "ambas": 306,
+          "sin_ambas": 0,
+          "aptos": 306,
+          "excluidos": 0,
+          "motivos": {}
+        },
+        "Ligue 1": {
+          "filas": 306,
+          "con_1x2": 306,
+          "con_ou": 306,
+          "ambas": 306,
+          "sin_ambas": 0,
+          "aptos": 306,
+          "excluidos": 0,
+          "motivos": {}
+        },
+        "Eredivisie": {
+          "filas": 306,
+          "con_1x2": 306,
+          "con_ou": 306,
+          "ambas": 306,
+          "sin_ambas": 0,
+          "aptos": 291,
+          "excluidos": 15,
+          "motivos": {
+            "sin_cruce": 15
+          }
+        },
+        "Primeira Liga": {
+          "filas": 306,
+          "con_1x2": 306,
+          "con_ou": 306,
+          "ambas": 306,
+          "sin_ambas": 0,
+          "aptos": 297,
+          "excluidos": 9,
+          "motivos": {
+            "sin_cruce": 9
+          }
+        },
+        "Bélgica": {
+          "filas": 311,
+          "con_1x2": 311,
+          "con_ou": 311,
+          "ambas": 311,
+          "sin_ambas": 0,
+          "aptos": 299,
+          "excluidos": 12,
+          "motivos": {
+            "sin_cruce": 12
+          }
+        },
+        "Süper Lig": {
+          "filas": 306,
+          "con_1x2": 306,
+          "con_ou": 306,
+          "ambas": 306,
+          "sin_ambas": 0,
+          "aptos": 306,
+          "excluidos": 0,
+          "motivos": {}
+        },
+        "Superliga": {
+          "filas": 192,
+          "con_1x2": 0,
+          "con_ou": 0,
+          "ambas": 0,
+          "sin_ambas": 192,
+          "aptos": 0,
+          "excluidos": 192,
+          "motivos": {
+            "faltan_ambos": 192
+          }
+        }
+      }
+    },
+    "2026/27": {
+      "total": {
+        "filas": 1410,
+        "con_1x2": 1308,
+        "con_ou": 1307,
+        "ambas": 1307,
+        "sin_ambas": 103,
+        "aptos": 1306,
+        "excluidos": 104,
+        "motivos": {
+          "falta_ou": 1,
+          "faltan_ambos": 102,
+          "fecha_en_conflicto": 1
+        }
+      },
+      "ligas": {
+        "Premier League": {
+          "filas": 160,
+          "con_1x2": 160,
+          "con_ou": 160,
+          "ambas": 160,
+          "sin_ambas": 0,
+          "aptos": 160,
+          "excluidos": 0,
+          "motivos": {}
+        },
+        "LaLiga": {
+          "filas": 172,
+          "con_1x2": 172,
+          "con_ou": 172,
+          "ambas": 172,
+          "sin_ambas": 0,
+          "aptos": 171,
+          "excluidos": 1,
+          "motivos": {
+            "fecha_en_conflicto": 1
+          }
+        },
+        "Serie A": {
+          "filas": 160,
+          "con_1x2": 160,
+          "con_ou": 160,
+          "ambas": 160,
+          "sin_ambas": 0,
+          "aptos": 160,
+          "excluidos": 0,
+          "motivos": {}
+        },
+        "Bundesliga": {
+          "filas": 126,
+          "con_1x2": 126,
+          "con_ou": 126,
+          "ambas": 126,
+          "sin_ambas": 0,
+          "aptos": 126,
+          "excluidos": 0,
+          "motivos": {}
+        },
+        "Ligue 1": {
+          "filas": 126,
+          "con_1x2": 126,
+          "con_ou": 126,
+          "ambas": 126,
+          "sin_ambas": 0,
+          "aptos": 126,
+          "excluidos": 0,
+          "motivos": {}
+        },
+        "Eredivisie": {
+          "filas": 151,
+          "con_1x2": 151,
+          "con_ou": 150,
+          "ambas": 150,
+          "sin_ambas": 1,
+          "aptos": 150,
+          "excluidos": 1,
+          "motivos": {
+            "falta_ou": 1
+          }
+        },
+        "Primeira Liga": {
+          "filas": 134,
+          "con_1x2": 134,
+          "con_ou": 134,
+          "ambas": 134,
+          "sin_ambas": 0,
+          "aptos": 134,
+          "excluidos": 0,
+          "motivos": {}
+        },
+        "Bélgica": {
+          "filas": 135,
+          "con_1x2": 135,
+          "con_ou": 135,
+          "ambas": 135,
+          "sin_ambas": 0,
+          "aptos": 135,
+          "excluidos": 0,
+          "motivos": {}
+        },
+        "Süper Lig": {
+          "filas": 144,
+          "con_1x2": 144,
+          "con_ou": 144,
+          "ambas": 144,
+          "sin_ambas": 0,
+          "aptos": 144,
+          "excluidos": 0,
+          "motivos": {}
+        },
+        "Superliga": {
+          "filas": 102,
+          "con_1x2": 0,
+          "con_ou": 0,
+          "ambas": 0,
+          "sin_ambas": 102,
+          "aptos": 0,
+          "excluidos": 102,
+          "motivos": {
+            "faltan_ambos": 102
+          }
+        }
+      }
+    }
+  },
+  "intervalos": null,
+  "motivo_intervalos": "Censo de cobertura, sin inferencia de rendimiento.",
+  "versiones": {
+    "python": "3.12.14",
+    "numpy": "2.3.5"
+  },
+  "sha256": {
+    "historicos/revision.csv": "b962d2a908f87116279edb445c70bc6d5bbfa0fb5fa0c8bcec977949138edfaa",
+    "historico/origen.jsonl": "4ff2d4da1b0e1a4d0681174e3b2c9e8198b52b963078ecbefbe17369a2d62f64",
+    "historico/2324/E0.csv": "b2e057b0ed959f198b0f63d2391c01239f3608e6de5db68edab3f88e04d07ff3",
+    "historico/2425/E0.csv": "d0c8ce4a96d886cf60cf101f570f4a3893844226f91c7bd769eb568c49edbfa4",
+    "historico/2526/E0.csv": "3e3a8352f9ada6789c508d6ca184424421fed56a30400904a4a327c583407e62",
+    "historico/2324/SP1.csv": "5323f596c7ed318e4bce95557a369d809d98501fa499ea5f41350cd45cf3c7d9",
+    "historico/2425/SP1.csv": "c086e96d6a53f6e6c0fce4e35db0d1728c773b4362323da0161a34769e315a36",
+    "historico/2526/SP1.csv": "4ca2e285f3ee0702f6bc55fcaa4f5a15cb3aef6220735a1d15398131e21d63f5",
+    "historico/2324/I1.csv": "343a89db026fe4204ebeabd663cdfee8d02a45457828fc1cb63fa630ca170723",
+    "historico/2425/I1.csv": "79d87a5b18771e066ac7419b7876bfd9771a68ca117a9712375d6bc9685abee3",
+    "historico/2526/I1.csv": "709ae279617d16af226312bcceac941e71241745ddaf950bdac2b83afad4fcbb",
+    "historico/2324/D1.csv": "1de8bc12a133dbbf71bc6ffda62082642f087f61b1b7c15ae9f2d320876fb07e",
+    "historico/2425/D1.csv": "a295c58033cfe6393cbbc28f7db85671839b960c5f1153fd3678e20ad2adb92e",
+    "historico/2526/D1.csv": "618301a4b39918225a8ccc57f0f839d675e1abd92fa3a3ccd9a67acd7c79dd7f",
+    "historico/2324/F1.csv": "ca0a4bf51d5b1ccfd0e1558ea41de6bb829df6c96c759888a87248d296d5adb7",
+    "historico/2425/F1.csv": "fe6ae6a0c30d05f0ac88e0fc4a31452c7203e2b444703dfa941e22f38f20ab63",
+    "historico/2526/F1.csv": "898b7ddcd373cfe955ae353b1a98cf7f1c8757ca10b69d53039f4e098e88f192",
+    "historico/2324/N1.csv": "bbef260d01917668069697c60e5179571600ddca6f3cc353b81d46143697dad4",
+    "historico/2425/N1.csv": "7f97f0a7fd1f9b2cff6ac09588cdc14fd07f19950cb75e821fa58ab41e541d0a",
+    "historico/2526/N1.csv": "dfb092a866e0df4b4c8fde7778d47f41a4307f5c5ac5a6f55d2276e45c80e604",
+    "historico/2324/P1.csv": "681e132bee3948b432436e907a935ea8fc4a8ccace86dad67d61be0159035758",
+    "historico/2425/P1.csv": "e3cceff81e471c59e72c1f60f81b2e62df21d1a58af167062d4915484da00255",
+    "historico/2526/P1.csv": "f1353dc7404bfa0d27daa3ca6c164bb450ec20558ee02fffb7160fae182213dc",
+    "historico/2324/B1.csv": "379d10bd92cecba6349f043f0661e3548e16d8053b234a7cace7493acfb72144",
+    "historico/2425/B1.csv": "fcc3ec3a7bdd57ec42df76bb03aa1858ee18be88886a379f42b4c7b2e7f5d0eb",
+    "historico/2526/B1.csv": "7ba1d75b2f23ab6bf36952fa61b62e80905e2d38fa059ad389106772aebaf481",
+    "historico/2324/T1.csv": "17097f7d31bad40f830dc6f0f85090e9f76876e6812ec14997bc80423a05924b",
+    "historico/2425/T1.csv": "fd91680cc815f356c94fdd733078431ca771707305994ec49c5f1270cf9c9f5c",
+    "historico/2526/T1.csv": "d35e97d42b53ca870b13683da3998aa2758eeb43280fbe71d5d935bae47cdd23",
+    "historico/DNK.csv": "8f0ee317b79962737e46f44a9d9646fb94087cfb7d52766f0e898f3e82db9626",
+    "parcial/origen.jsonl": "1f2972de5732d46e7e96df24d3655da2e59878300956aba39d28267d03890bbf",
+    "parcial/E0.csv": "388aab6c8aa8ad2b4babc7974298ce110550bbb7217882b21230683d573e04e5",
+    "parcial/SP1.csv": "7cba46bfcd9b539a552cd48981f60739072589bcc38b1785595e982978e0e70b",
+    "parcial/I1.csv": "87c891ce0421128c0a4d456c317d9c4050f04f6a742c3e95a065311b2f5518d0",
+    "parcial/D1.csv": "9e7e19d685694b143e9c4b34b5f9e5be7cc916bdcbda6e4c8b34204196602d33",
+    "parcial/F1.csv": "86dd192a6c4c1a86e81a5f6d1d7fb52a161fe7993725aa559db237aee89927eb",
+    "parcial/N1.csv": "6591a062ed4e67258f7cde27ee2e473ca6a99ba385184e7ea974ced5c81e9ceb",
+    "parcial/P1.csv": "9469e3fbce6f610618ece4e0d7f0f86f3037acceffbc083cf7856b518e6a5cbc",
+    "parcial/B1.csv": "f92f202f3a268b09f32d0ed4ef48d63f940afd6238dfe7387b16e0b5d40e097c",
+    "parcial/T1.csv": "b9a5615c8428989f74fa82fb88b0a639210cb77c8d9d5b37f2708ee37ea1915d",
+    "parcial/DNK.csv": "f6bf7c525c744549b1a736eac14a3d70a27470f8807210bf6a4c41129aa26e20"
+  }
+}
