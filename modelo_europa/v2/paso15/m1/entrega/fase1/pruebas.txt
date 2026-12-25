@@ -1,0 +1,31 @@
+test_entrega (test_mercado.Cobertura.test_entrega) ... ok
+test_reproduccion_local (test_mercado.Cobertura.test_reproduccion_local) ... ok
+test_sin_sustitucion_por_cierre (test_mercado.Cobertura.test_sin_sustitucion_por_cierre) ... ok
+test_cuotas_invalidas_en_cualquier_posicion (test_mercado.Mercado.test_cuotas_invalidas_en_cualquier_posicion) ... ok
+test_matriz (test_mercado.Mercado.test_matriz) ... ok
+test_matriz_invalida (test_mercado.Mercado.test_matriz_invalida) ... ok
+test_mercados_incompletos (test_mercado.Mercado.test_mercados_incompletos) ... ok
+test_recuperacion_sintetica (test_mercado.Mercado.test_recuperacion_sintetica) ... ok
+test_sin_margen (test_mercado.Mercado.test_sin_margen) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.004s
+
+OK
+15 casos sintéticos. Error máximo absoluto en tasas = 1.776e-15
+
+test_mismos_partidos_y_sensibilidad (test_fase1.Auditoria.test_mismos_partidos_y_sensibilidad) ... ok
+test_orden_y_solo_una_evaluacion (test_fase1.Auditoria.test_orden_y_solo_una_evaluacion) ... ok
+test_probabilidades_fechas_y_cobertura (test_fase1.Auditoria.test_probabilidades_fechas_y_cobertura) ... ok
+test_equivalencia_vectorial (test_fase1.Desarrollo.test_equivalencia_vectorial) ... ok
+test_rechazar_incompletos (test_fase1.Desarrollo.test_rechazar_incompletos) ... ok
+test_rejilla_y_bloqueo (test_fase1.Desarrollo.test_rejilla_y_bloqueo) ... ok
+test_empate_y_frecuencia_cero (test_fase1.Metricas.test_empate_y_frecuencia_cero) ... ok
+test_fechas_pareadas (test_fase1.Metricas.test_fechas_pareadas) ... ok
+test_filtro_estricto (test_fase1.Metricas.test_filtro_estricto) ... ok
+test_orden_signo_y_rps (test_fase1.Metricas.test_orden_signo_y_rps) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.431s
+
+OK
