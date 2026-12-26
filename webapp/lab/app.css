@@ -930,3 +930,26 @@ body:has(#tournamentDialog[open]){overflow:hidden}
 #luckRows small{color:#556681;font-size:12px}#luckRows b{display:block;margin:8px 0;font-size:16px}
 #luckRows span:first-child{font-weight:650;background:#fff2d3;color:#5a400e;padding:5px 8px;border-radius:7px}
 @media(max-width:400px){#luckTotals{grid-template-columns:repeat(2,1fr);gap:12px}#luckDialog{padding-inline:12px}#luckRows article{padding:10px}}
+
+#sealed{margin-top:12px;text-align:left}
+#results:has(#sealed:not([hidden]))>:is(h2,#subtitle,#verdict,#prior){display:none}
+#sealed .sealed-head,#sealed .sealed-teams{display:flex;gap:6px;align-items:center;justify-content:space-between}
+#sealed .sealed-head strong{font-size:17px;letter-spacing:-.4px}
+#sealed .sealed-head b{font-size:13px;background:#101725;color:white;padding:6px 10px;border-radius:8px;white-space:pre}
+#sealed .sealed-match{font-size:13px;margin:5px 0 10px;color:var(--dim)}
+#sealed table{margin:8px 0;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#sealed :is(th,td){font-size:13px;text-align:center;padding:7px 0;font-weight:600;color:var(--ink)}
+#sealed th{background:#f3f6fa;color:var(--dim);font-size:11px}
+#sealed :is(th,td):first-child{width:36%;text-align:left;padding-left:4px}
+#sealed table:first-of-type :is(th,td):first-child{width:27%}
+#sealed table:first-of-type :is(th,td):last-child{width:34%}
+#sealed small{font-size:10px;display:block;font-weight:500;color:#4d6077;margin:3px 0}
+#sealed .sealed-note{font-size:11px}
+#sealed .sealed-top{display:flex;justify-content:space-around;font-size:12px}
+#sealed .sealed-hit{display:inline-block;background:#d2f6e4;color:#005c39;border-radius:6px;padding:3px 4px;font-weight:800}
+#sealed .sealed-teams{background:#eef2f7;border-radius:12px;padding:4px;margin-top:15px}
+#sealed button{background:transparent;border:0;min-width:0;flex:1;color:#485671;font-size:13px;border-radius:9px;min-height:36px;padding:5px 3px;overflow-wrap:anywhere}
+#sealed button[aria-pressed=true]{background:#15213a;color:white}
+#sealed table:last-child td:last-child{background:#f5f7fb}
+#sealed .statLabel{font-size:12px}
+@media(max-width:370px){#sealed .sealed-top{font-size:10px}#sealed .sealed-hit{padding-inline:2px}#sealed table:first-of-type td{font-size:11px}}

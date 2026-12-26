@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param([switch]$Instalar)
 $ErrorActionPreference = 'Stop'
-$name = 'LuckyGuy-Finales-15min'
+$name = 'LuckyGuy-Finales-5min'
 $root = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..\..\..\..')).Path
 if ($Instalar) {
     if (Get-ScheduledTask -TaskName $name -ErrorAction SilentlyContinue) {
@@ -12,10 +12,10 @@ if ($Instalar) {
     $ps = Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powershell.exe'
     $argsTask = '-NoProfile -NoLogo -NonInteractive -WindowStyle Hidden -File "' + $PSCommandPath + '"'
     $action = New-ScheduledTaskAction -Execute $ps -Argument $argsTask -WorkingDirectory $root
-    $quarter = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(1) -RepetitionInterval (New-TimeSpan -Minutes 15)
+    $quarter = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(1) -RepetitionInterval (New-TimeSpan -Minutes 5)
     $login = New-ScheduledTaskTrigger -AtLogOn -User $account
     $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -MultipleInstances IgnoreNew -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 13)
-    $desc = 'Actualiza las actas finales de ESPN de las ligas de la Mini App cada 15 minutos.'
+    $desc = 'Actualiza las actas finales de ESPN de las ligas de la Mini App cada 5 minutos.'
     Register-ScheduledTask -TaskName $name -Principal $principal -Settings $settings -Trigger @($quarter, $login) -Action $action -Description $desc | Select-Object TaskName,State
     exit 0
 }

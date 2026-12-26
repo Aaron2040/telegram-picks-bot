@@ -340,13 +340,13 @@ function showContext(base){
  'Estilo y once habitual de los últimos cinco partidos, sin confirmar la titularidad. xG medio de hasta ocho partidos con datos en 65 días. Lesiones según el último informe previo de hasta diez días. Un guion indica que falta el dato.';
 }
 
-function changeSource(){
+function changeSource(keep,unchanged=false){
  const prev=$('league').value;
  const leagues=[...new Set(all.filter(g=>(!g.real)===pending()).map(g=>g.liga))].sort();
  options('league',leagues.map(x=>[x,x]));
  if(leagues.includes(prev))$('league').value=prev;
  else if(leagues.includes('Premier League'))$('league').value='Premier League';
- changeLeague();
+ changeLeague(keep,unchanged);
 }
 let leagueGames=[], ticket=0;
 const earlier=(a,b)=>a.fecha.localeCompare(b.fecha)||a.local.localeCompare(b.local);
@@ -354,14 +354,15 @@ const weekOf=g=>g.jornada??g.estilo?.jornada;
 const fold=s=>s.toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
 const clubLabel=n=>n==='RCD Espanyol de Barcelona'?'RCD Espanyol':n;
 const dayLabel=new Intl.DateTimeFormat('es-ES',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
-function changeLeague(){
+function changeLeague(keep,unchanged=false){
  const name=$('league').value;
  leagueBrand($('leagueButton'),name,true);
  leagueGames=all.filter(g=>(!g.real)===pending()&&g.liga===name).sort((a,b)=>(weekOf(a)-weekOf(b))||earlier(a,b));
  options('match',leagueGames.map(g=>[g.key,'J'+weekOf(g)+' / '+g.local+' – '+g.visita]));
  const days=leagueGames.map(g=>g.fecha).sort();
- $('match').value=leagueGames.find(g=>g.fecha===(pending()?days[0]:days.at(-1))).key;
- changeGame();
+ const retained=leagueGames.find(g=>g.key===keep);
+ $('match').value=(retained||leagueGames.find(g=>g.fecha===(pending()?days[0]:days.at(-1)))).key;
+ if(!retained||!unchanged)changeGame();
 }
 function miniCrest(name){
  const slot=node('span',null,'miniCrest'), id=window.CLUBS?.[name]?.[0]||(typeof CLUBS!=='undefined'&&CLUBS[name]?.[0]);
@@ -670,6 +671,7 @@ async function changeGame(){
  final.setAttribute('aria-label','Marcador final '+final.textContent);
  $('cutoff').textContent=useV2?(game.combinada?'Marcadores de V2 y 1X2 de V2 con UEFA. '+(game.real?'Pronóstico reconstruido antes del partido.':'Datos hasta el '+dateText(game.generado_con)+'.'):(game.real?'V2 reconstruida con datos previos al partido':'V2 con datos hasta el '+dateText(game.generado_con))):game.sinPrevia?'La primera jornada aún no tiene partidos previos para pronosticar.':
   (game.historico&&!useDuel&&!useCups&&!useHybrid?'Estilo y once. ':'')+(game.real?'Pronóstico reconstruido con datos hasta el ':'Datos hasta el ')+dateText(game.hasta);
+ if(game.finalESPN)$('cutoff').textContent='Resultado final y estadísticas de ESPN. Previsión conservada antes del inicio.';
  document.querySelector('[data-tab="results"]').disabled=!game.real;
  document.querySelector('[data-tab="forecast"]').disabled=!!game.sinPrevia;
  document.querySelector('[data-tab="simulation"]').disabled=!!game.sinPrevia;
@@ -716,7 +718,63 @@ function forecast(){
  const [a,b]=[...game.probabilidad].sort((u,v)=>v-u);
  $('score').textContent='';$('subtitle').textContent=a-b<.01?'Pronóstico muy parejo':(selection()==='Empate'?'El empate es el resultado más probable':selection()+' tiene mayor probabilidad de ganar');
 }
+function sealedView(){
+ const area=$('sealed');
+ area.hidden=!game.sellados;
+ area.replaceChildren();
+ if(area.hidden)return;
+ const models=Object.entries(game.sellados);
+ const [a,b]=game.real.map(v=>v[0]);
+ const sign=a>b?0:a===b?1:2;
+ const labels=['1','X','2'];
+ const result=a+'–'+b;
+ const header=node('div',null,'sealed-head');
+ header.append(node('strong','Pronósticos sellados'),node('b','Final  '+result));
+ area.append(header,node('div',game.local+'  /  '+game.visita,'sealed-match'));
+ const row=(box,values,kind='td')=>{
+   const tr=node('tr');
+   values.forEach(x=>{const cell=node(kind);cell.append(x);tr.append(cell)});
+   box.append(tr);
+ };
+ const outcome=node('table');
+ row(outcome,['Modelo','1X2','Principal','Top 3'],'th');
+ const badge=(text,hit)=>node('span',text,hit?'sealed-hit':'');
+ for(const [name,m] of models){
+   const pick=m.probabilidad.indexOf(Math.max(...m.probabilidad));
+   const scores=m.top.map(p=>p.join('–'));
+   const label=node('b',name);
+   label.append(node('small',m.utc.slice(8,10)+'/'+m.utc.slice(5,7)+' '+m.utc.slice(11,16)));
+   const market=node('div');
+   market.append(badge(labels[pick],pick===sign),node('small',pct(m.probabilidad[pick])));
+   const trio=node('div',null,'sealed-top');
+   trio.append(...scores.map(s=>badge(s,s===result)));
+   row(outcome,[label,market,badge(scores[0],scores[0]===result),trio]);
+ }
+ area.append(outcome,node('small','Hora UTC de emisión. El verde indica un acierto.','sealed-note'));
+ const tabs=node('div',null,'sealed-teams'), table=node('table');
+ const select=i=>{
+   [...tabs.children].forEach((btn,k)=>btn.setAttribute('aria-pressed',String(i===k)));
+   table.replaceChildren();
+   row(table,['Estadística','V2','Híbrido J2','Real'],'th');
+   stats.forEach((name,k)=>{
+      const real=game.real[i][k];
+      const predicted=models.map(([,m])=>{
+        const v=m.estimacion[i][k];
+        const span=badge(Number.isFinite(v)?String(Math.round(v)):'—',hitCount(v,real));
+        if(Number.isFinite(v))span.title='Media sellada '+fmt(v);
+        return span;
+      });
+      row(table,[statLabel(k),...predicted,node('b',Number.isFinite(real)?real:'—')]);
+   });
+ };
+ [game.local,game.visita].forEach((name,i)=>{
+    const button=node('button',name);button.type='button';button.onclick=()=>select(i);tabs.append(button);
+ });
+ area.append(tabs,table);
+ select(0);
+}
 function results(){
+ sealedView();
  const [a,b]=game.real.map(v=>v[0]);
  $('verdict').hidden=!!game.sinPrevia;
  if(game.sinPrevia){
@@ -1216,7 +1274,7 @@ function renderModelReport(info){
  show();
 }
 function compareStyles(revision,coverage,hybrid){
- const played=all.filter(g=>g.real&&g.estilo&&g.base&&g.duelo&&g.copas);
+ const played=all.filter(g=>g.real&&!g.finalESPN&&g.estilo&&g.base&&g.duelo&&g.copas);
  $('styleCheck').hidden=!played.length;
  if(!played.length)return;
  $('styleSample').textContent=played.length+' finalizados en común. Comparación retrospectiva sobre los mismos partidos.';
@@ -1318,12 +1376,59 @@ function enableWindowControls(){
  sync();
 }
 
+let scoreRevision='',checkingFinals=false;
+function installGames(data,keep=''){
+ const today=new Date().toISOString().slice(0,10);
+ const next=data.games.filter(g=>g.real||g.key===keep||
+  (g.hibrido?.previaXI?.inicio?Date.parse(g.hibrido.previaXI.inicio)>Date.now():g.fecha>today));
+ const list=[...next,...(data.calendario||[])];
+ if(!list.length)return false;
+ const selected=list.find(g=>g.key===keep);
+ const finished=selected?.real&&pending();
+ const mode=selected?Number(!selected.real):keep?Number(pending()):1;
+ all=list;
+ options('source',[[1,'Programados'],[0,'Finalizados']].filter(([v])=>all.some(g=>Number(!g.real)===v)));
+ if(Array.from($('source').options).some(o=>o.value===String(mode)))$('source').value=String(mode);
+ if(finished)tab='results';
+ scoreRevision=data.revisionFinales||'';
+ const recent=next.filter(g=>g.finalESPN);
+ $('espnUpdate').textContent=recent.length?'Resultados de ESPN hasta el '+dateText(recent.map(g=>g.fecha).sort().at(-1))+'. ':'';
+ return true;
+}
+async function refreshFinals(){
+ if(!scoreRevision||checkingFinals||document.hidden)return;
+ checkingFinals=true;
+ try{
+  const status=await request('finales');
+  if(status.revisionFinales===scoreRevision)return;
+  const data=await request('datos');
+  const key=$('match').value;
+  const same=scoreRevision.split('-')[0]===data.revisionFinales?.split('-')[0];
+  const old=leagueGames.find(g=>g.key===key);
+  if(!installGames(data,key))return;
+  const current=all.find(g=>g.key===key);
+  const unchanged=same&&current&&old&&JSON.stringify(old.real)===JSON.stringify(current.real)&&!current.finalESPN;
+  changeSource(key,unchanged);
+  if($('matchDialog').open){
+   const previous=$('roundSelect').value;
+   options('roundSelect',[...new Set(leagueGames.map(weekOf))].map(n=>[n,'Jornada '+n]));
+   if(leagueGames.some(g=>String(weekOf(g))===previous))$('roundSelect').value=previous;
+   listFixtures();
+  }
+ }catch(e){
+  if(e.message==='auth')$('espnUpdate').textContent='Vuelve a abrir la Mini App para renovar la sesión. ';
+ }finally{checkingFinals=false}
+}
+setInterval(refreshFinals,60000);
+document.addEventListener('visibilitychange',refreshFinals);
+
 async function init(){
  if(!tg?.initData){failure('Abre este panel desde LuckyBot con tu cuenta de administrador.');return}
  tg.ready();
  if(!desktopClient)tg.expand();
  try{
-  const {games,v2Info,actualizacionV2,calendario=[],size,season,updated,count,evaluacion,seguimiento,ajuste_marcador,directory,revisionCantidades,coberturaCopas,revisionHibrido,validacionMovil}=await request('datos');
+  const data=await request('datos');
+  const {v2Info,actualizacionV2,size,season,updated,count,evaluacion,seguimiento,ajuste_marcador,directory,revisionCantidades,coberturaCopas,revisionHibrido,validacionMovil}=data;
   if(!season){failure('Actualizando los datos de la temporada. Inténtalo de nuevo en un momento.',true);return}
   if(!ajuste_marcador?.goles){
    $('variant').querySelector('[value=new]').textContent='Experimental (100.000 simulaciones)';
@@ -1338,16 +1443,14 @@ async function init(){
     const last=new Date(actualizacionV2.utc);
     if(Number.isFinite(+last)){
      const when=last.toLocaleString('es-ES',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',timeZoneName:'short'});
-     update.textContent='Última actualización correcta de V2 el '+when+'. Resultados hasta el '+dateText(actualizacionV2.resultadosHasta)+'.';
+     update.textContent='Última actualización correcta de V2 el '+when+'. Base nacional hasta el '+dateText(actualizacionV2.resultadosHasta)+'.';
      update.title=last.toISOString();
     }
    }
-  const today=new Date().toISOString().slice(0,10);
-  all=[...games.filter(g=>g.real||(g.hibrido?.previaXI?.inicio?Date.parse(g.hibrido.previaXI.inicio)>Date.now():g.fecha>today)),...calendario];simSize=size;
+  installGames(data);simSize=size;
   compareStyles(revisionCantidades,coberturaCopas,revisionHibrido);
   seasonReport(validacionMovil);renderModelReport(v2Info);
   if(!all.length){failure('Aún no hay partidos disponibles para esta temporada.',true);return}
-  options('source',[[1,'Programados'],[0,'Finalizados']].filter(([v])=>all.some(g=>Number(!g.real)===v)));
   options('metric',[6,0,1,2,3,4,5].map(i=>[i,playerMetrics[i]]));changeSource();
   $('message').hidden=true;$('content').hidden=false;
   if(desktopClient){

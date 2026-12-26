@@ -4,7 +4,7 @@ from datetime import datetime,timezone
 from functools import lru_cache
 from pathlib import Path
 from modelo_europa import principales
-from tools import lab_v2
+from tools import lab_v2, lab_finales
 from modelo_europa.v2.paso15 import registro, cuotas
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -118,6 +118,10 @@ def archive(path,stamp):
         for item in lookup.values():
             if 'jornada' in item and 'liga' in item and 'local' in item and registro.gid(item) in frozen:
                 item['priceKey']=item['key']
+    if isinstance(stamp,tuple) and len(stamp)>2 and stamp[2]:
+        lab_finales.attach(data, players)
+        data['count']=len(index)+sum(g.get('real') is not None for g in data['games'])
+    lab_finales.attach_sealed(data['games']+[lookup[g['key']] for g in index])
     data['calendario']=index
     return data,lookup,players
 
@@ -143,7 +147,7 @@ def watch_lineups():
     while auto_update:
         try:
             path=snapshot()
-            data=archive(path,(path.stat().st_mtime_ns,lab_v2.stamp(path)))[0]
+            data=archive(path,panel_stamp(path))[0]
             now=time.time()
             starts=[g.get('hibrido',{}).get('previaXI',{}).get('inicio') for g in data['games'] if not g['real']]
             due=any(t and 0<datetime.fromisoformat(t.replace('Z','+00:00')).timestamp()-now<=7200 for t in starts)
@@ -190,6 +194,33 @@ def directory(country,books,index):
         if entries:result.append(dict(name=brand['name'],icon=brand.get('icon',''),sites=entries))
     return {'books':result,'zone':zone}
 
+def archived_evaluation(panel):
+    """Informe histórico opcional, separado de los finales nuevos de ESPN."""
+    if panel.get('season') != '2026/27':
+        return None
+    try:
+        report = json.loads((DATA/'evaluacion_temporal.json').read_bytes())
+        cutoff = datetime.fromisoformat(report['corte']).date()
+        end = datetime.fromisoformat(report['actualizado']).date()
+        published = datetime.fromisoformat(panel['updated']).date()
+        if not (datetime(2026, 7, 1).date() <= cutoff <= end <= published
+                and end < datetime(2027, 7, 1).date()):
+            return None
+        if not isinstance(report['cobertura'], list):
+            return None
+        for group in ('fijos', 'periodo', 'ultimos'):
+            if not {'n','original','base100k','nuevo','stats','jugadores'} <= report[group].keys():
+                return None
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return None
+    report.pop('porLiga', None)
+    return report
+
+
+def panel_stamp(path):
+    return path.stat().st_mtime_ns,lab_v2.stamp(path),lab_finales.stamp(path)
+
+
 def payload(path, user, admin_id, *, catalog=None, country=None, quote=None):
     if not admin_id or user.get("id") != admin_id or user.get("is_bot"):
         raise ValueError("Acceso restringido")
@@ -203,7 +234,10 @@ def payload(path, user, admin_id, *, catalog=None, country=None, quote=None):
     file=snapshot()
     if path == "/modelo/datos":
         refresh_if_due(file)
-    stamp=(file.stat().st_mtime_ns,lab_v2.stamp(file))
+    stamp=panel_stamp(file)
+    revision=f'{stamp[0]}-{stamp[2]}'
+    if path == '/modelo/finales':
+        return {'revisionFinales':revision}
     data,games,players=archive(file,stamp)
     match=re.fullmatch(r"/modelo/cuotas/([gsr][0-9]{1,13})",path)
     if match:
@@ -211,6 +245,11 @@ def payload(path, user, admin_id, *, catalog=None, country=None, quote=None):
         if not g or not g.get('priceKey'):raise ValueError("Partido no registrado")
         return cuotas.serve(g,(p for p in games.values() if p.get('priceKey')),quote)
     if path == "/modelo/datos":
+        data=dict(data, revisionFinales=revision)
+        if 'evaluacion' not in data:
+            report=archived_evaluation(data)
+            if report is not None:
+                data['evaluacion']=report
         if catalog is None:return data
         regions={c:catalog_zones(c,entries) for c,entries in catalog.items() if len(c)==2}
         return dict(data,directory=dict(country=country if country in regions else None,regions=regions))
