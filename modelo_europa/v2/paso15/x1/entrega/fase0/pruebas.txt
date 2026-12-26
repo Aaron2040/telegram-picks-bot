@@ -1,0 +1,17 @@
+test_cero_y_ausencia (test_x1.Datos.test_cero_y_ausencia) ... ok
+test_proyeccion (test_x1.Datos.test_proyeccion) ... ok
+test_reproduccion_local (test_x1.Datos.test_reproduccion_local) ... ok
+test_sumas_y_denominadores (test_x1.Datos.test_sumas_y_denominadores) ... ok
+test_umbrales_y_tamano (test_x1.Datos.test_umbrales_y_tamano) ... ok
+test_acta_final_aislada (test_x1.Temporal.test_acta_final_aislada) ... ok
+test_dos_clubes_y_descanso (test_x1.Temporal.test_dos_clubes_y_descanso) ... ok
+test_duelos_en_ambos_sentidos (test_x1.Temporal.test_duelos_en_ambos_sentidos) ... ok
+test_futuro_mismo_dia_y_adelantos (test_x1.Temporal.test_futuro_mismo_dia_y_adelantos) ... ok
+test_orden (test_x1.Temporal.test_orden) ... ok
+test_sede_y_otra_liga (test_x1.Temporal.test_sede_y_otra_liga) ... ok
+test_tres_de_cinco_por_equipo (test_x1.Temporal.test_tres_de_cinco_por_equipo) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.930s
+
+OK
