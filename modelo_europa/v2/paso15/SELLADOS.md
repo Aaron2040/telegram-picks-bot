@@ -1,13 +1,13 @@
 # Seguimiento de pronósticos sellados · 2026/27
 
-Corte del 26/12/2026 a las 17:17 UTC. **7 partidos finalizados**. Bélgica (2), Premier League (5).
+Corte del 26/12/2026 a las 19:19 UTC. **8 partidos finalizados**. Bélgica (3), Premier League (5).
 
 ## Acumulado por modelo
 
 | Modelo | Partidos | 1X2 | Principal | Top 3 | Log loss 1X2 | RPS |
 |:--|--:|--:|--:|--:|--:|--:|
-| V2 | 7 | 3 (42,9 %) | 0 (0,0 %) | 2 (28,6 %) | 1,1617 | 0,2421 |
-| R1.1 | 7 | 3 (42,9 %) | 0 (0,0 %) | 2 (28,6 %) | 1,1617 | 0,2421 |
+| V2 | 8 | 3 (37,5 %) | 0 (0,0 %) | 2 (25,0 %) | 1,2031 | 0,2312 |
+| R1.1 | 8 | 3 (37,5 %) | 0 (0,0 %) | 2 (25,0 %) | 1,2031 | 0,2312 |
 | M1 | 5 | 3 (60,0 %) | 0 (0,0 %) | 1 (20,0 %) | 1,0730 | 0,2370 |
 | X5.1 | 5 | 2 (40,0 %) | 0 (0,0 %) | 1 (20,0 %) | 1,0909 | 0,2445 |
 
@@ -28,17 +28,17 @@ Cada celda muestra el error de la previsión sin redondear y, entre paréntesis,
 
 | Estadística | V2 | R1.1 | M1 | X5.1 |
 |:--|--:|--:|--:|--:|
-| Goles | 1,125 (14) | 1,134 (14) | 1,267 (10) | 1,281 (10) |
-| Remates | 4,131 (14) | — | — | 3,692 (10) |
-| Al arco | 1,858 (14) | — | — | 1,928 (10) |
-| Córners | 1,950 (14) | — | — | 1,871 (10) |
-| Faltas | 2,689 (14) | — | — | 2,798 (10) |
-| Amarillas | 0,965 (14) | — | — | 0,845 (10) |
-| Expulsiones | 0,122 (14) | — | — | 0,092 (10) |
-| Fueras de juego | 1,006 (14) | — | — | 0,902 (10) |
-| Bloqueados | 1,738 (14) | — | — | 1,757 (10) |
-| Paradas | 1,104 (14) | — | — | 1,052 (10) |
-| Posesión (pp) | — | — | — | 7,051 (10) |
+| Goles | 1,167 (16) | 1,176 (16) | 1,267 (10) | 1,281 (10) |
+| Remates | 3,903 (16) | — | — | 3,692 (10) |
+| Al arco | 1,974 (16) | — | — | 1,928 (10) |
+| Córners | 1,780 (16) | — | — | 1,871 (10) |
+| Faltas | 2,487 (16) | — | — | 2,798 (10) |
+| Amarillas | 0,972 (16) | — | — | 0,845 (10) |
+| Expulsiones | 0,126 (16) | — | — | 0,092 (10) |
+| Fueras de juego | 1,119 (16) | — | — | 0,902 (10) |
+| Bloqueados | 1,812 (16) | — | — | 1,757 (10) |
+| Paradas | 1,132 (16) | — | — | 1,052 (10) |
+| Posesión (pp) | — | — | — | 7,031 (10) |
 | Saques de banda | — | — | — | — |
 
 ## Error en partidos comunes
@@ -55,7 +55,7 @@ Cada celda muestra el error de la previsión sin redondear y, entre paréntesis,
 | Fueras de juego | 0,902 (10) | — | — | 0,902 (10) |
 | Bloqueados | 1,769 (10) | — | — | 1,757 (10) |
 | Paradas | 1,080 (10) | — | — | 1,052 (10) |
-| Posesión (pp) | — | — | — | 7,051 (10) |
+| Posesión (pp) | — | — | — | 7,031 (10) |
 | Saques de banda | — | — | — | — |
 
 ## Método y ejecución
