@@ -1,0 +1,17 @@
+test_ajuste_regenerable (modelo_europa.v2.paso15.x1.desarrollo.pruebas.Controles.test_ajuste_regenerable) ... ok
+test_anios_permitidos (modelo_europa.v2.paso15.x1.desarrollo.pruebas.Controles.test_anios_permitidos) ... ok
+test_exacto_y_signo (modelo_europa.v2.paso15.x1.desarrollo.pruebas.Controles.test_exacto_y_signo) ... ok
+test_factores_por_rama (modelo_europa.v2.paso15.x1.desarrollo.pruebas.Controles.test_factores_por_rama) ... ok
+test_falta_de_calendario_no_es_cero (modelo_europa.v2.paso15.x1.desarrollo.pruebas.Controles.test_falta_de_calendario_no_es_cero) ... ok
+test_filtro_antes_de_estadisticas (modelo_europa.v2.paso15.x1.desarrollo.pruebas.Controles.test_filtro_antes_de_estadisticas) ... ok
+test_inmutabilidad (modelo_europa.v2.paso15.x1.desarrollo.pruebas.Controles.test_inmutabilidad) ... ok
+test_lag_31_dias (modelo_europa.v2.paso15.x1.desarrollo.pruebas.Controles.test_lag_31_dias) ... ok
+test_misma_fecha_y_futuro (modelo_europa.v2.paso15.x1.desarrollo.pruebas.Controles.test_misma_fecha_y_futuro) ... ok
+test_ventana_europea (modelo_europa.v2.paso15.x1.desarrollo.pruebas.Controles.test_ventana_europea) ... ok
+test_calendarios_y_evidencia (modelo_europa.v2.paso15.x1.desarrollo.pruebas.Reproduccion.test_calendarios_y_evidencia) ... ok
+test_coeficientes_guardados (modelo_europa.v2.paso15.x1.desarrollo.pruebas.Reproduccion.test_coeficientes_guardados) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 4.446s
+
+OK

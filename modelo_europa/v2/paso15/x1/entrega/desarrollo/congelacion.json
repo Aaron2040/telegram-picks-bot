@@ -1,0 +1,22 @@
+{
+  "utc": "2026-12-26T03:41:27.580327+00:00",
+  "estado": "desarrollo congelado",
+  "temporadas": [
+    "2023/24",
+    "2024/25"
+  ],
+  "sha256_lf": {
+    "PROTOCOLO.md": "03de4afcdbfa2d6c0d65943acaf3d7f27100fc841a3fbda0f1d2b559293f8e6a",
+    "datos.py": "4918dcabfbc5e0837726e1d26cb201c78dccd295ece6377be8bbdc39877b9d15",
+    "calendario.py": "783160d4384c98f7ffcf89c72b00675a06190e163cd311ffeaf0aab4d9da993e",
+    "cobertura.py": "f8294929ae8c70d65094f3c1991a58f18e1683418976a0c35467c64c634e2df0",
+    "modelo.py": "6212d6dd4d267d8f844865895e75be499bdcaa1e3157946d3960c0f0b8cdf2d8",
+    "entrenar.py": "cdb985bc5ecbdcdc21dc57b02c1227ff15d12cd2d92c6105b5e630b49c3bdb6f",
+    "congelar.py": "234eeb619f4f36576aa19486de1a6c0f26b1061bbfa7cbb46a626445071d3758",
+    "nucleo.json": "42051cda8b7180ce584134f53d7263b1faee5a6efe8ab5d34c7c74bd5505bb6c",
+    "X1a.json": "0172a2a87fbde1c153de0d3b2085f6df241c71f81355987ddb0c8cd327ef9668",
+    "X1b.json": "8b34ea0f182a10c987acaf2ce6972911fe8a550c08ddb801ae283cc48a3217cb",
+    "ajuste.json": "5753e8f320ceeab0bbc361fecb26b82be396f3c6d153e26815a0b3f3669c5cc3",
+    "cobertura.json": "cfb8c4eaa8affb4e0a71ef052dc0736f50626e860a5d9c84d676cb695ea8d801"
+  }
+}

@@ -123,6 +123,10 @@ def chances(rows):
             g['chance'] = vals
 
 
+def in_window(day,played):
+    return 1 <= (day-played).days <= 14
+
+
 def european(rows):
     """Solo identidad y fecha. Validar todos los cruces antes de aceptar ausencias."""
     teams = {(g['y'],g['lg'],t) for g in rows for t in g['teams']}
@@ -159,6 +163,6 @@ def european(rows):
                 raise ValueError('Calendario europeo incompleto')
             audit[p.name] = dict(partidos=n,participaciones=count,sha256=hashlib.sha256(raw).hexdigest())
     for g in rows:
-        g['carga'] = tuple(sum(1<=(g['day']-s).days<=14 for s in days[g['y'],g['lg'],t])
+        g['carga'] = tuple(sum(in_window(g['day'],s) for s in days[g['y'],g['lg'],t])
                            for t in g['teams'])
     return audit
