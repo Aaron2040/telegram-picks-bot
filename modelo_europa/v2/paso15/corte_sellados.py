@@ -323,19 +323,28 @@ def report(games, finished, now):
         '`python -m modelo_europa.v2.paso15.corte_sellados`. '
         'Añade `--refrescar` para consultar también las actas consolidadas. '
         'Cada ejecución recompone el acumulado sin duplicar partidos. Solo se publica esta tabla agregada.',
+        '- La tarea local revisa los finales cada hora y al iniciar sesión. '
+        'Solo publica cambios de contenido en esta rama. El corte corresponde al último cambio publicado. '
+        '[Instrucciones de seguimiento](auto/SEGUIMIENTO.md).',
         ''])
+
+
+def generate(refresh=False, save_cache=True):
+    now = r.now()
+    games = load_seals(now)
+    finished = finals(games, now, read(CACHE) if CACHE.exists() else {}, refresh)
+    check(finished, 'Sin finales verificados. No se reemplaza el informe.')
+    text = report(games, finished, now)
+    if save_cache:
+        atomic(CACHE, json.dumps(finished, allow_nan=False))
+    return text
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--refrescar', action='store_true')
     args = parser.parse_args()
-    now = r.now()
-    games = load_seals(now)
-    finished = finals(games, now, read(CACHE) if CACHE.exists() else {}, args.refrescar)
-    check(finished, 'Sin finales verificados. No se reemplaza el informe.')
-    text = report(games, finished, now)
-    atomic(CACHE, json.dumps(finished, allow_nan=False))
+    text = generate(args.refrescar)
     atomic(REPORT, text)
     print(text)
 
