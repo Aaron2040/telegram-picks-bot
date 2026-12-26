@@ -51,4 +51,4 @@ Para aciertos se muestran cantidades y diferencias en puntos porcentuales. Las d
 
 - 2026-12-26T19:29:13.563272Z, 111 partidos, ambas versiones, muestra insuficiente. Huella SHA-256 `6646f6c7f0e63585b9e4bc1d7803cb82b157d222af2a5189adedaefc82fb237d`.
 
-El comando `python -m modelo_europa.v2.paso15.x6.comparar --sellar` registra solo identificadores nuevos. Requiere la base HU privada. No se publican registros ni cuotas.
+**Estado desde 2026-12-26T19:49:34.290833Z – sin historial 2025/26.** Registro de X6.1 cerrado. Se conservan las 111 fichas ya emitidas. El comando de sellado queda inactivo.

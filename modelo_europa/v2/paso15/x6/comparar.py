@@ -2,7 +2,7 @@
 import csv
 import numpy as np
 from . import motor as m
-from .motor import HERE, r, FIELDS, json, proof,write_once
+from .motor import HERE, r, FIELDS, json
 
 def baseline(key,tag,g,v,extras=None):
     model=g['movil'] if tag=='H' else v
@@ -84,46 +84,11 @@ def evaluate():
         if row[0]=='Total' and row[2] in ['1X2','principal','top3','logloss','RPS']:
             print(row[1],row[2],*[round(v,5) for v in row[4:9]])
 
+STATUS = 'sin historial 2025/26'
+
 def seal():
-    cfg=m.frozen()
-    history,_=m.read(2026)
-    bases=r.wide(r.records())
-    path=r.REG.parent/'x6.1'
-    with r.lock(path/'sello.json'):
-        seen=set()
-        for file in path.glob('lote-*.json'):
-            batch=json.loads(file.read_bytes())
-            assert file.stem=='lote-'+proof(batch)
-            for row in batch:
-                assert row['id'] not in seen and r.parse(row['utc'])<r.parse(row['inicio'])
-                seen.add(row['id'])
-        schedule=r.calendar()
-        pending={}
-        for k,b in bases.items():
-            if k in seen or r.parse(b['inicio'])<=r.now() or schedule.get(tuple(b['partido']))!=b['inicio']:continue
-            key=m.identity(dict(zip(('liga','fecha','jornada','local','visita'),b['partido'])))
-            pending[key]=b
-        if not pending:return 0
-        preds=m.forecast(history,pending,2026,sorted(set(cfg.values())))
-        now=r.now()
-        batch=[]
-        for key,base in pending.items():
-            start=r.parse(base['inicio'])
-            if start<=now:continue
-            row=dict(id=base['id'],partido=base['partido'],inicio=base['inicio'],utc=r.iso(now),
-                     version='X6.1',protocolo=proof(json.loads(m.FIX.read_bytes())))
-            for tag in cfg:
-                pre=preds[cfg[tag]][key]
-                p,top,x=pre[tag]
-                assert pre['hasta']<key[0] and pre['hasta']<=r.iso(now)[:10]
-                row[tag]=dict(hasta=pre['hasta'],probabilidad=p.tolist(),top=top.tolist(),
-                            estimacion=[[z if np.isfinite(z) else None for z in side] for side in x])
-            batch.append(row)
-        if batch:
-            h=proof(batch)
-            write_once(path/f'lote-{h}.json',batch,min(r.parse(g['inicio']) for g in batch))
-            print(len(batch),h,r.iso(now))
-        return len(batch)
+    print('X6.1 retirado de nuevas emisiones:', STATUS)
+    return 0
 
 if __name__=='__main__':
     import sys
