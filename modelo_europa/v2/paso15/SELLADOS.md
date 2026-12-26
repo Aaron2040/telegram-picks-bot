@@ -1,26 +1,26 @@
 # Seguimiento de pronósticos sellados · 2026/27
 
-Corte del 26/12/2026 a las 20:20 UTC. **9 partidos finalizados**. Bélgica (3), Premier League (6).
+Corte del 26/12/2026 a las 22:20 UTC. **12 partidos finalizados**. Bélgica (5), Premier League (7).
 
 ## Acumulado por modelo
 
 | Modelo | Partidos | 1X2 | Principal | Top 3 | Log loss 1X2 | RPS |
 |:--|--:|--:|--:|--:|--:|--:|
-| V2 | 9 | 3 (33,3 %) | 1 (11,1 %) | 3 (33,3 %) | 1,2394 | 0,2247 |
-| R1.1 | 9 | 3 (33,3 %) | 1 (11,1 %) | 3 (33,3 %) | 1,2394 | 0,2247 |
-| M1 | 6 | 3 (50,0 %) | 1 (16,7 %) | 2 (33,3 %) | 1,1505 | 0,2316 |
-| X5.1 | 6 | 2 (33,3 %) | 1 (16,7 %) | 2 (33,3 %) | 1,1681 | 0,2331 |
+| V2 | 12 | 5 (41,7 %) | 1 (8,3 %) | 4 (33,3 %) | 1,1008 | 0,2096 |
+| R1.1 | 12 | 5 (41,7 %) | 1 (8,3 %) | 4 (33,3 %) | 1,1008 | 0,2096 |
+| M1 | 7 | 4 (57,1 %) | 1 (14,3 %) | 3 (42,9 %) | 1,0823 | 0,2202 |
+| X5.1 | 7 | 3 (42,9 %) | 1 (14,3 %) | 3 (42,9 %) | 1,0923 | 0,2206 |
 
 ## Mismos partidos para los cuatro modelos
 
 | Modelo | Partidos | 1X2 | Principal | Top 3 | Log loss 1X2 | RPS |
 |:--|--:|--:|--:|--:|--:|--:|
-| V2 | 6 | 2 (33,3 %) | 1 (16,7 %) | 2 (33,3 %) | 1,1652 | 0,2325 |
-| R1.1 | 6 | 2 (33,3 %) | 1 (16,7 %) | 2 (33,3 %) | 1,1652 | 0,2325 |
-| M1 | 6 | 3 (50,0 %) | 1 (16,7 %) | 2 (33,3 %) | 1,1505 | 0,2316 |
-| X5.1 | 6 | 2 (33,3 %) | 1 (16,7 %) | 2 (33,3 %) | 1,1681 | 0,2331 |
+| V2 | 7 | 3 (42,9 %) | 1 (14,3 %) | 3 (42,9 %) | 1,0924 | 0,2209 |
+| R1.1 | 7 | 3 (42,9 %) | 1 (14,3 %) | 3 (42,9 %) | 1,0924 | 0,2209 |
+| M1 | 7 | 4 (57,1 %) | 1 (14,3 %) | 3 (42,9 %) | 1,0823 | 0,2202 |
+| X5.1 | 7 | 3 (42,9 %) | 1 (14,3 %) | 3 (42,9 %) | 1,0923 | 0,2206 |
 
-Hay 6 partidos con captura de M1 desfasada respecto a la emisión de V2. Solo cuentan emisiones y capturas anteriores al inicio. Para M1 se prefiere la captura principal y, si falta, la primera válida desfasada. Las comparaciones son descriptivas.
+Hay 7 partidos con captura de M1 desfasada respecto a la emisión de V2. Solo cuentan emisiones y capturas anteriores al inicio. Para M1 se prefiere la captura principal y, si falta, la primera válida desfasada. Las comparaciones son descriptivas.
 
 ## Error absoluto medio por equipo
 
@@ -28,34 +28,34 @@ Cada celda muestra el error de la previsión sin redondear y, entre paréntesis,
 
 | Estadística | V2 | R1.1 | M1 | X5.1 |
 |:--|--:|--:|--:|--:|
-| Goles | 1,085 (18) | 1,095 (18) | 1,151 (12) | 1,146 (12) |
-| Remates | 3,847 (18) | — | — | 3,695 (12) |
-| Al arco | 1,885 (18) | — | — | 1,808 (12) |
-| Córners | 1,831 (18) | — | — | 1,920 (12) |
-| Faltas | 2,462 (18) | — | — | 2,717 (12) |
-| Amarillas | 0,967 (18) | — | — | 0,850 (12) |
-| Expulsiones | 0,125 (18) | — | — | 0,093 (12) |
-| Fueras de juego | 1,274 (18) | — | — | 1,171 (12) |
-| Bloqueados | 1,746 (18) | — | — | 1,569 (12) |
-| Paradas | 1,162 (18) | — | — | 1,179 (12) |
-| Posesión (pp) | — | — | — | 6,077 (12) |
+| Goles | 1,002 (24) | 0,997 (24) | 1,015 (14) | 1,024 (14) |
+| Remates | 4,238 (24) | — | — | 3,372 (14) |
+| Al arco | 1,908 (24) | — | — | 1,662 (14) |
+| Córners | 1,879 (24) | — | — | 1,832 (14) |
+| Faltas | 2,584 (24) | — | — | 2,656 (14) |
+| Amarillas | 0,984 (24) | — | — | 0,971 (14) |
+| Expulsiones | 0,130 (24) | — | — | 0,094 (14) |
+| Fueras de juego | 1,362 (24) | — | — | 1,342 (14) |
+| Bloqueados | 1,947 (24) | — | — | 1,483 (14) |
+| Paradas | 1,214 (24) | — | — | 1,101 (14) |
+| Posesión (pp) | — | — | — | 7,093 (14) |
 | Saques de banda | — | — | — | — |
 
 ## Error en partidos comunes
 
 | Estadística | V2 | R1.1 | M1 | X5.1 |
 |:--|--:|--:|--:|--:|
-| Goles | 1,124 (12) | 1,126 (12) | 1,151 (12) | 1,146 (12) |
-| Remates | 3,277 (12) | — | — | 3,695 (12) |
-| Al arco | 1,803 (12) | — | — | 1,808 (12) |
-| Córners | 1,928 (12) | — | — | 1,920 (12) |
-| Faltas | 2,743 (12) | — | — | 2,717 (12) |
-| Amarillas | 0,870 (12) | — | — | 0,850 (12) |
-| Expulsiones | 0,117 (12) | — | — | 0,093 (12) |
-| Fueras de juego | 1,171 (12) | — | — | 1,171 (12) |
-| Bloqueados | 1,677 (12) | — | — | 1,569 (12) |
-| Paradas | 1,132 (12) | — | — | 1,179 (12) |
-| Posesión (pp) | — | — | — | 6,077 (12) |
+| Goles | 1,005 (14) | 0,997 (14) | 1,015 (14) | 1,024 (14) |
+| Remates | 3,142 (14) | — | — | 3,372 (14) |
+| Al arco | 1,638 (14) | — | — | 1,662 (14) |
+| Córners | 1,826 (14) | — | — | 1,832 (14) |
+| Faltas | 2,789 (14) | — | — | 2,656 (14) |
+| Amarillas | 0,984 (14) | — | — | 0,971 (14) |
+| Expulsiones | 0,118 (14) | — | — | 0,094 (14) |
+| Fueras de juego | 1,342 (14) | — | — | 1,342 (14) |
+| Bloqueados | 1,582 (14) | — | — | 1,483 (14) |
+| Paradas | 1,086 (14) | — | — | 1,101 (14) |
+| Posesión (pp) | — | — | — | 7,093 (14) |
 | Saques de banda | — | — | — | — |
 
 ## Método y ejecución
