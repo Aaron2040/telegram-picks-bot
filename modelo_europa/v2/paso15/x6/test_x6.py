@@ -23,3 +23,8 @@ class X6Test(unittest.TestCase):
         w,i=c.blocks(['a','a','b'])
         self.assertEqual(i[0],i[1])
         self.assertTrue((w.sum(1)==2).all())
+
+    def test_x61_cerrado(self):
+        from unittest.mock import patch
+        with patch.object(m,'read',side_effect=AssertionError('No leer partidos al estar cerrado')):
+            self.assertEqual(c.seal(),0)
