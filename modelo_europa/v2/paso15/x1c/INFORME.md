@@ -25,3 +25,7 @@ MAE por equipo. La posesión se mide en puntos porcentuales.
 | posesion | 2673 | 7.5726 | 6.6137 | 7.3102 | 6.6435 |
 
 Los [intervalos descriptivos](intervalos.csv) usan 2.000 remuestreos pareados por fecha, condicionados a los parámetros elegidos, sin corregir el sesgo de selección. Cada resultado tiene el detalle en [selección](seleccion.csv) y [rejilla](rejilla.csv). Las [predicciones por partido](predicciones.csv) usan un ID derivado, con diccionario de clubes local. Los campos vacíos carecen de cobertura comparable. Football-Data por autorización declarada. Posesión derivada de [XG Mind de ddzyx](https://github.com/ddzyx/xgmind-football-xg-dataset), CC BY 4.0.
+
+## Contraste adicional
+
+[X1a rodante menos núcleo rodante](RODANTES.md) en todos los objetivos con 10.000 remuestreos por fecha.
