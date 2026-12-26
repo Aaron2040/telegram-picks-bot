@@ -1,6 +1,6 @@
 # Seguimiento de pronósticos sellados · 2026/27
 
-Corte del 26/12/2026 a las 17:11 UTC. **7 partidos finalizados**. Bélgica (2), Premier League (5).
+Corte del 26/12/2026 a las 17:17 UTC. **7 partidos finalizados**. Bélgica (2), Premier League (5).
 
 ## Acumulado por modelo
 
@@ -64,3 +64,4 @@ Cada celda muestra el error de la previsión sin redondear y, entre paréntesis,
 - V2 usa su 1X2 calibrado y su lista original. M1 y R1.1 solo sellan medias de goles entre las cantidades.
 - Fuente de finales y estadísticas: [ESPN](https://www.espn.com/soccer/scoreboard). Se comprueban hora UTC, local, visitante, estado final y concordancia con el acta. Los datos recientes pueden corregirse.
 - Desde la raíz, con los registros privados locales, ejecuta `python -m modelo_europa.v2.paso15.corte_sellados`. Añade `--refrescar` para consultar también las actas consolidadas. Cada ejecución recompone el acumulado sin duplicar partidos. Solo se publica esta tabla agregada.
+- La tarea local revisa los finales cada hora y al iniciar sesión. Solo publica cambios de contenido en esta rama. El corte corresponde al último cambio publicado. [Instrucciones de seguimiento](auto/SEGUIMIENTO.md).
