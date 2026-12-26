@@ -45,6 +45,6 @@ Los aciertos se cuentan por partido y sus diferencias se expresan en puntos porc
 | H | MAE_bloqueados | 1320 | 1.85782 | 1.85782 | +0.00000 | [+0.00000, +0.00000] |
 | H | MAE_paradas | 1320 | 1.56506 | 1.56506 | +0.00000 | [+0.00000, +0.00000] |
 
-[Tabla completa por liga](comparacion.csv). H carece de posesión y bandas emparejadas. Para V2 son 82 encuentros emparejados de bandas. Las estadísticas sin historial nuevo se mantienen, salvo restricciones de coherencia. No se consideran un avance por el mero hecho de conservarse.
+[Tabla completa por liga](comparacion.csv). H carece de posesión y bandas emparejadas. Para V2 son 119 encuentros emparejados de bandas. Las estadísticas sin historial nuevo se mantienen, salvo restricciones de coherencia. No se consideran un avance por el mero hecho de conservarse.
 
 En la misma muestra, las [réplicas reducidas X6.1](../x6/INFORME.md) tuvieron 358 aciertos de top 3 cada una. La diferencia respecto de esas réplicas combina cambios en el historial y en las variables actuales recuperadas. Sin promoción ni nuevos sellos.
