@@ -1,0 +1,71 @@
+{
+  "version": "X5.1",
+  "estado": "estudio",
+  "activo": "V2",
+  "paralelo": [
+    "R1"
+  ],
+  "signo": "R4",
+  "marcadores": [
+    "M1",
+    "X41-E",
+    "V2"
+  ],
+  "rho": -0.07,
+  "cantidades": {
+    "Goles": "FC1-M",
+    "Remates": "HU-H-V2",
+    "Al arco": "FC3",
+    "Córners": "FC1-D",
+    "Faltas": "HU-L-H",
+    "Amarillas": "HU-L-H",
+    "Expulsiones": "H",
+    "Fueras de juego": "HU-H-X2",
+    "Bloqueados": "H",
+    "Paradas": "HU-L-H",
+    "Posesión": "X42-T",
+    "Saques de banda": "HU-C-H"
+  },
+  "respaldo": "V2",
+  "fuentes_cantidades": [
+    "FC1-D",
+    "FC1-M",
+    "FC3",
+    "H",
+    "HU-C-H",
+    "HU-H-V2",
+    "HU-H-X2",
+    "HU-L-H",
+    "V2",
+    "X42-T"
+  ],
+  "archivadas_para_cantidades": [
+    "FC1-C",
+    "FC1-F",
+    "FC1-I",
+    "FC1-O",
+    "FC1-P",
+    "FC1-T",
+    "FC1-V",
+    "FC2",
+    "HU-C-FC3",
+    "HU-C-V2",
+    "HU-C-X2",
+    "HU-H-FC3",
+    "HU-H-H",
+    "HU-L-FC3",
+    "HU-L-V2",
+    "HU-L-X2",
+    "X2",
+    "X3",
+    "X41-A",
+    "X41-B",
+    "X41-C",
+    "X41-D",
+    "X41-E",
+    "X42-A",
+    "X42-I",
+    "X42-U",
+    "X42-X"
+  ]
+}

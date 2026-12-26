@@ -1,0 +1,5 @@
+privado/
+__pycache__/
+!*.csv
+!*.md
+!catalogo.json

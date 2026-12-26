@@ -1,0 +1,74 @@
+﻿objetivo,especialista,X5,control
+Goles,V2,0,221
+Goles,HU-H-FC3,0,180
+Goles,HU-H-X2,0,278
+Goles,HU-C-V2,0,20
+Goles,HU-C-FC3,0,57
+Goles,FC1-M,1320,564
+Remates,V2,0,146
+Remates,H,0,86
+Remates,X2,0,4
+Remates,HU-L-H,0,160
+Remates,HU-H-V2,1320,93
+Remates,HU-H-FC3,0,644
+Remates,HU-H-X2,0,88
+Remates,HU-C-FC3,0,96
+Remates,HU-C-X2,0,1
+Remates,FC1-D,0,2
+Al arco,V2,0,125
+Al arco,H,0,382
+Al arco,FC3,1320,501
+Al arco,X2,0,100
+Al arco,HU-L-H,0,5
+Al arco,HU-H-V2,0,43
+Al arco,FC1-T,0,107
+Al arco,FC1-F,0,57
+Córners,V2,0,173
+Córners,FC3,0,20
+Córners,X2,0,11
+Córners,HU-H-H,0,8
+Córners,HU-H-FC3,0,35
+Córners,HU-H-X2,0,1
+Córners,HU-C-FC3,0,34
+Córners,FC1-D,1320,1011
+Córners,FC1-T,0,2
+Córners,FC1-M,0,25
+Faltas,V2,0,125
+Faltas,H,0,271
+Faltas,FC3,0,22
+Faltas,HU-L-H,1320,396
+Faltas,FC1-T,0,266
+Faltas,FC1-F,0,240
+Amarillas,V2,0,125
+Amarillas,HU-L-V2,0,15
+Amarillas,HU-L-H,1320,1169
+Amarillas,HU-H-H,0,11
+Expulsiones,V2,0,254
+Expulsiones,H,1320,1066
+Fueras de juego,V2,0,125
+Fueras de juego,HU-L-H,0,195
+Fueras de juego,HU-H-X2,1320,877
+Fueras de juego,HU-C-H,0,65
+Fueras de juego,HU-C-X2,0,58
+Bloqueados,V2,0,125
+Bloqueados,H,1320,1195
+Paradas,V2,0,192
+Paradas,H,0,11
+Paradas,X2,0,31
+Paradas,HU-L-H,1320,771
+Paradas,HU-L-X2,0,12
+Paradas,FC1-D,0,202
+Paradas,FC1-V,0,101
+Posesión,V2,0,125
+Posesión,HU-L-V2,0,4
+Posesión,HU-L-H,0,75
+Posesión,HU-L-X2,0,3
+Posesión,HU-H-V2,0,460
+Posesión,HU-H-FC3,0,294
+Posesión,HU-C-FC3,0,33
+Posesión,HU-C-X2,0,2
+Posesión,FC1-I,0,93
+Posesión,FC1-D,0,21
+Posesión,X42-T,1320,210
+Saques de banda,V2,25,1313
+Saques de banda,HU-C-H,1295,7
