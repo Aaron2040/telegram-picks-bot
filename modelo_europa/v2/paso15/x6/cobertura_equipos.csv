@@ -1,0 +1,718 @@
+club_id,año,liga,copa,uefa,copa_con_goles,uefa_con_goles,fuente_permiso
+BEL/anderlecht,2023,40,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+BEL/antwerp,2023,40,ND,6,ND,6,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / Football-Data, autorización del titular declarada por usuario / OpenFootball, CC0"
+BEL/aseupen,2023,36,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+BEL/beerschotva,2023,ND,ND,ND,ND,ND,ND
+BEL/cerclebruggeksv,2023,40,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+BEL/clubbrugge,2023,40,ND,12,ND,12,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+BEL/dender,2023,ND,ND,ND,ND,ND,ND
+BEL/kaagent,2023,41,ND,8,ND,8,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+BEL/kvcwesterlo,2023,39,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+BEL/kvkortrijk,2023,36,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / Football-Data, autorización del titular declarada por usuario"
+BEL/kvmechelen,2023,40,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / Football-Data, autorización del titular declarada por usuario"
+BEL/lommelsk,2023,ND,ND,ND,ND,ND,ND
+BEL/ohleuven,2023,40,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / Football-Data, autorización del titular declarada por usuario"
+BEL/raallalouviere,2023,ND,ND,ND,ND,ND,ND
+BEL/racinggenk,2023,41,ND,6,ND,6,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+BEL/royalcharleroisc,2023,36,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+BEL/rwdm,2023,36,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / Football-Data, autorización del titular declarada por usuario"
+BEL/sinttruidense,2023,40,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+BEL/standardliege,2023,39,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+BEL/unionstgilloise,2023,40,ND,10,ND,10,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / Football-Data, autorización del titular declarada por usuario / OpenFootball, CC0"
+BEL/waaslandbeveren,2023,ND,ND,ND,ND,ND,ND
+BEL/zultewaregem,2023,ND,ND,ND,ND,ND,ND
+DEN/aalborgbk,2023,ND,ND,ND,ND,ND,ND
+DEN/achorsens,2023,ND,ND,ND,ND,ND,ND
+DEN/agf,2023,32,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / Football-Data, autorización del titular declarada por usuario"
+DEN/brndbyif,2023,32,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / Football-Data, autorización del titular declarada por usuario"
+DEN/fckbenhavn,2023,33,ND,8,ND,8,"Football-Data, autorización del titular declarada por usuario / OpenFootball, CC0"
+DEN/fcmidtjylland,2023,32,ND,ND,ND,ND,"Football-Data, autorización del titular declarada por usuario"
+DEN/fcnordsjlland,2023,32,ND,6,ND,6,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / Football-Data, autorización del titular declarada por usuario / OpenFootball, CC0"
+DEN/hvidovreif,2023,32,ND,ND,ND,ND,"Football-Data, autorización del titular declarada por usuario"
+DEN/lyngbyboldklub,2023,32,ND,ND,ND,ND,"Football-Data, autorización del titular declarada por usuario"
+DEN/odenseboldklub,2023,32,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / Football-Data, autorización del titular declarada por usuario"
+DEN/randersfc,2023,33,ND,ND,ND,ND,"Football-Data, autorización del titular declarada por usuario"
+DEN/silkeborgif,2023,32,ND,ND,ND,ND,"Football-Data, autorización del titular declarada por usuario"
+DEN/snderjyskefodbold,2023,ND,ND,ND,ND,ND,ND
+DEN/vejleboldklub,2023,32,ND,ND,ND,ND,"Football-Data, autorización del titular declarada por usuario"
+DEN/viborgff,2023,32,ND,ND,ND,ND,"Football-Data, autorización del titular declarada por usuario"
+ENG/arsenal,2023,38,3,10,3,9,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ENG/astonvilla,2023,38,4,12,4,11,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ENG/bournemouth,2023,38,6,ND,5,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ENG/brentford,2023,38,4,ND,2,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ENG/brighton,2023,38,4,8,4,8,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ENG/burnley,2023,38,4,ND,4,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ENG/chelsea,2023,38,13,ND,11,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ENG/coventry,2023,ND,ND,ND,ND,ND,ND
+ENG/crystalpalace,2023,38,4,ND,4,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ENG/everton,2023,38,7,ND,6,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ENG/fulham,2023,38,8,ND,6,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ENG/hull,2023,ND,ND,ND,ND,ND,ND
+ENG/ipswich,2023,ND,ND,ND,ND,ND,ND
+ENG/leeds,2023,ND,ND,ND,ND,ND,ND
+ENG/leicester,2023,ND,ND,ND,ND,ND,ND
+ENG/liverpool,2023,38,10,10,8,10,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ENG/luton,2023,38,6,ND,6,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ENG/mancity,2023,38,7,10,7,9,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ENG/manutd,2023,38,8,6,6,6,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ENG/newcastle,2023,38,7,6,5,6,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ENG/nottmforest,2023,38,6,ND,4,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ENG/sheffieldutd,2023,38,3,ND,2,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ENG/southampton,2023,ND,ND,ND,ND,ND,ND
+ENG/spurs,2023,38,3,ND,2,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ENG/sunderland,2023,ND,ND,ND,ND,ND,ND
+ENG/westham,2023,38,5,10,5,10,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ENG/wolves,2023,38,7,ND,6,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ESP/almeria,2023,38,2,ND,2,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ESP/athleticclub,2023,38,8,ND,6,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ESP/atleticodemadrid,2023,38,5,10,4,9,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ESP/cadiz,2023,38,2,ND,1,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ESP/caosasuna,2023,38,2,ND,1,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ESP/celta,2023,38,5,ND,5,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ESP/deportivoalaves,2023,38,4,ND,4,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ESP/elchecf,2023,ND,ND,ND,ND,ND,ND
+ESP/fcbarcelona,2023,38,3,10,2,10,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ESP/getafecf,2023,38,4,ND,4,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ESP/girona,2023,38,5,ND,5,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ESP/granadacf,2023,38,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+ESP/laspalmas,2023,38,3,ND,2,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ESP/leganes,2023,ND,ND,ND,ND,ND,ND
+ESP/levanteud,2023,ND,ND,ND,ND,ND,ND
+ESP/malagacf,2023,ND,ND,ND,ND,ND,ND
+ESP/mallorca,2023,38,8,ND,5,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ESP/rayovallecano,2023,38,4,ND,3,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ESP/rcdeportivo,2023,ND,ND,ND,ND,ND,ND
+ESP/rcdespanyoldebarcelona,2023,ND,ND,ND,ND,ND,ND
+ESP/realbetis,2023,38,3,8,3,8,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ESP/realmadrid,2023,38,2,13,1,12,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ESP/realsociedad,2023,38,7,8,6,8,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ESP/rracingclub,2023,ND,ND,ND,ND,ND,ND
+ESP/sevillafc,2023,38,5,6,5,6,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ESP/valenciacf,2023,38,4,ND,3,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ESP/valladolid,2023,ND,ND,ND,ND,ND,ND
+ESP/villarrealcf,2023,38,3,8,1,8,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+FRA/ajauxerre,2023,ND,ND,ND,ND,ND,ND
+FRA/angerssco,2023,ND,ND,ND,ND,ND,ND
+FRA/asmonaco,2023,34,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+FRA/clermontfoot,2023,34,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+FRA/estactroyes,2023,ND,ND,ND,ND,ND,ND
+FRA/fclorient,2023,34,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+FRA/havreathleticclub,2023,34,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+FRA/lemansfc,2023,ND,ND,ND,ND,ND,ND
+FRA/losclille,2023,34,ND,10,ND,9,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+FRA/metz,2023,34,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+FRA/montpellier,2023,34,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+FRA/nantes,2023,34,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+FRA/ogcnice,2023,34,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+FRA/olympiquedemarseille,2023,34,ND,14,ND,13,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+FRA/olympiquelyonnais,2023,34,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+FRA/parisfc,2023,ND,ND,ND,ND,ND,ND
+FRA/parissaintgermain,2023,34,ND,12,ND,12,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+FRA/rclens,2023,34,ND,8,ND,7,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+FRA/rcstrasbourgalsace,2023,34,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+FRA/reims,2023,34,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+FRA/saintetienne,2023,ND,ND,ND,ND,ND,ND
+FRA/stadebrestois29,2023,34,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+FRA/staderennaisfc,2023,34,ND,8,ND,8,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+FRA/toulousefc,2023,34,ND,8,ND,8,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+GER/1fcheidenheim,2023,34,2,ND,2,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+GER/1fckoln,2023,34,2,ND,1,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+GER/1fcunionberlin,2023,34,2,6,2,6,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+GER/1fsvmainz05,2023,34,2,ND,2,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+GER/bayer04leverkusen,2023,34,6,13,6,13,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+GER/borussiadortmund,2023,34,3,13,3,13,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+GER/borussiamonchengladbach,2023,34,4,ND,3,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+GER/eintrachtfrankfurt,2023,34,3,8,3,8,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+GER/fcaugsburg,2023,34,1,ND,1,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+GER/fcbayernmunchen,2023,34,2,12,2,12,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+GER/fcschalke04,2023,ND,ND,ND,ND,ND,ND
+GER/fcstpauli,2023,ND,ND,ND,ND,ND,ND
+GER/hamburgersv,2023,ND,ND,ND,ND,ND,ND
+GER/holsteinkiel,2023,ND,ND,ND,ND,ND,ND
+GER/rbleipzig,2023,34,2,8,2,8,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+GER/scfreiburg,2023,34,2,10,2,9,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+GER/scpaderborn07,2023,ND,ND,ND,ND,ND,ND
+GER/sv07elversberg,2023,ND,ND,ND,ND,ND,ND
+GER/svdarmstadt98,2023,34,1,ND,1,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+GER/svwerderbremen,2023,34,1,ND,1,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+GER/tsghoffenheim,2023,34,2,ND,2,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+GER/vfbstuttgart,2023,34,4,ND,4,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+GER/vflbochum,2023,34,1,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+GER/vflwolfsburg,2023,34,3,ND,2,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ITA/atalanta,2023,38,5,13,5,13,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ITA/bologna,2023,38,4,ND,2,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ITA/cagliari,2023,38,3,ND,1,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ITA/como,2023,ND,ND,ND,ND,ND,ND
+ITA/empoli,2023,38,1,ND,1,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ITA/fiorentina,2023,38,4,13,2,11,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ITA/frosinone,2023,38,4,ND,3,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ITA/genoa,2023,38,3,ND,2,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ITA/hellasverona,2023,38,2,ND,2,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ITA/internazionale,2023,38,1,8,ND,7,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ITA/juventus,2023,38,5,ND,5,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ITA/lazio,2023,38,4,8,4,8,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ITA/lecce,2023,38,2,ND,2,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ITA/milan,2023,38,2,12,2,12,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ITA/monza,2023,38,1,ND,1,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ITA/napoli,2023,38,1,8,1,8,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ITA/parma,2023,ND,ND,ND,ND,ND,ND
+ITA/roma,2023,38,2,14,2,13,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ITA/salernitana,2023,38,3,ND,3,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ITA/sassuolo,2023,38,3,ND,1,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ITA/torino,2023,38,2,ND,1,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ITA/udinese,2023,38,2,ND,1,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ITA/venezia,2023,ND,ND,ND,ND,ND,ND
+NED/adodenhaag,2023,ND,ND,ND,ND,ND,ND
+NED/ajax,2023,34,ND,10,ND,9,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+NED/almerecityfc,2023,34,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+NED/az,2023,34,ND,6,ND,6,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+NED/excelsiorrotterdam,2023,34,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+NED/fcgroningen,2023,ND,ND,ND,ND,ND,ND
+NED/fctwente,2023,34,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+NED/fcutrecht,2023,34,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+NED/fcvolendam,2023,34,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+NED/feyenoord,2023,34,ND,8,ND,7,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+NED/fortunasittard,2023,34,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+NED/goaheadeagles,2023,34,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+NED/heracles,2023,34,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+NED/nacbreda,2023,ND,ND,ND,ND,ND,ND
+NED/necnijmegen,2023,34,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+NED/peczwolle,2023,34,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+NED/psv,2023,34,ND,8,ND,8,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+NED/sccambuur,2023,ND,ND,ND,ND,ND,ND
+NED/scheerenveen,2023,34,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+NED/spartarotterdam,2023,34,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+NED/telstar,2023,ND,ND,ND,ND,ND,ND
+NED/vitesse,2023,34,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+NED/waalwijk,2023,34,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+NED/willemii,2023,ND,ND,ND,ND,ND,ND
+POR/academico,2023,ND,ND,ND,ND,ND,ND
+POR/avs,2023,ND,ND,ND,ND,ND,ND
+POR/boavista,2023,34,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+POR/casapiaac,2023,34,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+POR/cdnacional,2023,ND,ND,ND,ND,ND,ND
+POR/chaves,2023,34,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+POR/estorilpraia,2023,34,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+POR/estrelaamadora,2023,34,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+POR/farense,2023,34,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+POR/fcalverca,2023,ND,ND,ND,ND,ND,ND
+POR/fcarouca,2023,34,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+POR/fcfamalicao,2023,34,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+POR/fcporto,2023,34,ND,8,ND,7,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+POR/gilvicentefc,2023,34,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+POR/maritimom,2023,ND,ND,ND,ND,ND,ND
+POR/moreirensefc,2023,34,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+POR/portimonense,2023,34,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+POR/rioavefc,2023,34,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+POR/santaclara,2023,ND,ND,ND,ND,ND,ND
+POR/scbraga,2023,34,ND,8,ND,7,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+POR/slbenfica,2023,34,ND,12,ND,11,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+POR/sportingcp,2023,34,ND,10,ND,10,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+POR/vitoriasc,2023,34,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+POR/vizela,2023,34,ND,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1"
+TUR/adanademirspor,2023,38,ND,ND,ND,ND,"Football-Data, autorización del titular declarada por usuario"
+TUR/alanyaspor,2023,38,ND,ND,ND,ND,"Football-Data, autorización del titular declarada por usuario"
+TUR/amedspor,2023,ND,ND,ND,ND,ND,ND
+TUR/antalyaspor,2023,38,ND,ND,ND,ND,"Football-Data, autorización del titular declarada por usuario"
+TUR/besiktas,2023,38,ND,6,ND,6,"Football-Data, autorización del titular declarada por usuario / OpenFootball, CC0"
+TUR/bodrumfk,2023,ND,ND,ND,ND,ND,ND
+TUR/caykurrizespor,2023,38,ND,ND,ND,ND,"Football-Data, autorización del titular declarada por usuario"
+TUR/corum,2023,ND,ND,ND,ND,ND,ND
+TUR/erzurumspor,2023,ND,ND,ND,ND,ND,ND
+TUR/eyupspor,2023,ND,ND,ND,ND,ND,ND
+TUR/fatihkaragumruk,2023,38,ND,ND,ND,ND,"Football-Data, autorización del titular declarada por usuario"
+TUR/fenerbahce,2023,38,ND,10,ND,9,"Football-Data, autorización del titular declarada por usuario / OpenFootball, CC0"
+TUR/galatasaray,2023,38,ND,8,ND,8,"Football-Data, autorización del titular declarada por usuario / OpenFootball, CC0"
+TUR/gaziantep,2023,38,ND,ND,ND,ND,"Football-Data, autorización del titular declarada por usuario"
+TUR/genclerbirligi,2023,ND,ND,ND,ND,ND,ND
+TUR/goztepe,2023,ND,ND,ND,ND,ND,ND
+TUR/hatayspor,2023,38,ND,ND,ND,ND,"Football-Data, autorización del titular declarada por usuario"
+TUR/istanbulbasaksehir,2023,38,ND,ND,ND,ND,"Football-Data, autorización del titular declarada por usuario"
+TUR/istanbulsporas,2023,38,ND,ND,ND,ND,"Football-Data, autorización del titular declarada por usuario"
+TUR/kasimpasa,2023,38,ND,ND,ND,ND,"Football-Data, autorización del titular declarada por usuario"
+TUR/kayserispor,2023,38,ND,ND,ND,ND,"Football-Data, autorización del titular declarada por usuario"
+TUR/kocaelispor,2023,ND,ND,ND,ND,ND,ND
+TUR/konyaspor,2023,38,ND,ND,ND,ND,"Football-Data, autorización del titular declarada por usuario"
+TUR/mkeankaragucu,2023,38,ND,ND,ND,ND,"Football-Data, autorización del titular declarada por usuario"
+TUR/pendikspor,2023,38,ND,ND,ND,ND,"Football-Data, autorización del titular declarada por usuario"
+TUR/samsunspor,2023,38,ND,ND,ND,ND,"Football-Data, autorización del titular declarada por usuario"
+TUR/sivasspor,2023,38,ND,ND,ND,ND,"Football-Data, autorización del titular declarada por usuario"
+TUR/trabzonspor,2023,38,ND,ND,ND,ND,"Football-Data, autorización del titular declarada por usuario"
+BEL/anderlecht,2024,40,6,10,6,10,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+BEL/antwerp,2024,39,5,ND,4,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+BEL/aseupen,2024,ND,ND,ND,ND,ND,ND
+BEL/beerschotva,2024,35,3,ND,2,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+BEL/cerclebruggeksv,2024,36,2,8,2,8,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+BEL/clubbrugge,2024,40,6,12,6,12,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+BEL/dender,2024,40,1,ND,1,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+BEL/kaagent,2024,40,2,8,2,8,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+BEL/kvcwesterlo,2024,40,2,ND,2,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+BEL/kvkortrijk,2024,36,2,ND,1,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+BEL/kvmechelen,2024,40,2,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+BEL/lommelsk,2024,ND,ND,ND,ND,ND,ND
+BEL/ohleuven,2024,40,3,ND,3,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+BEL/raallalouviere,2024,ND,ND,ND,ND,ND,ND
+BEL/racinggenk,2024,40,5,ND,4,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+BEL/royalcharleroisc,2024,40,1,ND,1,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+BEL/rwdm,2024,ND,ND,ND,ND,ND,ND
+BEL/sinttruidense,2024,36,3,ND,3,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+BEL/standardliege,2024,40,2,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+BEL/unionstgilloise,2024,40,3,10,3,9,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+BEL/waaslandbeveren,2024,ND,ND,ND,ND,ND,ND
+BEL/zultewaregem,2024,ND,ND,ND,ND,ND,ND
+DEN/aalborgbk,2024,32,5,ND,5,ND,"Football-Data, autorización del titular declarada por usuario / OpenFootball, CC0"
+DEN/achorsens,2024,ND,ND,ND,ND,ND,ND
+DEN/agf,2024,32,4,ND,3,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / Football-Data, autorización del titular declarada por usuario / OpenFootball, CC0"
+DEN/brndbyif,2024,32,5,ND,5,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / Football-Data, autorización del titular declarada por usuario / OpenFootball, CC0"
+DEN/fckbenhavn,2024,32,5,10,5,9,"Football-Data, autorización del titular declarada por usuario / OpenFootball, CC0"
+DEN/fcmidtjylland,2024,32,2,10,2,10,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / Football-Data, autorización del titular declarada por usuario / OpenFootball, CC0"
+DEN/fcnordsjlland,2024,32,2,ND,1,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / Football-Data, autorización del titular declarada por usuario / OpenFootball, CC0"
+DEN/hvidovreif,2024,ND,ND,ND,ND,ND,ND
+DEN/lyngbyboldklub,2024,32,1,ND,1,ND,"Football-Data, autorización del titular declarada por usuario / OpenFootball, CC0"
+DEN/odenseboldklub,2024,ND,ND,ND,ND,ND,ND
+DEN/randersfc,2024,32,2,ND,2,ND,"Football-Data, autorización del titular declarada por usuario / OpenFootball, CC0"
+DEN/silkeborgif,2024,32,5,ND,5,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / Football-Data, autorización del titular declarada por usuario / OpenFootball, CC0"
+DEN/snderjyskefodbold,2024,32,3,ND,3,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / Football-Data, autorización del titular declarada por usuario / OpenFootball, CC0"
+DEN/vejleboldklub,2024,32,1,ND,ND,ND,"Football-Data, autorización del titular declarada por usuario / OpenFootball, CC0"
+DEN/viborgff,2024,32,6,ND,5,ND,"Football-Data, autorización del titular declarada por usuario / OpenFootball, CC0"
+ENG/arsenal,2024,38,6,14,5,14,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ENG/astonvilla,2024,38,7,12,7,12,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ENG/bournemouth,2024,38,5,ND,4,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ENG/brentford,2024,38,5,ND,4,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ENG/brighton,2024,38,7,ND,5,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ENG/burnley,2024,ND,ND,ND,ND,ND,ND
+ENG/chelsea,2024,38,4,13,4,13,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ENG/coventry,2024,ND,ND,ND,ND,ND,ND
+ENG/crystalpalace,2024,38,10,ND,10,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ENG/everton,2024,38,4,ND,3,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ENG/fulham,2024,38,6,ND,4,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ENG/hull,2024,ND,ND,ND,ND,ND,ND
+ENG/ipswich,2024,38,4,ND,2,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ENG/leeds,2024,ND,ND,ND,ND,ND,ND
+ENG/leicester,2024,38,5,ND,4,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ENG/liverpool,2024,38,8,10,8,9,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ENG/luton,2024,ND,ND,ND,ND,ND,ND
+ENG/mancity,2024,38,8,10,8,10,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ENG/manutd,2024,38,6,15,4,14,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ENG/newcastle,2024,38,10,ND,8,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ENG/nottmforest,2024,38,6,ND,2,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ENG/sheffieldutd,2024,ND,ND,ND,ND,ND,ND
+ENG/southampton,2024,38,6,ND,5,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ENG/spurs,2024,38,7,15,6,15,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ENG/sunderland,2024,ND,ND,ND,ND,ND,ND
+ENG/westham,2024,38,3,ND,3,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ENG/wolves,2024,38,5,ND,4,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ESP/almeria,2024,ND,ND,ND,ND,ND,ND
+ESP/athleticclub,2024,38,2,14,1,14,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ESP/atleticodemadrid,2024,38,7,10,7,9,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ESP/cadiz,2024,ND,ND,ND,ND,ND,ND
+ESP/caosasuna,2024,38,5,ND,5,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ESP/celta,2024,38,4,ND,3,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ESP/deportivoalaves,2024,38,2,ND,1,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ESP/elchecf,2024,ND,ND,ND,ND,ND,ND
+ESP/fcbarcelona,2024,38,6,14,5,14,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ESP/getafecf,2024,38,5,ND,3,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ESP/girona,2024,38,2,8,1,8,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ESP/granadacf,2024,ND,ND,ND,ND,ND,ND
+ESP/laspalmas,2024,38,3,ND,3,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ESP/leganes,2024,38,5,ND,4,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ESP/levanteud,2024,ND,ND,ND,ND,ND,ND
+ESP/malagacf,2024,ND,ND,ND,ND,ND,ND
+ESP/mallorca,2024,38,1,ND,1,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ESP/rayovallecano,2024,38,4,ND,4,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ESP/rcdeportivo,2024,ND,ND,ND,ND,ND,ND
+ESP/rcdespanyoldebarcelona,2024,38,2,ND,2,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ESP/realbetis,2024,38,4,15,4,14,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ESP/realmadrid,2024,38,6,14,3,13,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ESP/realsociedad,2024,38,7,12,5,12,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ESP/rracingclub,2024,ND,ND,ND,ND,ND,ND
+ESP/sevillafc,2024,38,3,ND,3,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ESP/valenciacf,2024,38,5,ND,5,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ESP/valladolid,2024,38,3,ND,2,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ESP/villarrealcf,2024,38,2,ND,2,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+FRA/ajauxerre,2024,34,1,ND,1,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+FRA/angerssco,2024,34,4,ND,3,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+FRA/asmonaco,2024,34,2,10,1,10,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+FRA/clermontfoot,2024,ND,ND,ND,ND,ND,ND
+FRA/estactroyes,2024,ND,ND,ND,ND,ND,ND
+FRA/fclorient,2024,ND,ND,ND,ND,ND,ND
+FRA/havreathleticclub,2024,34,1,ND,1,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+FRA/lemansfc,2024,ND,ND,ND,ND,ND,ND
+FRA/losclille,2024,34,3,10,1,10,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+FRA/metz,2024,ND,ND,ND,ND,ND,ND
+FRA/montpellier,2024,34,1,ND,1,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+FRA/nantes,2024,34,2,ND,2,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+FRA/ogcnice,2024,34,3,8,2,8,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+FRA/olympiquedemarseille,2024,34,2,ND,1,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+FRA/olympiquelyonnais,2024,34,2,12,1,11,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+FRA/parisfc,2024,ND,ND,ND,ND,ND,ND
+FRA/parissaintgermain,2024,34,6,17,5,16,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+FRA/rclens,2024,34,1,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+FRA/rcstrasbourgalsace,2024,34,3,ND,2,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+FRA/reims,2024,34,6,ND,3,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+FRA/saintetienne,2024,34,1,ND,1,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+FRA/stadebrestois29,2024,34,4,10,4,10,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+FRA/staderennaisfc,2024,34,2,ND,2,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+FRA/toulousefc,2024,34,3,ND,2,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+GER/1fcheidenheim,2024,34,2,8,2,7,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+GER/1fckoln,2024,ND,ND,ND,ND,ND,ND
+GER/1fcunionberlin,2024,33,2,ND,2,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+GER/1fsvmainz05,2024,34,2,ND,1,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+GER/bayer04leverkusen,2024,34,5,10,4,10,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+GER/borussiadortmund,2024,34,2,14,1,14,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+GER/borussiamonchengladbach,2024,34,2,ND,2,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+GER/eintrachtfrankfurt,2024,34,3,12,3,12,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+GER/fcaugsburg,2024,34,4,ND,3,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+GER/fcbayernmunchen,2024,34,3,14,3,14,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+GER/fcschalke04,2024,ND,ND,ND,ND,ND,ND
+GER/fcstpauli,2024,34,2,ND,1,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+GER/hamburgersv,2024,ND,ND,ND,ND,ND,ND
+GER/holsteinkiel,2024,34,2,ND,2,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+GER/rbleipzig,2024,34,5,8,5,8,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+GER/scfreiburg,2024,34,3,ND,3,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+GER/scpaderborn07,2024,ND,ND,ND,ND,ND,ND
+GER/sv07elversberg,2024,ND,ND,ND,ND,ND,ND
+GER/svdarmstadt98,2024,ND,ND,ND,ND,ND,ND
+GER/svwerderbremen,2024,34,4,ND,4,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+GER/tsghoffenheim,2024,34,3,8,2,8,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+GER/vfbstuttgart,2024,34,6,8,6,8,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+GER/vflbochum,2024,33,1,ND,1,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+GER/vflwolfsburg,2024,34,4,ND,3,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ITA/atalanta,2024,38,2,10,2,10,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ITA/bologna,2024,38,5,8,5,8,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ITA/cagliari,2024,38,3,ND,3,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ITA/como,2024,38,1,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ITA/empoli,2024,38,6,ND,4,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ITA/fiorentina,2024,38,1,12,ND,11,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / Football-Data, autorización del titular declarada por usuario / OpenFootball, CC0"
+ITA/frosinone,2024,ND,ND,ND,ND,ND,ND
+ITA/genoa,2024,38,2,ND,1,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ITA/hellasverona,2024,38,1,ND,1,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ITA/internazionale,2024,38,4,15,4,15,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / Football-Data, autorización del titular declarada por usuario / OpenFootball, CC0"
+ITA/juventus,2024,38,2,10,1,10,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ITA/lazio,2024,38,2,12,2,11,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ITA/lecce,2024,38,2,ND,2,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ITA/milan,2024,38,5,10,5,10,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ITA/monza,2024,38,3,ND,2,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ITA/napoli,2024,38,3,ND,2,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ITA/parma,2024,38,1,ND,1,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ITA/roma,2024,38,2,12,2,12,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ITA/salernitana,2024,ND,ND,ND,ND,ND,ND
+ITA/sassuolo,2024,ND,ND,ND,ND,ND,ND
+ITA/torino,2024,38,2,ND,2,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ITA/udinese,2024,38,3,ND,3,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+ITA/venezia,2024,38,1,ND,1,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+NED/adodenhaag,2024,ND,ND,ND,ND,ND,ND
+NED/ajax,2024,34,2,12,2,11,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+NED/almerecityfc,2024,34,1,ND,1,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+NED/az,2024,34,5,12,3,12,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+NED/excelsiorrotterdam,2024,ND,ND,ND,ND,ND,ND
+NED/fcgroningen,2024,34,2,ND,2,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+NED/fctwente,2024,34,2,10,2,9,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+NED/fcutrecht,2024,34,4,ND,4,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+NED/fcvolendam,2024,ND,ND,ND,ND,ND,ND
+NED/feyenoord,2024,34,3,12,3,12,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+NED/fortunasittard,2024,34,2,ND,2,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+NED/goaheadeagles,2024,34,5,ND,3,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+NED/heracles,2024,34,5,ND,3,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+NED/nacbreda,2024,34,1,ND,1,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+NED/necnijmegen,2024,34,2,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+NED/peczwolle,2024,34,1,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+NED/psv,2024,34,4,12,3,12,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+NED/sccambuur,2024,ND,ND,ND,ND,ND,ND
+NED/scheerenveen,2024,34,3,ND,2,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+NED/spartarotterdam,2024,34,2,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+NED/telstar,2024,ND,ND,ND,ND,ND,ND
+NED/vitesse,2024,ND,ND,ND,ND,ND,ND
+NED/waalwijk,2024,34,3,ND,3,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+NED/willemii,2024,34,2,ND,1,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+POR/academico,2024,ND,ND,ND,ND,ND,ND
+POR/avs,2024,34,2,ND,2,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+POR/boavista,2024,34,1,ND,1,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+POR/casapiaac,2024,34,3,ND,3,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+POR/cdnacional,2024,34,1,ND,1,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+POR/chaves,2024,ND,ND,ND,ND,ND,ND
+POR/estorilpraia,2024,34,1,ND,ND,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+POR/estrelaamadora,2024,34,2,ND,1,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+POR/farense,2024,34,3,ND,3,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+POR/fcalverca,2024,ND,ND,ND,ND,ND,ND
+POR/fcarouca,2024,34,2,ND,2,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+POR/fcfamalicao,2024,34,2,ND,2,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+POR/fcporto,2024,34,2,10,2,10,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+POR/gilvicentefc,2024,34,4,ND,4,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+POR/maritimom,2024,ND,ND,ND,ND,ND,ND
+POR/moreirensefc,2024,34,3,ND,3,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+POR/portimonense,2024,ND,ND,ND,ND,ND,ND
+POR/rioavefc,2024,34,6,ND,4,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+POR/santaclara,2024,34,3,ND,2,ND,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+POR/scbraga,2024,34,4,8,4,8,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+POR/slbenfica,2024,34,6,12,6,12,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+POR/sportingcp,2024,34,6,10,5,10,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+POR/vitoriasc,2024,34,3,8,3,8,"Football-Data autorizado y XG Mind, solo posesión según licencia del inventario X1 / OpenFootball, CC0"
+POR/vizela,2024,ND,ND,ND,ND,ND,ND
+TUR/adanademirspor,2024,36,2,ND,1,ND,"Football-Data, autorización del titular declarada por usuario / OpenFootball, CC0"
+TUR/alanyaspor,2024,36,5,ND,5,ND,"Football-Data, autorización del titular declarada por usuario / OpenFootball, CC0"
+TUR/amedspor,2024,ND,ND,ND,ND,ND,ND
+TUR/antalyaspor,2024,36,5,ND,4,ND,"Football-Data, autorización del titular declarada por usuario / OpenFootball, CC0"
+TUR/besiktas,2024,36,4,8,4,8,"Football-Data, autorización del titular declarada por usuario / OpenFootball, CC0"
+TUR/bodrumfk,2024,36,5,ND,4,ND,"Football-Data, autorización del titular declarada por usuario / OpenFootball, CC0"
+TUR/caykurrizespor,2024,36,5,ND,5,ND,"Football-Data, autorización del titular declarada por usuario / OpenFootball, CC0"
+TUR/corum,2024,ND,ND,ND,ND,ND,ND
+TUR/erzurumspor,2024,ND,ND,ND,ND,ND,ND
+TUR/eyupspor,2024,36,4,ND,4,ND,"Football-Data, autorización del titular declarada por usuario / OpenFootball, CC0"
+TUR/fatihkaragumruk,2024,ND,ND,ND,ND,ND,ND
+TUR/fenerbahce,2024,36,4,12,4,11,"Football-Data, autorización del titular declarada por usuario / OpenFootball, CC0"
+TUR/galatasaray,2024,36,5,10,5,10,"Football-Data, autorización del titular declarada por usuario / OpenFootball, CC0"
+TUR/gaziantep,2024,36,5,ND,5,ND,"Football-Data, autorización del titular declarada por usuario / OpenFootball, CC0"
+TUR/genclerbirligi,2024,ND,ND,ND,ND,ND,ND
+TUR/goztepe,2024,36,6,ND,6,ND,"Football-Data, autorización del titular declarada por usuario / OpenFootball, CC0"
+TUR/hatayspor,2024,36,3,ND,3,ND,"Football-Data, autorización del titular declarada por usuario / OpenFootball, CC0"
+TUR/istanbulbasaksehir,2024,36,3,6,3,6,"Football-Data, autorización del titular declarada por usuario / OpenFootball, CC0"
+TUR/istanbulsporas,2024,ND,ND,ND,ND,ND,ND
+TUR/kasimpasa,2024,36,4,ND,4,ND,"Football-Data, autorización del titular declarada por usuario / OpenFootball, CC0"
+TUR/kayserispor,2024,36,1,ND,1,ND,"Football-Data, autorización del titular declarada por usuario / OpenFootball, CC0"
+TUR/kocaelispor,2024,ND,ND,ND,ND,ND,ND
+TUR/konyaspor,2024,36,8,ND,8,ND,"Football-Data, autorización del titular declarada por usuario / OpenFootball, CC0"
+TUR/mkeankaragucu,2024,ND,ND,ND,ND,ND,ND
+TUR/pendikspor,2024,ND,ND,ND,ND,ND,ND
+TUR/samsunspor,2024,36,2,ND,ND,ND,"Football-Data, autorización del titular declarada por usuario / OpenFootball, CC0"
+TUR/sivasspor,2024,36,4,ND,4,ND,"Football-Data, autorización del titular declarada por usuario / OpenFootball, CC0"
+TUR/trabzonspor,2024,36,5,ND,4,ND,"Football-Data, autorización del titular declarada por usuario / OpenFootball, CC0"
+BEL/anderlecht,2026,15,ND,6,ND,6,"Open Matchday y actas locales, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+BEL/antwerp,2026,15,ND,ND,ND,ND,"Open Matchday y actas locales, investigación no comercial"
+BEL/aseupen,2026,ND,ND,ND,ND,ND,ND
+BEL/beerschotva,2026,ND,ND,ND,ND,ND,ND
+BEL/cerclebruggeksv,2026,15,ND,ND,ND,ND,"Open Matchday y actas locales, investigación no comercial"
+BEL/clubbrugge,2026,15,ND,6,ND,6,"Open Matchday y actas locales, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+BEL/dender,2026,ND,ND,ND,ND,ND,ND
+BEL/kaagent,2026,15,ND,6,ND,6,"Open Matchday y actas locales, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+BEL/kvcwesterlo,2026,15,ND,ND,ND,ND,"Open Matchday y actas locales, investigación no comercial"
+BEL/kvkortrijk,2026,15,ND,ND,ND,ND,"Open Matchday y actas locales, investigación no comercial"
+BEL/kvmechelen,2026,15,ND,ND,ND,ND,"Open Matchday y actas locales, investigación no comercial"
+BEL/lommelsk,2026,15,ND,ND,ND,ND,"Open Matchday y actas locales, investigación no comercial"
+BEL/ohleuven,2026,15,ND,ND,ND,ND,"Open Matchday y actas locales, investigación no comercial"
+BEL/raallalouviere,2026,15,ND,ND,ND,ND,"Open Matchday y actas locales, investigación no comercial"
+BEL/racinggenk,2026,15,ND,ND,ND,ND,"Open Matchday y actas locales, investigación no comercial"
+BEL/royalcharleroisc,2026,15,ND,ND,ND,ND,"Open Matchday y actas locales, investigación no comercial"
+BEL/rwdm,2026,ND,ND,ND,ND,ND,ND
+BEL/sinttruidense,2026,15,ND,6,ND,6,"Open Matchday y actas locales, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+BEL/standardliege,2026,15,ND,ND,ND,ND,"Open Matchday y actas locales, investigación no comercial"
+BEL/unionstgilloise,2026,15,ND,6,ND,6,"Open Matchday y actas locales, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+BEL/waaslandbeveren,2026,15,ND,ND,ND,ND,"Open Matchday y actas locales, investigación no comercial"
+BEL/zultewaregem,2026,15,ND,ND,ND,ND,"Open Matchday y actas locales, investigación no comercial"
+DEN/aalborgbk,2026,ND,ND,ND,ND,ND,ND
+DEN/achorsens,2026,17,ND,ND,ND,ND,"Open Matchday y actas locales, investigación no comercial"
+DEN/agf,2026,17,ND,6,ND,6,"Open Matchday y actas locales, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+DEN/brndbyif,2026,17,ND,ND,ND,ND,"Open Matchday y actas locales, investigación no comercial"
+DEN/fckbenhavn,2026,17,ND,6,ND,6,"Open Matchday y actas locales, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+DEN/fcmidtjylland,2026,17,ND,6,ND,6,"Open Matchday y actas locales, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+DEN/fcnordsjlland,2026,17,ND,6,ND,6,"Open Matchday y actas locales, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+DEN/hvidovreif,2026,ND,ND,ND,ND,ND,ND
+DEN/lyngbyboldklub,2026,17,ND,ND,ND,ND,"Open Matchday y actas locales, investigación no comercial"
+DEN/odenseboldklub,2026,17,ND,ND,ND,ND,"Open Matchday y actas locales, investigación no comercial"
+DEN/randersfc,2026,17,ND,ND,ND,ND,"Open Matchday y actas locales, investigación no comercial"
+DEN/silkeborgif,2026,17,ND,ND,ND,ND,"Open Matchday y actas locales, investigación no comercial"
+DEN/snderjyskefodbold,2026,17,ND,ND,ND,ND,"Open Matchday y actas locales, investigación no comercial"
+DEN/vejleboldklub,2026,ND,ND,ND,ND,ND,ND
+DEN/viborgff,2026,17,ND,ND,ND,ND,"Open Matchday y actas locales, investigación no comercial"
+ENG/arsenal,2026,16,2,6,2,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+ENG/astonvilla,2026,16,2,6,2,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+ENG/bournemouth,2026,16,3,6,3,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+ENG/brentford,2026,16,3,ND,3,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+ENG/brighton,2026,16,2,6,2,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+ENG/burnley,2026,ND,ND,ND,ND,ND,ND
+ENG/chelsea,2026,16,3,ND,3,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+ENG/coventry,2026,16,2,ND,2,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+ENG/crystalpalace,2026,16,3,6,3,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+ENG/everton,2026,16,4,ND,4,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+ENG/fulham,2026,16,3,ND,3,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+ENG/hull,2026,16,2,ND,2,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+ENG/ipswich,2026,16,2,ND,2,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+ENG/leeds,2026,16,2,ND,2,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+ENG/leicester,2026,ND,ND,ND,ND,ND,ND
+ENG/liverpool,2026,16,3,6,3,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+ENG/luton,2026,ND,ND,ND,ND,ND,ND
+ENG/mancity,2026,16,3,6,3,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+ENG/manutd,2026,16,1,6,1,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+ENG/newcastle,2026,16,3,ND,3,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+ENG/nottmforest,2026,16,1,ND,1,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+ENG/sheffieldutd,2026,ND,ND,ND,ND,ND,ND
+ENG/southampton,2026,ND,ND,ND,ND,ND,ND
+ENG/spurs,2026,16,2,ND,2,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+ENG/sunderland,2026,16,3,6,3,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+ENG/westham,2026,ND,ND,ND,ND,ND,ND
+ENG/wolves,2026,ND,ND,ND,ND,ND,ND
+ESP/almeria,2026,ND,ND,ND,ND,ND,ND
+ESP/athleticclub,2026,17,3,ND,3,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+ESP/atleticodemadrid,2026,18,1,6,1,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+ESP/cadiz,2026,ND,ND,ND,ND,ND,ND
+ESP/caosasuna,2026,17,3,ND,3,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+ESP/celta,2026,17,2,6,2,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+ESP/deportivoalaves,2026,17,3,ND,3,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+ESP/elchecf,2026,17,2,ND,2,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+ESP/fcbarcelona,2026,18,1,6,1,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+ESP/getafecf,2026,17,2,6,2,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+ESP/girona,2026,ND,ND,ND,ND,ND,ND
+ESP/granadacf,2026,ND,ND,ND,ND,ND,ND
+ESP/laspalmas,2026,ND,ND,ND,ND,ND,ND
+ESP/leganes,2026,ND,ND,ND,ND,ND,ND
+ESP/levanteud,2026,17,2,ND,2,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+ESP/malagacf,2026,17,3,ND,3,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+ESP/mallorca,2026,ND,ND,ND,ND,ND,ND
+ESP/rayovallecano,2026,17,2,ND,2,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+ESP/rcdeportivo,2026,17,3,ND,3,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+ESP/rcdespanyoldebarcelona,2026,17,1,ND,1,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+ESP/realbetis,2026,17,3,6,3,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+ESP/realmadrid,2026,18,1,6,1,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+ESP/realsociedad,2026,18,1,6,1,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+ESP/rracingclub,2026,17,2,ND,2,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+ESP/sevillafc,2026,17,3,ND,3,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+ESP/valenciacf,2026,17,3,ND,3,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+ESP/valladolid,2026,ND,ND,ND,ND,ND,ND
+ESP/villarrealcf,2026,17,3,6,3,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+FRA/ajauxerre,2026,14,1,ND,1,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+FRA/angerssco,2026,14,1,ND,1,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+FRA/asmonaco,2026,14,1,6,1,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+FRA/clermontfoot,2026,ND,ND,ND,ND,ND,ND
+FRA/estactroyes,2026,14,1,ND,1,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+FRA/fclorient,2026,14,1,ND,1,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+FRA/havreathleticclub,2026,14,1,ND,1,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+FRA/lemansfc,2026,14,1,ND,1,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+FRA/losclille,2026,14,1,6,1,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+FRA/metz,2026,ND,ND,ND,ND,ND,ND
+FRA/montpellier,2026,ND,ND,ND,ND,ND,ND
+FRA/nantes,2026,ND,ND,ND,ND,ND,ND
+FRA/ogcnice,2026,14,1,ND,1,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+FRA/olympiquedemarseille,2026,14,1,6,1,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+FRA/olympiquelyonnais,2026,14,1,6,1,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+FRA/parisfc,2026,14,1,ND,1,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+FRA/parissaintgermain,2026,14,1,6,1,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+FRA/rclens,2026,14,1,6,1,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+FRA/rcstrasbourgalsace,2026,14,1,ND,1,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+FRA/reims,2026,ND,ND,ND,ND,ND,ND
+FRA/saintetienne,2026,ND,ND,ND,ND,ND,ND
+FRA/stadebrestois29,2026,14,1,ND,1,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+FRA/staderennaisfc,2026,14,1,6,1,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+FRA/toulousefc,2026,14,1,ND,1,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+GER/1fcheidenheim,2026,ND,ND,ND,ND,ND,ND
+GER/1fckoln,2026,14,3,ND,3,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+GER/1fcunionberlin,2026,14,2,ND,2,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+GER/1fsvmainz05,2026,14,2,ND,2,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+GER/bayer04leverkusen,2026,14,3,6,3,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+GER/borussiadortmund,2026,14,3,6,3,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+GER/borussiamonchengladbach,2026,14,3,ND,3,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+GER/eintrachtfrankfurt,2026,14,3,ND,3,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+GER/fcaugsburg,2026,14,3,ND,3,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+GER/fcbayernmunchen,2026,14,3,6,3,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+GER/fcschalke04,2026,14,2,ND,2,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+GER/fcstpauli,2026,ND,ND,ND,ND,ND,ND
+GER/hamburgersv,2026,14,2,ND,2,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+GER/holsteinkiel,2026,ND,ND,ND,ND,ND,ND
+GER/rbleipzig,2026,14,3,6,3,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+GER/scfreiburg,2026,14,3,6,3,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+GER/scpaderborn07,2026,14,2,ND,2,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+GER/sv07elversberg,2026,14,2,ND,2,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+GER/svdarmstadt98,2026,ND,ND,ND,ND,ND,ND
+GER/svwerderbremen,2026,14,2,ND,2,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+GER/tsghoffenheim,2026,14,2,6,2,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+GER/vfbstuttgart,2026,14,3,6,3,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+GER/vflbochum,2026,ND,ND,ND,ND,ND,ND
+GER/vflwolfsburg,2026,ND,ND,ND,ND,ND,ND
+ITA/atalanta,2026,16,ND,6,ND,6,"Open Matchday y actas locales, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+ITA/bologna,2026,16,1,ND,1,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+ITA/cagliari,2026,16,2,ND,2,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+ITA/como,2026,16,1,6,1,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+ITA/empoli,2026,ND,ND,ND,ND,ND,ND
+ITA/fiorentina,2026,16,3,ND,3,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+ITA/frosinone,2026,16,2,ND,2,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+ITA/genoa,2026,16,3,ND,3,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+ITA/hellasverona,2026,ND,ND,ND,ND,ND,ND
+ITA/internazionale,2026,16,1,6,1,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+ITA/juventus,2026,16,1,6,1,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+ITA/lazio,2026,16,1,ND,1,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+ITA/lecce,2026,16,1,ND,1,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+ITA/milan,2026,16,ND,6,ND,6,"Open Matchday y actas locales, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+ITA/monza,2026,16,2,ND,2,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+ITA/napoli,2026,16,1,6,1,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+ITA/parma,2026,16,2,ND,2,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+ITA/roma,2026,16,ND,6,ND,6,"Open Matchday y actas locales, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+ITA/salernitana,2026,ND,ND,ND,ND,ND,ND
+ITA/sassuolo,2026,16,3,ND,3,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+ITA/torino,2026,16,2,ND,2,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+ITA/udinese,2026,16,2,ND,2,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+ITA/venezia,2026,16,2,ND,2,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+NED/adodenhaag,2026,16,1,ND,1,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+NED/ajax,2026,17,1,6,1,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+NED/almerecityfc,2026,ND,ND,ND,ND,ND,ND
+NED/az,2026,17,1,6,1,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+NED/excelsiorrotterdam,2026,16,2,ND,2,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+NED/fcgroningen,2026,17,1,ND,1,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+NED/fctwente,2026,16,1,6,1,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+NED/fcutrecht,2026,17,2,ND,2,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+NED/fcvolendam,2026,ND,ND,ND,ND,ND,ND
+NED/feyenoord,2026,17,1,6,1,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+NED/fortunasittard,2026,17,2,ND,2,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+NED/goaheadeagles,2026,17,2,ND,2,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+NED/heracles,2026,ND,ND,ND,ND,ND,ND
+NED/nacbreda,2026,ND,ND,ND,ND,ND,ND
+NED/necnijmegen,2026,17,1,6,1,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+NED/peczwolle,2026,17,1,ND,1,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+NED/psv,2026,17,1,6,1,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+NED/sccambuur,2026,17,2,ND,2,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+NED/scheerenveen,2026,17,2,ND,2,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+NED/spartarotterdam,2026,16,1,ND,1,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+NED/telstar,2026,17,1,ND,1,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+NED/vitesse,2026,ND,ND,ND,ND,ND,ND
+NED/waalwijk,2026,ND,ND,ND,ND,ND,ND
+NED/willemii,2026,17,2,ND,2,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+POR/academico,2026,15,1,ND,1,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+POR/avs,2026,ND,ND,ND,ND,ND,ND
+POR/boavista,2026,ND,ND,ND,ND,ND,ND
+POR/casapiaac,2026,15,2,ND,2,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+POR/cdnacional,2026,15,1,ND,1,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+POR/chaves,2026,ND,ND,ND,ND,ND,ND
+POR/estorilpraia,2026,14,2,ND,2,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+POR/estrelaamadora,2026,15,2,ND,2,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+POR/farense,2026,ND,ND,ND,ND,ND,ND
+POR/fcalverca,2026,15,1,ND,1,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+POR/fcarouca,2026,15,2,ND,2,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+POR/fcfamalicao,2026,15,1,ND,1,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+POR/fcporto,2026,15,2,6,2,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+POR/gilvicentefc,2026,15,2,ND,2,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+POR/maritimom,2026,14,3,ND,3,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+POR/moreirensefc,2026,15,1,ND,1,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+POR/portimonense,2026,ND,ND,ND,ND,ND,ND
+POR/rioavefc,2026,15,2,ND,2,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+POR/santaclara,2026,15,1,ND,1,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+POR/scbraga,2026,15,1,6,1,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+POR/slbenfica,2026,15,2,6,2,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+POR/sportingcp,2026,15,2,6,2,6,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+POR/vitoriasc,2026,15,2,ND,2,ND,"Open Matchday y actas locales, investigación no comercial / Open Matchday, investigación no comercial"
+POR/vizela,2026,ND,ND,ND,ND,ND,ND
+TUR/adanademirspor,2026,ND,ND,ND,ND,ND,ND
+TUR/alanyaspor,2026,16,ND,ND,ND,ND,"Open Matchday y actas locales, investigación no comercial"
+TUR/amedspor,2026,16,ND,ND,ND,ND,"Open Matchday y actas locales, investigación no comercial"
+TUR/antalyaspor,2026,ND,ND,ND,ND,ND,ND
+TUR/besiktas,2026,16,ND,6,ND,6,"Open Matchday y actas locales, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+TUR/bodrumfk,2026,ND,ND,ND,ND,ND,ND
+TUR/caykurrizespor,2026,16,ND,ND,ND,ND,"Open Matchday y actas locales, investigación no comercial"
+TUR/corum,2026,16,ND,ND,ND,ND,"Open Matchday y actas locales, investigación no comercial"
+TUR/erzurumspor,2026,16,ND,ND,ND,ND,"Open Matchday y actas locales, investigación no comercial"
+TUR/eyupspor,2026,16,ND,ND,ND,ND,"Open Matchday y actas locales, investigación no comercial"
+TUR/fatihkaragumruk,2026,ND,ND,ND,ND,ND,ND
+TUR/fenerbahce,2026,16,ND,6,ND,6,"Open Matchday y actas locales, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+TUR/galatasaray,2026,16,ND,6,ND,6,"Open Matchday y actas locales, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
+TUR/gaziantep,2026,16,ND,ND,ND,ND,"Open Matchday y actas locales, investigación no comercial"
+TUR/genclerbirligi,2026,16,ND,ND,ND,ND,"Open Matchday y actas locales, investigación no comercial"
+TUR/goztepe,2026,16,ND,ND,ND,ND,"Open Matchday y actas locales, investigación no comercial"
+TUR/hatayspor,2026,ND,ND,ND,ND,ND,ND
+TUR/istanbulbasaksehir,2026,16,ND,ND,ND,ND,"Open Matchday y actas locales, investigación no comercial"
+TUR/istanbulsporas,2026,ND,ND,ND,ND,ND,ND
+TUR/kasimpasa,2026,16,ND,ND,ND,ND,"Open Matchday y actas locales, investigación no comercial"
+TUR/kayserispor,2026,ND,ND,ND,ND,ND,ND
+TUR/kocaelispor,2026,16,ND,ND,ND,ND,"Open Matchday y actas locales, investigación no comercial"
+TUR/konyaspor,2026,16,ND,ND,ND,ND,"Open Matchday y actas locales, investigación no comercial"
+TUR/mkeankaragucu,2026,ND,ND,ND,ND,ND,ND
+TUR/pendikspor,2026,ND,ND,ND,ND,ND,ND
+TUR/samsunspor,2026,16,ND,ND,ND,ND,"Open Matchday y actas locales, investigación no comercial"
+TUR/sivasspor,2026,ND,ND,ND,ND,ND,ND
+TUR/trabzonspor,2026,16,ND,6,ND,6,"Open Matchday y actas locales, investigación no comercial / Panel internacional del proyecto, solo análisis interno"
