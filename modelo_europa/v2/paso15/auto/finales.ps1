@@ -27,4 +27,14 @@ $env:OPENBLAS_NUM_THREADS = '1'
 $env:PYTHONUTF8 = '1'
 & $python -B -m modelo_europa.v2.paso15.diario --vigilar
 & $python -B -m modelo_europa.v2.paso15.finales_panel
-exit $LASTEXITCODE
+$panelStatus = $LASTEXITCODE
+$eight = Join-Path $root 'modelo_europa\v2\paso15\privado\x73c'
+if ((Test-Path -LiteralPath (Join-Path $eight 'control_estadistico.json')) -and
+    !(Test-Path -LiteralPath (Join-Path $eight 'primeros_ocho\notificado.json'))) {
+    & $python -B -m modelo_europa.v2.paso15.x73c.ocho
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+}
+if ($panelStatus -eq 0) {
+    & (Join-Path $PSScriptRoot 'lectura_panel.ps1')
+}
+exit $panelStatus
