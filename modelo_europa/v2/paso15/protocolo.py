@@ -7,15 +7,16 @@ from . import registro as r, politica as pol, puntuacion as met
 DOC=r.HERE/'experimentos.md'
 LOG=r.REG.with_name('experimentos.jsonl')
 ORDER='ABCDE'
+PLACES=['R1.1','M1','X7.3-C1']
 def state(events):
     return {x['id']:x['estado'] for x in events if 'estado' in x}
 
 def reserved():
-    # La ampliación es exclusiva de C1. Las otras tres plazas siguen reservadas.
+    # La tercera plaza corresponde a C1. X5.1 conserva únicamente el historial.
     return (r.REG.parent/'x73c'/'reserva.json').is_file()
 
 def authorize(name,events,statements=0):
-    if reserved():raise ValueError('Cuatro plazas reservadas para R1.1, M1, X5.1 y X7.3-C1')
+    if reserved():raise ValueError('Tres plazas reservadas para R1.1, M1 y X7.3-C1')
     if name not in list(ORDER):raise ValueError('Hipótesis no registrada')
     history=state(events)
     if name in history:raise ValueError('Experimento ya registrado')
@@ -76,7 +77,7 @@ def process(tmp,rows,final,excluded,report):
     bases=r.wide(rows);prices=pol.index(rows);new=[]
     now=r.now()
     if reserved():
-        report['plazas']=['R1.1','M1','X5.1','X7.3-C1']
+        report['plazas']=PLACES.copy()
     if 'A' not in status and not reserved():
         eligible=[]
         for k,y in final.items():
@@ -111,6 +112,6 @@ def process(tmp,rows,final,excluded,report):
                 x=proposal(b,prices[k],r.now())
                 if x:new.append(x)
     r.append(tmp/'retadores.jsonl',new)
-    report['protocolo']=state(events+new)
+    report['protocolo']=state(r.records(LOG)+events+new)
     report['avisos'].append('Retadores activos y resueltos en el protocolo: '+str(report['protocolo'] or 'ninguno')+'.')
     if report.get('filtroA'):report['avisos'].append(f"Filtro de mercado con {report['filtroA']['n']} de 100 resultados requeridos.")

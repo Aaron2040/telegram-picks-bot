@@ -10,18 +10,18 @@ from .informe import report
 
 HOME = r.REG.parent/'x73c'
 HERE = s.HERE.parent/'x73c'
-SLOTS = ['R1.1','M1','X5.1',VERSION]
+SLOTS = protocolo.PLACES.copy()
 LIMIT = 300
 
 
 def guard(states):
-    check(len(SLOTS) == len(set(SLOTS)) == 4 and
+    check(len(SLOTS) == len(set(SLOTS)) == 3 and
           not any(state=='retador' and k not in SLOTS for k,state in states.items()),
           'No hay plaza para otro retador')
 
 
 def fingerprint():
-    files = ['PROSPECTIVO.md','modelo.py','seguimiento.py','proyeccion.py','informe.py',
+    files = ['CRITERIO.md','PROSPECTIVO.md','modelo.py','seguimiento.py','proyeccion.py','informe.py',
              '../x73/especialistas.py','../x73/progresivo.py','../x73/ajuste.json']
     return {f:x5.digest((HERE/f).read_bytes().replace(b'\r\n',b'\n')) for f in files}
 
@@ -36,8 +36,31 @@ def enroll(home):
     if not path.exists():
         x5.write_once(path, snapshot)
     check(s.digest(path)==x5.proof(snapshot), 'Historial diferente')
-    x5.write_once(home/'reserva.json', dict(utc=r.iso(r.now()), cupo=4, plazas=SLOTS,
+    x5.write_once(home/'reserva.json', dict(utc=r.iso(r.now()), cupo=3, plazas=SLOTS,
                   version=VERSION, meta=LIMIT, codigo=fingerprint(), historia=s.digest(path)))
+
+
+def verify_registration(home, cfg):
+    check(cfg['meta']==LIMIT and cfg['version']==VERSION
+          and cfg['historia']==s.digest(home/'historia.json'), 'Reserva o historial modificados')
+    if cfg['cupo']==3:
+        check(cfg['plazas']==SLOTS and cfg['codigo']==fingerprint(), 'Receta distinta')
+        return
+    # La reserva inicial sigue intacta. Solo cambian control de plazas e informe.
+    event = read(home/'criterio.json')
+    amendment = read(home/'control_estadistico.json')
+    check(cfg['cupo']==4 and cfg['plazas']==['R1.1','M1','X5.1',VERSION]
+          and x5.proof(cfg)==event['reserva'] and event['cupo']==3 and event['plazas']==SLOTS
+          and event['documento']==fingerprint()['CRITERIO.md']
+          and amendment['criterio']==x5.proof(event)
+          and r.parse(event['utc'])<r.parse(event['primer_inicio'])
+          and r.parse(amendment['utc'])<r.parse(event['primer_inicio']), 'Enmienda incompatible')
+    check(set(amendment['codigo'])=={'seguimiento.py','informe.py'}
+          and (cfg['codigo'] | amendment['codigo'] | {'CRITERIO.md':event['documento']})==fingerprint(),
+          'Receta o control modificados')
+    check(set(event['lotes_c1']) <= {p.stem for p in (home/'lotes').glob('*.json')}
+          and event['lotes_x5']==sorted(p.stem for p in x5.BOOK.glob('*.json')),
+          'Falta un lote o se reanudó X5.1')
 
 
 def audit(home):
@@ -145,13 +168,18 @@ def run(home=HOME, register=False, dry=False):
         guard(protocolo.state(r.records(protocolo.LOG)+protocolo.history()))
         reserve = home/'reserva.json'
         if register and not reserve.exists():
+            check(protocolo.state(r.records(protocolo.LOG)).get('X5.1')=='pausado'
+                  and protocolo.state(r.records(protocolo.LOG)).get(VERSION)=='retador',
+                  'Falta la autorización de plazas en el registro')
             enroll(home)
         if not reserve.exists() and not dry:
             return
         if reserve.exists():
             cfg = read(reserve)
-            check(cfg['plazas']==SLOTS and cfg['meta']==LIMIT and cfg['codigo']==fingerprint()
-                  and cfg['historia']==s.digest(home/'historia.json'), 'Reserva o receta modificada')
+            verify_registration(home,cfg)
+            states = protocolo.state(r.records(protocolo.LOG)+protocolo.history())
+            check(states.get('X5.1')=='pausado' and states.get(VERSION)=='retador',
+                  'Revisar las plazas antes de sellar')
         existing = audit(home)
         now = r.now()
         missing = Counter()
