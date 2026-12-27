@@ -1,0 +1,14 @@
+{
+  "n": 3208,
+  "fechas": 208,
+  "theta": 0.15973507248222457,
+  "sigma_ataque": 0.00822976686542241,
+  "sigma_defensa": 0.008510386170521297,
+  "huella_muestra": "e0d388745474a2fc9e954c6c8172d417ae631df26da362773950145fb5e8dfcb",
+  "huellas": {
+    "experimentos.md": "9e74e5203ab08c592a8526e1b63e499460a6f74996394b9d808beecbd296f199",
+    "modelo.py": "c41b50be97675dfc908babc97cc5e829881fc2f9b76adaf5104b43929647d6ba",
+    "ajustar.py": "4726b2773bbf2137414ec8f84d542e9209c5b99a29bc9a957783aede24636508"
+  },
+  "utc": "2026-12-27T02:00:56.140926+00:00"
+}
