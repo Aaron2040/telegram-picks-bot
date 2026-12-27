@@ -718,63 +718,7 @@ function forecast(){
  const [a,b]=[...game.probabilidad].sort((u,v)=>v-u);
  $('score').textContent='';$('subtitle').textContent=a-b<.01?'Pronóstico muy parejo':(selection()==='Empate'?'El empate es el resultado más probable':selection()+' tiene mayor probabilidad de ganar');
 }
-function sealedView(){
- const area=$('sealed');
- area.hidden=!game.sellados;
- area.replaceChildren();
- if(area.hidden)return;
- const models=Object.entries(game.sellados);
- const [a,b]=game.real.map(v=>v[0]);
- const sign=a>b?0:a===b?1:2;
- const labels=['1','X','2'];
- const result=a+'–'+b;
- const header=node('div',null,'sealed-head');
- header.append(node('strong','Pronósticos sellados'),node('b','Final  '+result));
- area.append(header,node('div',game.local+'  /  '+game.visita,'sealed-match'));
- const row=(box,values,kind='td')=>{
-   const tr=node('tr');
-   values.forEach(x=>{const cell=node(kind);cell.append(x);tr.append(cell)});
-   box.append(tr);
- };
- const outcome=node('table');
- row(outcome,['Modelo','1X2','Principal','Top 3'],'th');
- const badge=(text,hit)=>node('span',text,hit?'sealed-hit':'');
- for(const [name,m] of models){
-   const pick=m.probabilidad.indexOf(Math.max(...m.probabilidad));
-   const scores=m.top.map(p=>p.join('–'));
-   const label=node('b',name);
-   label.append(node('small',m.utc.slice(8,10)+'/'+m.utc.slice(5,7)+' '+m.utc.slice(11,16)));
-   const market=node('div');
-   market.append(badge(labels[pick],pick===sign),node('small',pct(m.probabilidad[pick])));
-   const trio=node('div',null,'sealed-top');
-   trio.append(...scores.map(s=>badge(s,s===result)));
-   row(outcome,[label,market,badge(scores[0],scores[0]===result),trio]);
- }
- area.append(outcome,node('small','Hora UTC de emisión. El verde indica un acierto.','sealed-note'));
- const tabs=node('div',null,'sealed-teams'), table=node('table');
- const select=i=>{
-   [...tabs.children].forEach((btn,k)=>btn.setAttribute('aria-pressed',String(i===k)));
-   table.replaceChildren();
-   row(table,['Estadística','V2','Híbrido J2','Real'],'th');
-   stats.forEach((name,k)=>{
-      const real=game.real[i][k];
-      const predicted=models.map(([,m])=>{
-        const v=m.estimacion[i][k];
-        const span=badge(Number.isFinite(v)?String(Math.round(v)):'—',hitCount(v,real));
-        if(Number.isFinite(v))span.title='Media sellada '+fmt(v);
-        return span;
-      });
-      row(table,[statLabel(k),...predicted,node('b',Number.isFinite(real)?real:'—')]);
-   });
- };
- [game.local,game.visita].forEach((name,i)=>{
-    const button=node('button',name);button.type='button';button.onclick=()=>select(i);tabs.append(button);
- });
- area.append(tabs,table);
- select(0);
-}
 function results(){
- sealedView();
  const [a,b]=game.real.map(v=>v[0]);
  $('verdict').hidden=!!game.sinPrevia;
  if(game.sinPrevia){
