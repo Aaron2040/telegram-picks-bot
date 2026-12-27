@@ -1,0 +1,16 @@
+{
+  "version": "X7.3-C1",
+  "utc": "2026-12-27T02:59:30.867934+00:00",
+  "referencia_x73": "c2e5db340ee9688f13e411f07a7b6847a22c4c7f39996efb5ac236472f522d12",
+  "archivo_v2": "d5d3c0c4d168cfcb0738ddfbc8d4f43678bdd5097048be2820130ff7edb37811",
+  "previsiones_privadas": "0013739291b3d0680d9150b349ca804ae36d50415466ff7a4e6f498515a39cef",
+  "limite_paradas_equipos": 48,
+  "aciertos_x73_completo": 3936,
+  "huellas": {
+    "experimentos.md": "14fdc7fee669a0ea3c120ce221d0022087cdd90ec0de9fc2453be65aceae0441",
+    "comparar.py": "5052d24500731d2714628ad0fd87bf469ccbb5b559d793307b5e43217c4c3ac7",
+    "modelo.py": "100ecc11bfb4a0663c15375cdab17ab8dbdba812e1571f23ccd33677501f5961",
+    "especialistas.csv": "2517e4d9d50513e2a3653feffc3d12011b738567ff928aa756702a23c6cd013a",
+    "comparacion.csv": "0d002e473a0f6e1571423045cb7901d4c60f6d1f529d7752b28c3f63c2afa3e1"
+  }
+}
