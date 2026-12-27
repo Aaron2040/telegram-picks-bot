@@ -90,6 +90,7 @@ def collect(save=True):
     batches=known()
     base,rivals=x5.paired()
     agenda=r.calendar()
+    finals=c.read(c.CACHE) if c.CACHE.exists() else {}
     quotes=x5.quotes()
     x5.audit(read(x5.SEAL))
     specials={g['id']:g for p in x5.BOOK.glob('*.json') for g in read(p)}
@@ -100,7 +101,13 @@ def collect(save=True):
         if key in batches:continue
         start=r.parse(b['inicio'])
         if start>now and not due(now,start):continue
-        if agenda.get(tuple(b['partido']))!=b['inicio']:
+        # Al entrar en el historial nacional desaparece del calendario de próximos.
+        # Solo conservar una fila previa al protocolo si su acta confirma el inicio.
+        scheduled=agenda.get(tuple(b['partido']))
+        final=finals.get(key)
+        archived=(scheduled is None and final and final.get('event') and
+                  r.parse(final['start'])==start and start<r.parse(final['checked'])<=now)
+        if scheduled!=b['inicio'] and not archived:
             print('Horario pendiente de validar',*b['partido'])
             continue
         q=quotes.get(tuple(b['partido']))

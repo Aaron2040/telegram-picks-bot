@@ -39,4 +39,8 @@ if (Test-Path -LiteralPath $reservation) {
     & $python -B -m modelo_europa.v2.paso15.x73c.seguimiento @mode
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
+if (!$Ensayo) {
+    & $python -B -m modelo_europa.v2.paso15.resumen_sellados
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+}
 exit $previous
