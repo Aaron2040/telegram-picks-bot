@@ -1,0 +1,1 @@
+"""Combinación experimental sin activación."""
