@@ -1,0 +1,9 @@
+{
+  "utc": "2026-12-27T02:51:59.185601+00:00",
+  "sha256": "0813703cade2471d90c62cfd80dad5c86a460cd376a585ad36ca82cc3981761b",
+  "huellas": {
+    "progresivo.py": "089af81a3a086acab5751883e8d5bba3b290b27a4d11ec918570414518366eb7",
+    "ajuste.json": "48e2206cfc910fa736fb138f2e437e6bb1b7e144a9b47ce92a4ce35b64d6ab28",
+    "cortes.csv": "8e03e8bda6721c2fd1866d050083c58e15c597e3ecd30ba786b3aac7ca651a13"
+  }
+}

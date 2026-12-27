@@ -1,0 +1,58 @@
+{
+  "utc": "2026-12-27T02:50:30.671054+00:00",
+  "lightgbm": "4.6.0",
+  "especialistas": {
+    "remates": {
+      "ajuste": 3055,
+      "calibracion": 3015,
+      "final": 6070,
+      "alpha": 0.06257689625119851,
+      "sha256": "867d71625d5e0c45f81f1bbe0d456488084cb7cd8ee573c50bab5a09a8b4e4b1",
+      "arboles": 70
+    },
+    "arco": {
+      "ajuste": 3055,
+      "calibracion": 3015,
+      "final": 6070,
+      "alpha": 0.03857777380658377,
+      "sha256": "fcec6e5e6698ecc818d13403dea211fc2b58019728e453c3bf7b5a4d641fb04d",
+      "arboles": 70
+    },
+    "corners": {
+      "ajuste": 3055,
+      "calibracion": 3015,
+      "final": 6070,
+      "alpha": 0.09990147200663634,
+      "sha256": "14fcfd27121e855cf747abdb932edc965d8a078c1ff2fda2761662b6400e05f8",
+      "arboles": 70
+    },
+    "faltas": {
+      "ajuste": 3055,
+      "calibracion": 3015,
+      "final": 6070,
+      "alpha": 0.010434596024785359,
+      "sha256": "18bcf108610f8e987309fdfee324a8d7c5e62c8ae9e2103d9ab1e5a305c5ad73",
+      "arboles": 70
+    },
+    "amarillas": {
+      "ajuste": 3055,
+      "calibracion": 3015,
+      "final": 6070,
+      "alpha": 0.0,
+      "sha256": "2c09728358ad936cf1f881a43369139f165e658a0993cd9b62565fd42d62caaa",
+      "arboles": 70
+    },
+    "posesion": {
+      "ajuste": 2676,
+      "calibracion": 2684,
+      "final": 5360,
+      "alpha": null,
+      "sha256": "e1b4fa3326912645c4ec617d13e8714fe702f00e452a9e71102585820569261e",
+      "arboles": 70
+    }
+  },
+  "huellas": {
+    "especialistas.py": "2682ce36ba3025913a19da285a28f1ed75dfb2fb32ee41a36a6ea5c6ecc9cb21",
+    "experimentos.md": "8bd0fe73314d621bfe9c1d793da8fcbf9ebbc18e68f35d6caf8ddfb0d68cae2c"
+  }
+}
