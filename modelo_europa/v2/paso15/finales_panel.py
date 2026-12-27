@@ -37,7 +37,7 @@ def roster(summary):
 
 
 def refresh(fixtures, old, now, get=espn.fetch):
-    # Solo los encuentros de la entrega activa que aún no tienen acta nacional.
+    # Incluye partidos retirados de próximos que aún esperan el acta nacional.
     groups = defaultdict(list)
     cache, errors = {}, []
     for key, (league, start, home, away) in fixtures.items():
@@ -97,14 +97,63 @@ def refresh(fixtures, old, now, get=espn.fetch):
     return cache, errors
 
 
+def missing_cards(source, season, bases, now, old):
+    """Recupera solo fichas anteriores a la retirada del calendario de próximos."""
+    present = {r.gid(g) for g in season['games'] + season.get('historial', [])}
+    schedule = r.calendar()
+    wanted = set()
+    for key, b in bases.items():
+        if key in present or r.parse(b['inicio']) + timedelta(minutes=95) > now:
+            continue
+        planned = schedule.get(tuple(b['partido']))
+        if (planned and r.parse(planned) != r.parse(b['inicio'])) or r.parse(b['emitido']) >= r.parse(b['inicio']):
+            continue
+        wanted.add(key)
+    cards = {}
+    def take(g):
+        key = r.gid(g)
+        if key not in wanted or g.get('real') is not None:
+            return False
+        b = bases[key]
+        planned = g.get('hibrido', {}).get('previaXI', {}).get('inicio')
+        if tuple(b['partido']) != r.ident(g) or (planned and r.parse(planned) != r.parse(b['inicio'])):
+            return False
+        cards[key] = g
+        wanted.remove(key)
+        return True
+
+    for g in old.get('recuperados', {}).values():
+        take(g)
+    for previous in reversed(r.lotes()):
+        if not wanted:
+            break
+        if previous >= source or not (previous/'actualizacion.json').is_file():
+            continue
+        snapshot = espn.read(previous/'temporada_2627.json')
+        if snapshot['season'] != season['season']:
+            continue
+        recovered = [g for g in snapshot['games'] if take(g)]
+        if recovered and (previous/'v2.json').is_file():
+            extras = {r.gid(e): e for e in espn.read(previous/'v2.json')['extras'].values()}
+            for g in recovered:
+                extra = extras.get(r.gid(g), {})
+                for field in ('posesion','bandas'):
+                    if extra.get(field):
+                        g[field] = dict(extra[field], real=None)
+    return cards
+
+
 def main():
     with r.lock(STORE):
         now = r.now()
         source = r.entrega()
         if not source:
             raise ValueError('Falta la entrega nacional')
-        games = espn.read(source / 'temporada_2627.json')['games']
+        season = espn.read(source / 'temporada_2627.json')
         bases = r.wide(r.records())
+        old = espn.read(STORE) if STORE.exists() else {}
+        recovered = missing_cards(source, season, bases, now, old)
+        games = season['games'] + list(recovered.values())
         fixtures = {}
         for g in games:
             if g.get('real') is not None:
@@ -121,12 +170,17 @@ def main():
             if b and (r.parse(b['inicio']) != start or r.parse(b['emitido']) >= start):
                 continue
             fixtures[key] = (g['liga'], start, g['local'], g['visita'])
-        old = espn.read(STORE) if STORE.exists() else {}
-        rows, issues = refresh(fixtures, old.get('rows', {}), now)
+        prior = dict(old.get('rows', {}))
+        # La tarea horaria también valida actas ESPN. Mantenerlas si la consulta falla.
+        if espn.CACHE.exists():
+            for key, row in espn.read(espn.CACHE).items():
+                if key in fixtures and key not in prior and r.parse(row['start']) == fixtures[key][1]:
+                    prior[key] = dict(row, players=[])
+        rows, issues = refresh(fixtures, prior, now)
         if r.entrega() != source:
             raise RuntimeError('Cambió la entrega, reintentar')
-        if rows != old.get('rows') or source.name != old.get('base'):
-            doc = dict(base=source.name, utc=r.iso(r.now()), rows=rows)
+        if rows != old.get('rows') or source.name != old.get('base') or recovered != old.get('recuperados', {}):
+            doc = dict(base=source.name, utc=r.iso(r.now()), rows=rows, recuperados=recovered)
             espn.atomic(STORE, json.dumps(doc, ensure_ascii=False, allow_nan=False, separators=(',', ':')))
         status = f'{r.iso(r.now())} finales={len(rows)} incidencias={len(issues)} {issues[:8]}'
         print(status)

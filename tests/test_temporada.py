@@ -66,7 +66,21 @@ class TestTemporada(unittest.TestCase):
         rep=data['validacionMovil']
         total=rep['temporada']
         played=[g for g in data['games']+data['calendario'] if g['real'] and g['jornada']>=2]
-        self.assertEqual(total['n'],len(played))
+        import json
+        extras={g['key'] for g in played if g.get('finalESPN')}
+        pending={g['key'] for g in json.loads(lab.snapshot().read_bytes())['games'] if g['real'] is None}
+        # Un partido puede haber salido de programados antes de entrar al historial.
+        if extras - pending:
+            seals=lab.registro.wide(lab.registro.records())
+            for g in played:
+                if g['key'] not in extras - pending:continue
+                b=seals[lab.registro.gid(g)]
+                self.assertEqual(tuple(b['partido']),lab.registro.ident(g))
+                self.assertLess(lab.registro.parse(b['emitido']),lab.registro.parse(b['inicio']))
+                self.assertEqual(g['v2']['probabilidad'],b['V2_cal']['probabilidad'])
+                self.assertEqual(g['v2']['estimacion'],b['V2']['estimacion'])
+                self.assertTrue(g['finalESPN'])
+        self.assertEqual(total['n']+len(extras),len(played))
         self.assertEqual(total['n'],sum(x['n'] for x in rep['ligas'].values()))
         self.assertEqual(total['top3'],sum(x['top3'] for x in rep['jornadas'].values()))
         target=next(g for g in data['calendario'] if g['jornada']==2)

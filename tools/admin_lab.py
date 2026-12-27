@@ -74,6 +74,7 @@ def refresh_if_due(path):
 @lru_cache(maxsize=1)
 def archive(path,stamp):
     data=json.loads(path.read_text(encoding='utf8'))
+    espn = lab_finales.restore(data) if isinstance(stamp,tuple) and len(stamp)>2 and stamp[2] else None
     players={g['key']:g.pop('players') for g in data['games']}
     for g in data['games']:
         players['cards:'+g['key']]=g.pop('fichas',[])
@@ -118,8 +119,8 @@ def archive(path,stamp):
         for item in lookup.values():
             if 'jornada' in item and 'liga' in item and 'local' in item and registro.gid(item) in frozen:
                 item['priceKey']=item['key']
-    if isinstance(stamp,tuple) and len(stamp)>2 and stamp[2]:
-        lab_finales.attach(data, players)
+    if espn is not None:
+        lab_finales.attach(data, players, espn)
         data['count']=len(index)+sum(g.get('real') is not None for g in data['games'])
     lab_finales.attach_sealed(data['games']+[lookup[g['key']] for g in index])
     data['calendario']=index

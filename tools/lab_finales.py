@@ -40,10 +40,34 @@ def attach_players(cards, roster):
             fields[1] = value
 
 
-def attach(data, players):
+def restore(data):
+    """Solo restituir fichas con acta completa. La fila nacional tiene prioridad."""
     try:
         cache = json.loads(CACHE.read_bytes())
     except (OSError, ValueError):
+        return {}
+    present = {r.gid(g) for g in data['games'] + data.get('historial', [])}
+    keys = {g['key'] for g in data['games'] + data.get('historial', [])}
+    for identity, g in cache.get('recuperados', {}).items():
+        row = cache['rows'].get(identity)
+        if not row or identity in present or g['key'] in keys or identity != r.gid(g):
+            continue
+        planned = g.get('hibrido', {}).get('previaXI', {}).get('inicio')
+        start = r.parse(row['start'])
+        if start >= r.now() or (planned and start != r.parse(planned)):
+            continue
+        data['games'].append(g)
+        keys.add(g['key'])
+    return cache
+
+
+def attach(data, players, cache=None):
+    if cache is None:
+        try:
+            cache = json.loads(CACHE.read_bytes())
+        except (OSError, ValueError):
+            return
+    if not cache:
         return
     for g in data['games']:
         if g.get('real') is not None:
