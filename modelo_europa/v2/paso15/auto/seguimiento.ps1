@@ -31,4 +31,12 @@ $env:PATH = (Join-Path $env:ProgramFiles 'Git\cmd') + ';' + $env:PATH
 $mode = @()
 if ($Ensayo) { $mode += '--ensayo' }
 & $python -B -m modelo_europa.v2.paso15.publicar_sellados @mode
-exit $LASTEXITCODE
+$previous = $LASTEXITCODE
+$reservation = Join-Path $root 'modelo_europa\v2\paso15\privado\x73c\reserva.json'
+if (Test-Path -LiteralPath $reservation) {
+    $lib = Join-Path $root 'modelo_europa\v2\paso15\privado\control-x73\lib'
+    $env:PYTHONPATH = $lib + ';' + $env:PYTHONPATH
+    & $python -B -m modelo_europa.v2.paso15.x73c.seguimiento @mode
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+}
+exit $previous

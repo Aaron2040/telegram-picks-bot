@@ -10,7 +10,12 @@ ORDER='ABCDE'
 def state(events):
     return {x['id']:x['estado'] for x in events if 'estado' in x}
 
+def reserved():
+    # La ampliación es exclusiva de C1. Las otras tres plazas siguen reservadas.
+    return (r.REG.parent/'x73c'/'reserva.json').is_file()
+
 def authorize(name,events,statements=0):
+    if reserved():raise ValueError('Cuatro plazas reservadas para R1.1, M1, X5.1 y X7.3-C1')
     if name not in list(ORDER):raise ValueError('Hipótesis no registrada')
     history=state(events)
     if name in history:raise ValueError('Experimento ya registrado')
@@ -70,7 +75,9 @@ def process(tmp,rows,final,excluded,report):
     status=state(events)
     bases=r.wide(rows);prices=pol.index(rows);new=[]
     now=r.now()
-    if 'A' not in status:
+    if reserved():
+        report['plazas']=['R1.1','M1','X5.1','X7.3-C1']
+    if 'A' not in status and not reserved():
         eligible=[]
         for k,y in final.items():
             b=bases[k]
