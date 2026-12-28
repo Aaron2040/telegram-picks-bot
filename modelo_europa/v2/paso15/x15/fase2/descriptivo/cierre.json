@@ -1,0 +1,52 @@
+{
+  "temporada": "2026/27",
+  "inicio": "2026-12-28T23:11:12.443683+00:00",
+  "cierre_decisiones_principales": "2026-12-28T23:11:12.817379+00:00",
+  "fin": "2026-12-28T23:11:15.122382+00:00",
+  "codigo": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evaluar.py": "6c0a8f520f85e507ca0e73dd43b021faadb6eb5fb7d07545328628bad0029177",
+    "fuentes.csv": "90567ca91981ca9f82166546dcc3370502d037b58087e0027002ad8fa4dd5b89",
+    "informe.py": "7e24437f58dec3ec986af27b9c785896a0ca29d00a27a9f0f6a23b8b8f39f502",
+    "instantanea.py": "5b9274b8de54370984b83c47898f10b233b22e2ec4523ceda7c852dc5e28d1a8",
+    "inventario.py": "a10df3c8a83a90fdfdfb36850dd12213b9a9319dbcec2089da99fe96149eac3f",
+    "metricas.py": "091428413000ab0c88a6f0597977f81054474e1ef8e522065cf002dd22ca8355",
+    "previas.py": "c3be8e20dcb00cda11b838c6bd1376793464c784d432cea5cc2910eba7c18ff3",
+    "PROTOCOLO.md": "89e4452e49bbf84f19d604d524d568533e32344790b0f436a558fba6245b4c4b",
+    "test_inventario.py": "f9eaf44e0db789ab0e071933b9f21a9c2d08460681066c9371c01bb72a98d13d",
+    "test_papel.py": "da24c4f0ef8dd4209764f99a4db9126568402f685143f0cf8a4751a35a421b6f"
+  },
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "eleccion": {
+    "R1": [
+      "1X2",
+      5
+    ],
+    "R2": null
+  },
+  "confirmacion": {},
+  "partidos": 1410,
+  "finales": 1410,
+  "decisiones": {
+    "R1_1X2_5_avg_prop_propio": "01a51a557b2fcfbd67a0cd39e16f464627ccdc51b0828bd077de3ab6c9e7b3fb",
+    "R3_1X2_2_avg_prop_propio": "8ccd38d56882c02b3e0e68bcbba684ca4f2b1c0f20de578a058fabe4dda8ec32",
+    "R3_1X2_2_avg_shin_propio": "8ccd38d56882c02b3e0e68bcbba684ca4f2b1c0f20de578a058fabe4dda8ec32",
+    "R3_1X2_5_avg_prop_propio": "e57f551031eb65301dd9dfcc62a932ea797630781bb3a85117c4f705035e1504",
+    "R3_1X2_5_avg_shin_propio": "e57f551031eb65301dd9dfcc62a932ea797630781bb3a85117c4f705035e1504",
+    "R3_1X2_8_avg_prop_propio": "0b8405166aa39445bc5695e97e7bd17815c56d3d3900243c4917f36641c068e0",
+    "R3_1X2_8_avg_shin_propio": "0b8405166aa39445bc5695e97e7bd17815c56d3d3900243c4917f36641c068e0"
+  },
+  "tablas": {
+    "calibracion.csv": "99ac689a68504e720874d13e42a94dfe6e9356466cc4934a780c6867f0cdfc88",
+    "global.csv": "747fe4fadf20bdad167ab57c3fb29021ba422f58deedb9322f06ef6a4015da4b",
+    "medidas.csv": "f41b47ac2164a0d0a6b7b6a30cacdab2df9eafbc352c9fd473cca9a62ac7adc5"
+  },
+  "r3": {
+    "archivados": 1320,
+    "vinculados": 1319,
+    "sin_previa": 96,
+    "fecha_discrepante": 1,
+    "posteriores_con_cuotas": 0
+  }
+}

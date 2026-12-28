@@ -1,0 +1,50 @@
+{
+  "temporada": "2025/26",
+  "inicio": "2026-12-28T23:10:47.471825+00:00",
+  "cierre_decisiones_principales": "2026-12-28T23:10:49.138104+00:00",
+  "fin": "2026-12-28T23:10:55.828757+00:00",
+  "codigo": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evaluar.py": "6c0a8f520f85e507ca0e73dd43b021faadb6eb5fb7d07545328628bad0029177",
+    "fuentes.csv": "90567ca91981ca9f82166546dcc3370502d037b58087e0027002ad8fa4dd5b89",
+    "informe.py": "7e24437f58dec3ec986af27b9c785896a0ca29d00a27a9f0f6a23b8b8f39f502",
+    "instantanea.py": "5b9274b8de54370984b83c47898f10b233b22e2ec4523ceda7c852dc5e28d1a8",
+    "inventario.py": "a10df3c8a83a90fdfdfb36850dd12213b9a9319dbcec2089da99fe96149eac3f",
+    "metricas.py": "091428413000ab0c88a6f0597977f81054474e1ef8e522065cf002dd22ca8355",
+    "previas.py": "c3be8e20dcb00cda11b838c6bd1376793464c784d432cea5cc2910eba7c18ff3",
+    "PROTOCOLO.md": "89e4452e49bbf84f19d604d524d568533e32344790b0f436a558fba6245b4c4b",
+    "test_inventario.py": "f9eaf44e0db789ab0e071933b9f21a9c2d08460681066c9371c01bb72a98d13d",
+    "test_papel.py": "da24c4f0ef8dd4209764f99a4db9126568402f685143f0cf8a4751a35a421b6f"
+  },
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "eleccion": {
+    "R1": [
+      "1X2",
+      5
+    ],
+    "R2": null
+  },
+  "confirmacion": {
+    "R1": "no pasa",
+    "R2": "inevaluable"
+  },
+  "partidos": 3173,
+  "finales": 3173,
+  "decisiones": {
+    "R1_1X2_5_avg_prop_propio": "ccce07601f0d28abda17a78be5ee1b602e2a08998e041157a7a514412b0e52e9",
+    "R1_1X2_5_avg_prop_comun": "ec3cd608dc734ae423cc62e1db4e36d35f89bf067ef1d5ca547729f90e389178",
+    "R1_1X2_5_avg_shin_propio": "39d20fd80dff336634b061aee9cb0103df5b759f8ecf6d98c23621be2f71dce4",
+    "R1_1X2_5_avg_shin_comun": "914cfbb94df0b721de19a8c3fd345df19c3af3843a99d20092ad01922afcfdb3",
+    "R1_1X2_5_cesta_prop_propio": "cda499b594e87fad265c4a151725d430bbaca59bd5d34f464612456903c36309",
+    "R1_1X2_5_cesta_prop_comun": "0ae0d231589a3689d1c278d6a67d2b6e9a85f55482c507321ed648f2414f4cea",
+    "R1_1X2_5_cesta_shin_propio": "76a1ed088b3bc04642b4091d0e57731384c0610da72623137458db307de6d2f4",
+    "R1_1X2_5_cesta_shin_comun": "76734be04f77281a4748f3af01c72a87e7db8b2f5321972521438461a6ce1ed6"
+  },
+  "tablas": {
+    "calibracion.csv": "7d71de7ae560ae98fca73fd791997869f43d8fd63c58847f065cf965e71bddc2",
+    "cestas.csv": "d72aec4bcbde06c2005f59766c9af0b23edf7dd1fcf5171d796af4dfe97e38a6",
+    "global.csv": "d91559b079941b01f296d8f4f8ab478a31f69bc41de22d0a6325ab3098fb3e4a",
+    "medidas.csv": "4c5fd86801df72043a1636a4869868254e9a638434d5223798361e081ebf9c38"
+  }
+}
