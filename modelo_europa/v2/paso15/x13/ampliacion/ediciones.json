@@ -1,0 +1,20 @@
+{
+  "soccer": "https://huggingface.co/datasets/eatpizzanot/soccer-dataset/tree/f0cbe86bee3f28cc4b803f735a5287968741c471",
+  "footy": "https://github.com/fm-devlab/11footy-dataset/releases/tag/11footy-2026-11-10",
+  "sha256": {
+    "england.premier-league.csv.zip": "1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f",
+    "european-cups.champions-league.csv.zip": "a811390286d590ef1ff3643861b441d9f70519f82a76f69b65a296419b6b3355",
+    "european-cups.conference-league.csv.zip": "0b0e455109ebcdeacf55010dfe0631a490f3ecc6ed4b948ef2ed3cb9f686eef5",
+    "european-cups.europa-league.csv.zip": "ae2045c472f7ac8e29d17719b8e36b84f02b458fa0f252e7028c32b44735105c",
+    "fixture_players.parquet": "a315191ffac285a11597758c859cd88b97ea8aba89374a8fb299ee754a2f76ad",
+    "fixture_players_stats_flat.parquet": "e112f61265639d4271b368c0908fa2d0e2b04084e9667deefcbf5c3f730779e6",
+    "fixtures.parquet": "7ba90661dbed29eb940daf5ea385c7d76d5751d16be86bd9063293a982abc7b7",
+    "france.ligue-1.csv.zip": "8b6560f4c91b97eadb9c7e84068e060520be0337c735826b1adf8789ef057281",
+    "germany.bundesliga.csv.zip": "e22ea9b5e6ad57adf9c1f2a578dec0522430e4c23f219a10840812b2a6efb70f",
+    "italy.serie-a.csv.zip": "58f473c1eba5bd7c291a6380dadd3aba8ae67a47d17b92828e6f9b5a3b50b0c6",
+    "leagues.parquet": "55c8e198650f5e2864fac85823196f6b5b45caf8342c1308e87e351098242c58",
+    "match_stats.parquet": "2fb85b14b4428e1a36efe6d651de4ca8f7a6169ecfa3edb9cda49cb5e58d97e9",
+    "spain.la-liga.csv.zip": "fec44a4ae8114758dbae3b8ab48ea3a935b4237fa49b76cb8416d304225ad190",
+    "teams.parquet": "5529282b37ad51437142dd7c6d32fb60bbbdd56953dc432e3b9247dca17a2fa5"
+  }
+}

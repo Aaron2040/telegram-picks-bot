@@ -1,0 +1,21 @@
+{
+  "prueba": 2025,
+  "semilla": 2627,
+  "remuestreos": 10000,
+  "predicciones": "53b6662d8e04178eceaf37b576e57c52c1d6b4602d91cae4f2298611159d5b56",
+  "archivos": {
+    "cobertura.csv": "e98e0ebbea1fc4e97d739b4c2dfee6d490d475602ad4d94d6766de68360e0ddf",
+    "control.csv": "5c3fc206ae35976ea7c1d2fb0d89d4763ee021d5807485d48a7931b46f15a302",
+    "ediciones.py": "4bcfe42b8c19e84908f1822ab6f62146023f1f65f9f24c443483994eff868706",
+    "enlace.py": "cf6e9940177a4ff3c6d98cd610ba9b4855065458074bd17ea5f011aee6c48579",
+    "entrenamiento.csv": "a8845d062a9b21cf78e40e8409cdd6d44a982879e496008a45932ecacc827b4c",
+    "entrenar.py": "d56f09d306c057ef4f67061d9c2bba4f14204042947fd1f0607a5d67e256f466",
+    "fuentes.py": "1eb6da75b5c9b30019fcc329eed188de680de1477cd4fe32b0e1a6bfe8e8b502",
+    "medir.py": "fe1effb5fce2c510396cd6a9f7d6a0df6ab7e2e1d208351646d12f349d8a9283",
+    "PROTOCOLO.md": "12dd43fcd169874d2c6165558fcbcd2e057d8df9dd34ded317d07b3c7823e7c8",
+    "resultados.csv": "7a194bdcf551f560a4c671a554c5c8ab680e424271b46779d3c6070fe4e89f4c",
+    "resumen.csv": "275ae8ef322fb4be3d52532cc606c28e87222dea779c4a77edcfa45384ff05ca",
+    "test_ampliacion.py": "28e618d579eb3fe2b33a4c02de053b70fc8ae6d2d25402423cf266b2eead1dce",
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
