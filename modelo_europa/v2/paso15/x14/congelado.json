@@ -1,0 +1,21 @@
+{
+  "utc_muestra": "2026-12-28T20:57:40.252818Z",
+  "utc_cierre": "2026-12-28T20:57:47.136015Z",
+  "sha256": "a8879fb36d724a1535ce6f8702caaf07378ea973c221d02e52c4f0196be4cc9c",
+  "modelos": {
+    "faltas": "b35069cb469200a26379498a34dd2a9f33b71dc69482c2e0892dda1a06a3e40f",
+    "fueras": "f30bb569d3f24a74833efed039c0404bece4fd51646f3c5ee95128653b625c82",
+    "paradas": "15bc1e98a17589ca0c584eea25e4be4252eaf2c624da8ca9ff5df367071e895a",
+    "remates": "beceff01b93614626040dd8a2808fdeab3f0814bd95462b583a1b60b11960934",
+    "arco": "61f2f607de8e0233e10ce719a2166f655a2f0fc8b34ed78b26b4fa8871ef269d",
+    "corners": "546defcf99d1282c9d8edf92f751cfa4fa6d02c4f928ba7cf05e83b181337288"
+  },
+  "contexto": "8be79eddd732889a572c9c9ef8a57c50ae0f7c9ca5811c5928ce38a493b3ebc3",
+  "fuentes": {
+    "contexto.py": "8e9b958eefeb0059e97db6715e216b3977285c16570b1cf2a0eb130f24cc91d1",
+    "modelo.py": "0611cb240d90ce4783747a60abaef4503036f5c776030be9dbf3d720163088f1",
+    "PROTOCOLO.md": "d351eb9e6724092425758f5409ca1fae5364367eefbc332eae0959aee8740cfe"
+  },
+  "casos": 21,
+  "con_sello_x13": 0
+}
