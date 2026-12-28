@@ -1,0 +1,56 @@
+{
+  "eleccion": "644a83b1505edf2a830ad59cdfa5dd346bf929f6ce31cb5b16bc0406819a565c",
+  "protocolo": "d731f70185494b967197911fee5bd2f0eb78243c47540f6c3ba973c7f06e15b7",
+  "ficheros": {
+    "metricas_2025.csv": "52218bf05ac3d54f05a6cad925ed7f9788716be048b3bea37cc45cb9cad6a29f",
+    "calibracion_2025.csv": "1473ead2982cc2e63e02fa9dfeba82bc150704c5216e232449a8451dec051b5c",
+    "fuentes_2025.csv": "47d2b698147fac842680fedefe9a5dfd8a6a14e9f9d38e4b13f167b7a88088a1"
+  },
+  "decision": {
+    "poisson_1X2": {
+      "elegida": "C",
+      "pasa": false,
+      "motivo": "sin evidencia suficiente o menos aciertos"
+    },
+    "marcador": {
+      "elegida": "D",
+      "pasa": false,
+      "motivo": "sin evidencia suficiente o menos aciertos"
+    },
+    "X8B_1X2": {
+      "elegida": "C",
+      "pasa": false,
+      "motivo": "sin evidencia suficiente o menos aciertos"
+    },
+    "remates": {
+      "elegida": "B",
+      "pasa": false,
+      "motivo": "sin evidencia suficiente o menos aciertos"
+    },
+    "arco": {
+      "elegida": "B",
+      "pasa": false,
+      "motivo": "sin evidencia suficiente o menos aciertos"
+    },
+    "corners": {
+      "elegida": "B",
+      "pasa": false,
+      "motivo": "sin evidencia suficiente o menos aciertos"
+    },
+    "faltas": {
+      "elegida": "A",
+      "pasa": false,
+      "motivo": "se mantiene A"
+    },
+    "amarillas": {
+      "elegida": "A",
+      "pasa": false,
+      "motivo": "se mantiene A"
+    },
+    "posesion": {
+      "elegida": "A",
+      "pasa": false,
+      "motivo": "se mantiene A"
+    }
+  }
+}
