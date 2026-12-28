@@ -1,13 +1,13 @@
 # Seguimiento de pronósticos sellados · 2026/27
 
-Corte del 28/12/2026 a las 19:50 UTC. **20 partidos finalizados**. Bélgica (9), Premier League (10), Primeira Liga (1).
+Corte del 28/12/2026 a las 20:20 UTC. **21 partidos finalizados**. Bélgica (9), Premier League (10), Primeira Liga (2).
 
 ## Acumulado por modelo
 
 | Modelo | Partidos | 1X2 | Principal | Top 3 | Log loss 1X2 | RPS |
 |:--|--:|--:|--:|--:|--:|--:|
-| V2 | 20 | 10 (50,0 %) | 1 (5,0 %) | 6 (30,0 %) | 1,0717 | 0,2110 |
-| R1.1 | 20 | 10 (50,0 %) | 1 (5,0 %) | 6 (30,0 %) | 1,0717 | 0,2110 |
+| V2 | 21 | 11 (52,4 %) | 1 (4,8 %) | 6 (28,6 %) | 1,0408 | 0,2044 |
+| R1.1 | 21 | 11 (52,4 %) | 1 (4,8 %) | 6 (28,6 %) | 1,0408 | 0,2044 |
 | M1 | 10 | 6 (60,0 %) | 1 (10,0 %) | 4 (40,0 %) | 1,0498 | 0,2065 |
 | X5.1 | 10 | 5 (50,0 %) | 1 (10,0 %) | 4 (40,0 %) | 1,0645 | 0,2083 |
 
@@ -28,16 +28,16 @@ Cada celda muestra el error de la previsión sin redondear y, entre paréntesis,
 
 | Estadística | V2 | R1.1 | M1 | X5.1 |
 |:--|--:|--:|--:|--:|
-| Goles | 0,949 (40) | 0,939 (40) | 0,909 (20) | 0,914 (20) |
-| Remates | 3,967 (40) | — | — | 3,159 (20) |
-| Al arco | 1,837 (40) | — | — | 1,540 (20) |
-| Córners | 1,850 (40) | — | — | 2,004 (20) |
-| Faltas | 2,618 (40) | — | — | 2,376 (20) |
-| Amarillas | 0,926 (40) | — | — | 0,801 (20) |
-| Expulsiones | 0,150 (40) | — | — | 0,093 (20) |
-| Fueras de juego | 1,309 (40) | — | — | 1,216 (20) |
-| Bloqueados | 1,899 (40) | — | — | 1,722 (20) |
-| Paradas | 1,310 (40) | — | — | 1,267 (20) |
+| Goles | 0,929 (42) | 0,920 (42) | 0,909 (20) | 0,914 (20) |
+| Remates | 4,003 (42) | — | — | 3,159 (20) |
+| Al arco | 1,773 (42) | — | — | 1,540 (20) |
+| Córners | 1,827 (42) | — | — | 2,004 (20) |
+| Faltas | 2,574 (42) | — | — | 2,376 (20) |
+| Amarillas | 0,953 (42) | — | — | 0,801 (20) |
+| Expulsiones | 0,148 (42) | — | — | 0,093 (20) |
+| Fueras de juego | 1,294 (42) | — | — | 1,216 (20) |
+| Bloqueados | 1,970 (42) | — | — | 1,722 (20) |
+| Paradas | 1,297 (42) | — | — | 1,267 (20) |
 | Posesión (pp) | — | — | — | 6,945 (20) |
 | Saques de banda | — | — | — | — |
 
