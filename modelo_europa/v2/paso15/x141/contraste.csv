@@ -1,0 +1,5 @@
+medida,indicador,equipos_partido,rho_spearman
+presiones_por_100_pases,intensidad,68,0.6305362306680089
+altura_segundo,defensas,62,-0.29327369139534504
+largo,lineas,62,0.33985533706066123
+ancho,ancho_tiro,52,0.2889097583881158
