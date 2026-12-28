@@ -1,0 +1,37 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>X15 · Inventario de cuotas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5fa;color:#122540;font:15px system-ui}main{max-width:1050px;margin:auto;padding:28px 14px 50px}
+header{background:#0f2641;color:white;border-radius:20px;padding:26px}small{letter-spacing:2px;font-weight:700;color:#7be0c9}h1{margin:.3em 0;font-size:clamp(26px,4vw,40px);letter-spacing:-1px}p{line-height:1.5;margin:.6em 0}nav{display:flex;gap:14px;flex-wrap:wrap;margin:20px 0}label{flex:1;min-width:135px;font-weight:600}
+select{font:inherit;padding:10px;border-radius:10px;border:1px solid #cdd8e5;background:white;width:100%;margin-top:7px;color:#122540}
+section{overflow:auto;border-radius:14px;background:white;border:1px solid #e0e5ef}table{border-collapse:collapse;white-space:nowrap;width:100%;font-variant-numeric:tabular-nums}tr{border-bottom:1px solid #e7edf4}td,th{padding:11px;text-align:right}th{background:#e8eff6;font-size:13px}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:inherit}tr{background:white}thead tr{background:#e8eff6}tbody tr:last-child{font-weight:700;background:#e3f5ed}tr.miss{background:#fff1de}tr.active{background:#e1ecff}button{border:0;background:none;font:inherit;color:#164eac;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:0}h2{margin:25px 0 6px;font-size:20px}.note{color:#465a72;font-size:14px}a{color:#164eac}
+</style><main><header><small>X15 &nbsp; / &nbsp; FASE 0 &nbsp; / &nbsp; 28 DIC 2026</small><h1>Disponibilidad de cuotas</h1><p>Diez ligas europeas y tres mercados. Selecciona una liga para consultar la cobertura de cada casa.</p></header>
+<nav><label>Temporada<select id="s"><option>2024/25</option><option>2025/26</option><option>2026/27</option></select></label><label>Mercado<select id="m"><option>1X2</option><option value="OU25">Más / menos 2,5</option><option value="AH">Hándicap asiático</option></select></label></nav>
+<section id="global"></section><p class="note">«Ambas» requiere la misma serie en los dos momentos. «Comparables» exige además la misma línea. La columna bet365 + Avg exige el precio previo de bet365 y el promedio previo y final comparables.</p>
+<h2 id="title"></h2><p id="cut" class="note"></p><section id="detail"></section>
+<h2>Cómo interpretar los huecos</h2><p>Dinamarca solo publica cierre 1X2. Un cero en esta tabla indica que no se encontró una serie completa. Ningún precio ausente se reemplazó por cero.</p>
+<p>La casa para R2 es <b>bet365</b>, elegida por cobertura en 2024/25. El máximo publicado no garantiza la disponibilidad simultánea de los precios.</p>
+<p class="note">Football-Data recoge las previas los viernes para el fin de semana y los martes para partidos entre semana. No hay hora individual de captura. <a href="https://www.football-data.co.uk/matches.php">Horarios</a> · <a href="https://www.football-data.co.uk/notes.txt">Columnas</a> · <a href="https://www.football-data.co.uk/data.php">Cobertura y advertencia sobre Pinnacle</a></p>
+</main><script>
+const [data,books,dates,names]=__DATOS__;
+const el=id=>document.getElementById(id);let code='E0';
+function table(id,head,rows){
+ const target=el(id);target.replaceChildren();const t=document.createElement('table');target.append(t);
+ const header=t.createTHead().insertRow();head.forEach(h=>{let v=document.createElement('th');v.textContent=h;header.append(v)});
+ const body=t.createTBody();
+ rows.forEach(([vals,cls,c])=>{let r=body.insertRow();r.className=cls;
+ vals.forEach((v,i)=>{const td=r.insertCell();if(!i&&c){let b=document.createElement('button');b.textContent=v;b.onclick=()=>{code=c;draw()};td.append(b)}else td.textContent=v})})}
+function draw(){
+ let filter=r=>r.temporada===el('s').value&&r.mercado===el('m').value;
+ const list=data.filter(filter),keys=['partidos','previa','cierre','ambas','misma_linea','cambio_linea','bet365_disponible'];
+ const rows=list.map(r=>[[r.liga,...keys.map(k=>r[k])],r.codigo===code?'active':+r.previa?'':'miss',r.codigo]);
+ rows.push([['Total',...keys.map(k=>list.reduce((a,r)=>a+Number(r[k]),0))],'']);
+ table('global',['Liga','Partidos','Previas','Cierres','Ambas','Comparables','Cambio línea','bet365 + Avg'],rows);
+ const entry=dates.find(r=>r.codigo===code&&r.temporada===el('s').value);
+ el('title').textContent=entry.liga+' · '+el('m').selectedOptions[0].textContent;
+ el('cut').textContent=entry.partidos+' partidos del '+entry.primera+' al '+entry.ultima;
+ let d=books.filter(r=>filter(r)&&r.codigo===code).map(r=>[[r.casa,r.previa,r.cierre,r.ambas,r.misma_linea],r.prefijo==='B365'?'active':'']);
+ if(!d.length){el('detail').textContent='No hay columnas publicadas para este mercado.';return}
+ d.push([['Partidos en alguna serie',...keys.slice(1,5).map(k=>list.find(r=>r.codigo===code)[k])],'']);
+ table('detail',['Serie','Previas','Cierres','Ambas','Comparables'],d)}
+el('s').onchange=draw;el('m').onchange=draw;draw()
+</script></html>
