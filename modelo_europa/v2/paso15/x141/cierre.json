@@ -1,0 +1,13 @@
+{
+  "utc": "2026-12-28T21:13:16.759348Z",
+  "ficheros": {
+    "ajuste.csv": "9dd1d1749bffb48521500e205c91c84deb8840ab48bf4f7f8785b6f8576c605f",
+    "cobertura.csv": "d1533a3b032fb642f42082b5fddb8bd6476a9e6079cac9788ba0fcaf54c5f21a",
+    "congelado.json": "4e29bc4a6bac819d52d8ceb7fae7c6e2b007fdcc4287c19a7d0bc5bd9c18deea",
+    "contraste.csv": "3b7a2032b3927bf293d37e3058faf3aab223e84ab2cf520637f05cfee3367526",
+    "medir.py": "734460a441a6a88519ef0d3d3fb002a225095d9f8109941b013838d102809509",
+    "perfiles.csv": "4ed23026c5b05017975471acd47d463f46eb62b212894369254cfd7b057f8a38",
+    "resultados.csv": "724545f5fa70f46e0a22adedbdddad0d4add5ae865fbcaa018eee40db484b96f",
+    "resumen.csv": "ba2b64fc6e33a66297820e36a578e240dac8936fa571289a92b8b18d340e9362"
+  }
+}
