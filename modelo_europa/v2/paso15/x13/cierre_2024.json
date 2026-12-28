@@ -1,0 +1,10 @@
+{
+  "eleccion": "644a83b1505edf2a830ad59cdfa5dd346bf929f6ce31cb5b16bc0406819a565c",
+  "protocolo": "d731f70185494b967197911fee5bd2f0eb78243c47540f6c3ba973c7f06e15b7",
+  "ficheros": {
+    "metricas_2024.csv": "599dfc23f240a51d3ce6a6bbc5a25d4dccd4319a1e6c11b0ba3cc33cb8b34677",
+    "calibracion_2024.csv": "c7930ceacb427e006892373f64f2ff3b3abf1de77e5407997e7ad4b8a1049d54",
+    "fuentes_2024.csv": "23f564add60cee215bfa959bfa70ac1822655a313949b696832c2660775ef0cb"
+  },
+  "decision": {}
+}

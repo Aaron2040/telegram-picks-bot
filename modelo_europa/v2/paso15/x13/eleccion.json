@@ -1,0 +1,223 @@
+{
+  "poisson_1X2": {
+    "variants": {
+      "A": {
+        "tag": "A",
+        "start": 2023,
+        "half": 180,
+        "short": false,
+        "cups": false,
+        "second": false
+      },
+      "B": {
+        "tag": "B",
+        "start": 2021,
+        "half": 365,
+        "short": false,
+        "cups": false,
+        "second": false
+      },
+      "C": {
+        "tag": "C",
+        "start": 2021,
+        "half": 365,
+        "short": false,
+        "cups": true,
+        "second": false
+      },
+      "D": {
+        "tag": "D",
+        "start": 2021,
+        "half": 365,
+        "short": false,
+        "cups": true,
+        "second": true
+      }
+    },
+    "winner": "C"
+  },
+  "marcador": {
+    "variants": {
+      "A": {
+        "tag": "A",
+        "start": 2023,
+        "half": 365,
+        "short": false,
+        "cups": false,
+        "second": false
+      },
+      "B": {
+        "tag": "B",
+        "start": 2021,
+        "half": 365,
+        "short": false,
+        "cups": false,
+        "second": false
+      },
+      "C": {
+        "tag": "C",
+        "start": 2021,
+        "half": 365,
+        "short": false,
+        "cups": true,
+        "second": false
+      },
+      "D": {
+        "tag": "D",
+        "start": 2021,
+        "half": 365,
+        "short": false,
+        "cups": true,
+        "second": true
+      }
+    },
+    "winner": "D"
+  },
+  "X8B_1X2": {
+    "variants": {
+      "A": {
+        "tag": "A",
+        "start": 2023,
+        "half": 180,
+        "short": false,
+        "cups": false,
+        "second": false
+      },
+      "B": {
+        "tag": "B",
+        "start": 2021,
+        "half": 180,
+        "short": false,
+        "cups": false,
+        "second": false
+      },
+      "C": {
+        "tag": "C",
+        "start": 2021,
+        "half": 180,
+        "short": false,
+        "cups": true,
+        "second": false
+      },
+      "D": {
+        "tag": "D",
+        "start": 2021,
+        "half": 180,
+        "short": false,
+        "cups": true,
+        "second": true
+      }
+    },
+    "winner": "C"
+  },
+  "remates": {
+    "variants": {
+      "A": {
+        "tag": "A",
+        "start": 2023,
+        "half": 180,
+        "short": false,
+        "cups": false,
+        "second": false
+      },
+      "B": {
+        "tag": "B",
+        "start": 2021,
+        "half": 180,
+        "short": false,
+        "cups": false,
+        "second": false
+      }
+    },
+    "winner": "B"
+  },
+  "arco": {
+    "variants": {
+      "A": {
+        "tag": "A",
+        "start": 2023,
+        "half": 180,
+        "short": false,
+        "cups": false,
+        "second": false
+      },
+      "B": {
+        "tag": "B",
+        "start": 2021,
+        "half": 180,
+        "short": false,
+        "cups": false,
+        "second": false
+      }
+    },
+    "winner": "B"
+  },
+  "corners": {
+    "variants": {
+      "A": {
+        "tag": "A",
+        "start": 2023,
+        "half": 180,
+        "short": false,
+        "cups": false,
+        "second": false
+      },
+      "B": {
+        "tag": "B",
+        "start": 2021,
+        "half": 180,
+        "short": false,
+        "cups": false,
+        "second": false
+      }
+    },
+    "winner": "B"
+  },
+  "faltas": {
+    "variants": {
+      "A": {
+        "tag": "A",
+        "start": 2023,
+        "half": 180,
+        "short": false,
+        "cups": false,
+        "second": false
+      }
+    },
+    "winner": "A"
+  },
+  "amarillas": {
+    "variants": {
+      "A": {
+        "tag": "A",
+        "start": 2023,
+        "half": 180,
+        "short": false,
+        "cups": false,
+        "second": false
+      }
+    },
+    "winner": "A"
+  },
+  "posesion": {
+    "variants": {
+      "A": {
+        "tag": "A",
+        "start": 2023,
+        "half": 180,
+        "short": false,
+        "cups": false,
+        "second": false
+      },
+      "B": {
+        "tag": "B",
+        "start": 2021,
+        "half": 180,
+        "short": false,
+        "cups": false,
+        "second": false
+      }
+    },
+    "winner": "A"
+  }
+}
