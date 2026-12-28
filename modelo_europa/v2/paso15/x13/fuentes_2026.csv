@@ -1,0 +1,10 @@
+seccion,variante,receta,ejemplos,L_prev,U_prev,C_prev,D_prev,L_curso,U_curso,C_curso
+poisson_1X2,C,P-2021-all-U-365,17222,16104,821,297,0,1430,110,32
+marcador,D,P-2021-all-U-D-365,20469,16104,821,297,3247,1430,110,32
+X8B_1X2,C,X8-2021-all-U,15545,16104,821,297,0,1430,110,32
+remates,B,remates-2021-all,10183,10183,0,0,0,0,0,0
+arco,B,arco-2021-all,10183,10183,0,0,0,0,0,0
+corners,B,corners-2021-all,10183,10183,0,0,0,0,0,0
+faltas,A,faltas-2023-all,9051,9051,0,0,0,0,0,0
+amarillas,A,amarillas-2023-all,9051,9051,0,0,0,0,0,0
+posesion,A,posesion-2023-all,8116,8116,0,0,0,0,0,0
