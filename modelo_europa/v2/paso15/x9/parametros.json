@@ -1,0 +1,31 @@
+{
+  "version": "X9.1",
+  "n": 3208,
+  "fechas": 208,
+  "muestra": "e0d388745474a2fc9e954c6c8172d417ae631df26da362773950145fb5e8dfcb",
+  "codigo": {
+    "PROTOCOLO.md": "a8960d6e67f6a7ef1c8a086e828b983effeb8299eb67a6b668a29def16f205ca",
+    "modelo.py": "ed96b8b72d35ca36672cfd4744a61785249b114936a59f54e830ce1aff73987f",
+    "entrenar.py": "4e36b6c4ce56b0c2b10f5718c22caeebfef11ee05e3112277496683acc913bd8"
+  },
+  "modelo": {
+    "total": {
+      "dispersion": 0.0,
+      "coef": [
+        -0.0014787494751722877,
+        -0.020335042100775646
+      ],
+      "cost": 6034.378051126736
+    },
+    "reparto": {
+      "dispersion": 0.0,
+      "coef": [
+        -0.06451188127758029,
+        0.4435629913141468,
+        -0.19191298983859692
+      ],
+      "cost": 3329.094055097869
+    }
+  },
+  "utc": "2026-12-28T00:41:28.581429+00:00"
+}
