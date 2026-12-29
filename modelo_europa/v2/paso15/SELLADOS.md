@@ -1,6 +1,6 @@
 # Seguimiento de pronósticos sellados · 2026/27
 
-Corte del 28/12/2026 a las 23:20 UTC. **23 partidos finalizados**. Bélgica (9), Premier League (10), Primeira Liga (4).
+Corte del 29/12/2026 a las 19:26 UTC. **23 partidos finalizados**. Bélgica (9), Premier League (10), Primeira Liga (4).
 
 ## Acumulado por modelo
 
