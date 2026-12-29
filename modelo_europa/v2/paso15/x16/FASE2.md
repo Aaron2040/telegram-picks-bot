@@ -6,7 +6,7 @@ Esta utilidad sigue el [protocolo aprobado](PROTOCOLO_FASE1.md). Solo lee el cal
 
 El primer turno del 29/12/2026 UTC encontró cinco partidos dentro de la ventana previa, tres de Inglaterra y dos de Portugal. Dos consultas de precios consumieron cuatro créditos. En los cinco se obtuvo consenso de tres o más casas convencionales en ambos mercados. La recepción fue posterior a V2 en los cinco. La primera comprobación automática posterior mantuvo cinco partidos y cuatro créditos gastados. Los cierres reales seguían pendientes. Las pruebas de cierre se hicieron con datos sintéticos.
 
-Se registró la tarea independiente **LuckyGuy-X16-Cuotas** en modo interactivo con permisos limitados. Windows denegó S4U en la cuenta disponible. La sesión puede estar bloqueada, pero debe seguir iniciada. El equipo debe estar encendido, despierto y conectado. Al recuperar un turno, solo se consultan ventanas aún válidas. No se recuperan precios históricos.
+La tarea independiente **LuckyGuy-X16-Cuotas** usa la cuenta propietaria con permisos limitados y modo S4U. Se inicia 30 segundos después del arranque y vuelve a ejecutarse cada minuto sin requerir inicio de sesión. Windows lanza directamente `pythonw.exe` sin consola. El equipo debe estar encendido, despierto y conectado. Al recuperar un turno, solo se consultan ventanas aún válidas. No se recuperan precios históricos.
 
 ## Operación
 
@@ -44,6 +44,6 @@ La copia operativa y la base SQLite local se encuentran en el directorio privado
 
 En esta carpeta, ejecutar `python -B -m unittest test_captura`. Las pruebas usan una base en memoria y transporte simulado. No necesitan claves. Cubren calendario, cruces, ventanas, cuota compartida, protección de saldos, cambio de mes, reintentos, consenso, cierre y registros inmutables.
 
-Para una instalación nueva, especificar la ruta absoluta de la raíz operativa con `--root` al ejecutar `capturar.py plan`. Se requiere el calendario de jornadas publicado y la variable THE_ODDS_API_KEY en la configuración privada de esa raíz. `instalar.ps1` recibe `-Root` y `-Pythonw` con rutas absolutas. Con `-Interactive` utiliza la cuenta conectada. Sin ese modificador solicita S4U y requiere los permisos correspondientes. El instalador se niega a sustituir una tarea existente o una versión operativa diferente.
+Para una instalación nueva, especificar la ruta absoluta de la raíz operativa con `--root` al ejecutar `capturar.py plan`. Se requiere el calendario de jornadas publicado y la variable THE_ODDS_API_KEY en la configuración privada de esa raíz. `instalar.ps1` recibe `-Root` y `-Pythonw` con rutas absolutas. Con `-Interactive` utiliza la cuenta conectada. Sin ese modificador solicita S4U y requiere los permisos correspondientes. Para migrar una instalación interactiva del mismo usuario, ejecutar `arranque.ps1 -Comprobar` y después `arranque.ps1` como administrador. El cambio mantiene el ejecutable, el intervalo y el registro privado. El instalador se niega a sustituir una tarea existente o una versión operativa diferente.
 
 La [licencia del proveedor](https://the-odds-api.com/terms-and-conditions.html) permite conservar datos para análisis y restringe la redistribución de datos originales como producto independiente. En Git solo se incluyen implementación, pruebas y documentación agregada.

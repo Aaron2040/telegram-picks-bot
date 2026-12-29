@@ -33,7 +33,13 @@ $scriptPath = Join-Path $app 'capturar.py'
 $arguments = '-I -B "' + $scriptPath + '" turno --root "' + $Root + '"'
 $action = New-ScheduledTaskAction -Execute $Pythonw -Argument $arguments -WorkingDirectory $app
 $trigger = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(1) -RepetitionInterval (New-TimeSpan -Minutes 1)
+$triggers = @($trigger)
+if (!$Interactive) {
+    $boot = New-ScheduledTaskTrigger -AtStartup
+    $boot.Delay = 'PT30S'
+    $triggers += $boot
+}
 $mode = if ($Interactive) { 'Interactive' } else { 'S4U' }
 $principal = New-ScheduledTaskPrincipal -UserId ([Security.Principal.WindowsIdentity]::GetCurrent().Name) -LogonType $mode -RunLevel Limited
 $settings = New-ScheduledTaskSettingsSet -MultipleInstances IgnoreNew -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 3)
-Register-ScheduledTask -TaskName $name -Action $action -Trigger $trigger -Principal $principal -Settings $settings -Description 'X16. Cuotas previas y cierre observado. Sin apuestas. Presupuesto gratuito.' | Select-Object TaskName,State
+Register-ScheduledTask -TaskName $name -Action $action -Trigger $triggers -Principal $principal -Settings $settings -Description 'X16. Cuotas previas y cierre observado. Sin apuestas. Presupuesto gratuito.' | Select-Object TaskName,State
