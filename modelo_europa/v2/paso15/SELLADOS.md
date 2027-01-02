@@ -1,13 +1,13 @@
 # Seguimiento de pronósticos sellados · 2026/27
 
-Corte del 02/01/2027 a las 17:41 UTC. **48 partidos finalizados**. Bélgica (9), LaLiga (2), Premier League (27), Primeira Liga (7), Serie A (3).
+Corte del 02/01/2027 a las 18:20 UTC. **49 partidos finalizados**. Bélgica (9), LaLiga (2), Ligue 1 (1), Premier League (27), Primeira Liga (7), Serie A (3).
 
 ## Acumulado por modelo
 
 | Modelo | Partidos | 1X2 | Principal | Top 3 | Log loss 1X2 | RPS |
 |:--|--:|--:|--:|--:|--:|--:|
-| V2 | 48 | 28 (58,3 %) | 5 (10,4 %) | 15 (31,2 %) | 0,9591 | 0,1777 |
-| R1.1 | 48 | 28 (58,3 %) | 5 (10,4 %) | 15 (31,2 %) | 0,9591 | 0,1777 |
+| V2 | 49 | 28 (57,1 %) | 5 (10,2 %) | 16 (32,7 %) | 0,9587 | 0,1794 |
+| R1.1 | 49 | 28 (57,1 %) | 5 (10,2 %) | 16 (32,7 %) | 0,9587 | 0,1794 |
 | M1 | 20 | 13 (65,0 %) | 2 (10,0 %) | 6 (30,0 %) | 0,9580 | 0,1761 |
 | X5.1 | 20 | 12 (60,0 %) | 2 (10,0 %) | 6 (30,0 %) | 0,9885 | 0,1830 |
 
@@ -28,16 +28,16 @@ Cada celda muestra el error de la previsión sin redondear y, entre paréntesis,
 
 | Estadística | V2 | R1.1 | M1 | X5.1 |
 |:--|--:|--:|--:|--:|
-| Goles | 0,930 (96) | 0,918 (96) | 0,959 (40) | 0,983 (40) |
-| Remates | 3,766 (96) | — | — | 3,982 (40) |
-| Al arco | 1,841 (96) | — | — | 2,124 (40) |
-| Córners | 2,114 (96) | — | — | 2,153 (40) |
-| Faltas | 2,851 (96) | — | — | 2,476 (40) |
-| Amarillas | 1,006 (96) | — | — | 0,889 (40) |
-| Expulsiones | 0,161 (96) | — | — | 0,155 (40) |
-| Fueras de juego | 1,231 (96) | — | — | 1,259 (40) |
-| Bloqueados | 1,846 (96) | — | — | 1,727 (40) |
-| Paradas | 1,421 (96) | — | — | 1,665 (40) |
+| Goles | 0,921 (98) | 0,909 (98) | 0,959 (40) | 0,983 (40) |
+| Remates | 3,744 (98) | — | — | 3,982 (40) |
+| Al arco | 1,822 (98) | — | — | 2,124 (40) |
+| Córners | 2,109 (98) | — | — | 2,153 (40) |
+| Faltas | 2,850 (98) | — | — | 2,476 (40) |
+| Amarillas | 1,023 (98) | — | — | 0,889 (40) |
+| Expulsiones | 0,159 (98) | — | — | 0,155 (40) |
+| Fueras de juego | 1,216 (98) | — | — | 1,259 (40) |
+| Bloqueados | 1,841 (98) | — | — | 1,727 (40) |
+| Paradas | 1,408 (98) | — | — | 1,665 (40) |
 | Posesión (pp) | — | — | — | 6,429 (40) |
 | Saques de banda | — | — | — | — |
 
