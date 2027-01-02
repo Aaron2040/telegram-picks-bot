@@ -1,13 +1,13 @@
 # Seguimiento de pronósticos sellados · 2026/27
 
-Corte del 01/01/2027 a las 20:20 UTC. **36 partidos finalizados**. Bélgica (9), Premier League (20), Primeira Liga (7).
+Corte del 02/01/2027 a las 05:13 UTC. **37 partidos finalizados**. Bélgica (9), Premier League (21), Primeira Liga (7).
 
 ## Acumulado por modelo
 
 | Modelo | Partidos | 1X2 | Principal | Top 3 | Log loss 1X2 | RPS |
 |:--|--:|--:|--:|--:|--:|--:|
-| V2 | 36 | 20 (55,6 %) | 4 (11,1 %) | 9 (25,0 %) | 1,0039 | 0,1813 |
-| R1.1 | 36 | 20 (55,6 %) | 4 (11,1 %) | 9 (25,0 %) | 1,0039 | 0,1813 |
+| V2 | 37 | 21 (56,8 %) | 4 (10,8 %) | 9 (24,3 %) | 0,9953 | 0,1805 |
+| R1.1 | 37 | 21 (56,8 %) | 4 (10,8 %) | 9 (24,3 %) | 0,9953 | 0,1805 |
 | M1 | 20 | 13 (65,0 %) | 2 (10,0 %) | 6 (30,0 %) | 0,9580 | 0,1761 |
 | X5.1 | 20 | 12 (60,0 %) | 2 (10,0 %) | 6 (30,0 %) | 0,9885 | 0,1830 |
 
@@ -28,16 +28,16 @@ Cada celda muestra el error de la previsión sin redondear y, entre paréntesis,
 
 | Estadística | V2 | R1.1 | M1 | X5.1 |
 |:--|--:|--:|--:|--:|
-| Goles | 0,919 (72) | 0,903 (72) | 0,959 (40) | 0,983 (40) |
-| Remates | 4,107 (72) | — | — | 3,982 (40) |
-| Al arco | 1,948 (72) | — | — | 2,124 (40) |
-| Córners | 2,006 (72) | — | — | 2,153 (40) |
-| Faltas | 2,769 (72) | — | — | 2,476 (40) |
-| Amarillas | 1,033 (72) | — | — | 0,889 (40) |
-| Expulsiones | 0,169 (72) | — | — | 0,155 (40) |
-| Fueras de juego | 1,218 (72) | — | — | 1,259 (40) |
-| Bloqueados | 1,950 (72) | — | — | 1,727 (40) |
-| Paradas | 1,475 (72) | — | — | 1,665 (40) |
+| Goles | 0,916 (74) | 0,899 (74) | 0,959 (40) | 0,983 (40) |
+| Remates | 4,045 (74) | — | — | 3,982 (40) |
+| Al arco | 1,929 (74) | — | — | 2,124 (40) |
+| Córners | 2,036 (74) | — | — | 2,153 (40) |
+| Faltas | 2,793 (74) | — | — | 2,476 (40) |
+| Amarillas | 1,030 (74) | — | — | 0,889 (40) |
+| Expulsiones | 0,168 (74) | — | — | 0,155 (40) |
+| Fueras de juego | 1,220 (74) | — | — | 1,259 (40) |
+| Bloqueados | 1,932 (74) | — | — | 1,727 (40) |
+| Paradas | 1,466 (74) | — | — | 1,665 (40) |
 | Posesión (pp) | — | — | — | 6,429 (40) |
 | Saques de banda | — | — | — | — |
 
